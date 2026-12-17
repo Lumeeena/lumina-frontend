@@ -97,8 +97,9 @@ export default function RecentlyViewed({ limit = 5, compact = false }: Props) {
                 e.preventDefault();
                 handleRemove(item.id, item.type);
               }}
-              className="p-1 opacity-0 group-hover:opacity-100 text-[var(--color-text-secondary)] hover:text-red-600 transition-all"
+              className="p-1 opacity-0 group-hover:opacity-100 focus:opacity-100 text-[var(--color-text-secondary)] hover:text-red-600 focus:text-red-600 focus:outline-none focus:ring-1 focus:ring-red-600 transition-all"
               title="Remove from recently viewed"
+              aria-label={`Remove ${item.label} from recently viewed`}
             >
               <Trash2 className="w-4 h-4" />
             </button>
