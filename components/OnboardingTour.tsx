@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import { t, type MessageKey } from "@/lib/i18n";
 
@@ -43,6 +43,7 @@ const STORAGE_KEY = "lumina_onboarding_completed";
 export default function OnboardingTour() {
   const [currentStep, setCurrentStep] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const hasCompleted = localStorage.getItem(STORAGE_KEY);
@@ -51,6 +52,19 @@ export default function OnboardingTour() {
       setIsVisible(true);
     }
   }, []);
+
+  useEffect(() => {
+    if (!isVisible) return;
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        handleClose();
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isVisible]);
 
   const handleNext = () => {
     if (currentStep < TOUR_STEPS.length - 1) {
@@ -65,7 +79,7 @@ export default function OnboardingTour() {
     setIsVisible(false);
   };
 
-  const handleSkip = () => {
+  const handleClose = () => {
     localStorage.setItem(STORAGE_KEY, "true");
     setIsVisible(false);
   };
@@ -77,10 +91,16 @@ export default function OnboardingTour() {
 
   return (
     <div className="fixed inset-0 bg-black/40 z-40 flex items-center justify-center p-4">
-      <div className="bg-[var(--color-bg-base)] border border-[var(--color-border-default)] rounded-2xl p-8 max-w-sm w-full shadow-lg">
+      <div
+        ref={dialogRef}
+        role="alertdialog"
+        aria-labelledby="tour-title"
+        aria-describedby="tour-description"
+        className="bg-[var(--color-bg-base)] border border-[var(--color-border-default)] rounded-2xl p-8 max-w-sm w-full shadow-lg"
+      >
         <div className="flex items-start justify-between mb-6">
           <div className="flex-1">
-            <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-2">
+            <h2 id="tour-title" className="text-xl font-bold text-[var(--color-text-primary)] mb-2">
               {t("onTour.welcomeTitle")}
             </h2>
             <p className="text-sm text-[var(--color-text-secondary)]">
@@ -88,7 +108,7 @@ export default function OnboardingTour() {
             </p>
           </div>
           <button
-            onClick={handleSkip}
+            onClick={handleClose}
             className="p-1 hover:bg-[var(--color-bg-subtle)] rounded-lg transition-colors flex-shrink-0"
             aria-label={t("onTour.closeTour")}
           >
@@ -96,7 +116,7 @@ export default function OnboardingTour() {
           </button>
         </div>
 
-        <div className="mb-6">
+        <div id="tour-description" className="mb-6">
           <div className="text-lg font-bold text-[var(--color-text-primary)] mb-3">
             {t(step.titleKey)}
           </div>
@@ -105,7 +125,14 @@ export default function OnboardingTour() {
           </p>
         </div>
 
-        <div className="w-full h-1 bg-[var(--color-bg-subtle)] rounded-full mb-6 overflow-hidden">
+        <div
+          role="progressbar"
+          aria-valuenow={currentStep + 1}
+          aria-valuemin={1}
+          aria-valuemax={TOUR_STEPS.length}
+          aria-label="Tour progress"
+          className="w-full h-1 bg-[var(--color-bg-subtle)] rounded-full mb-6 overflow-hidden"
+        >
           <div
             className="h-full bg-[var(--color-accent-fill)] transition-all"
             style={{ width: `${progress}%` }}
@@ -113,7 +140,11 @@ export default function OnboardingTour() {
         </div>
 
         <div className="flex items-center justify-between">
-          <span className="text-xs text-[var(--color-text-secondary)]">
+          <span
+            aria-live="polite"
+            aria-atomic="true"
+            className="text-xs text-[var(--color-text-secondary)]"
+          >
             {t("onTour.stepPosition", {
               current: currentStep + 1,
               total: TOUR_STEPS.length,
@@ -121,14 +152,20 @@ export default function OnboardingTour() {
           </span>
           <div className="flex gap-2">
             <button
-              onClick={handleSkip}
+              onClick={handleClose}
               className="px-4 py-2 text-sm font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-subtle)] rounded-lg transition-colors"
+              aria-label={t("onTour.skip")}
             >
               {t("onTour.skip")}
             </button>
             <button
               onClick={handleNext}
               className="px-4 py-2 text-sm font-semibold bg-[var(--color-accent-fill)] hover:bg-[var(--color-accent-fill-hover)] text-white rounded-lg transition-colors"
+              aria-label={
+                currentStep === TOUR_STEPS.length - 1
+                  ? t("onTour.done")
+                  : t("onTour.next")
+              }
             >
               {currentStep === TOUR_STEPS.length - 1
                 ? t("onTour.done")

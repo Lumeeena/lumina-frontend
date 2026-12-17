@@ -121,6 +121,7 @@ export default function KeyboardShortcuts() {
         onClick={openHelp}
         aria-haspopup="dialog"
         className="fixed bottom-4 end-4 z-20 border border-[var(--color-border-default)] bg-[var(--color-bg-base)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] text-xs font-bold px-3 py-2 rounded-lg shadow-sm"
+        title={t("shortcuts.title")}
       >
         {t("shortcuts.title")}
       </button>
