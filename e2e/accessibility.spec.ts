@@ -21,6 +21,10 @@ const ROUTES = [
   "/registry",
   "/stats",
   "/assets",
+  "/watch",
+  "/status",
+  "/ledgers",
+  "/accounts",
 ];
 
 for (const path of ROUTES) {
