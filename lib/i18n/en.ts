@@ -15,10 +15,6 @@ const en: MessageCatalogue = {
   "error.retry": "Retry",
   "error.retrying": "Retrying\u2026",
 
-  // ── Network status ────────────────────────────────────────────────────
-  "status.offline":
-    "You're offline. Showing already-loaded data; Lumina will refresh when you reconnect.",
-
   // ── 404 ───────────────────────────────────────────────────────────────
   "notFound.code": "404",
   "notFound.title": "Page not found",
@@ -351,6 +347,35 @@ const en: MessageCatalogue = {
   "transactions.heading": "Transactions",
   "transactions.loading": "Loading transactions\u2026",
 
+  // ── Transaction detail page ───────────────────────────────────────────
+  "transaction.backToTransactions": "\u2190 Back to Transactions",
+  "transaction.notFoundTitle": "Transaction Not Found",
+  "transaction.notFoundBody":
+    "The transaction {hash} is not in the index \u2014 it may be too new, or it may never have been included in a ledger. Check the hash and network, then look it up again after the transaction has confirmed.",
+  "transaction.includedInLedger": "Included in ledger {ledger}",
+  "transaction.statStatus": "Status",
+  "transaction.statFee": "Fee",
+  "transaction.statOperations": "Operations",
+  "transaction.statTime": "Time",
+  "transaction.statusSuccessful": "Successful",
+  "transaction.statusFailed": "Failed",
+  "transaction.detailsHeading": "Details",
+  "transaction.sourceAccount": "Source account",
+  "transaction.viewSourceAtLedger": "View source account at ledger {ledger}",
+  "transaction.memoType": "Memo type",
+  "transaction.memoTypeNone": "none",
+  "transaction.memo": "Memo",
+  "transaction.preconditionsHeading": "Preconditions",
+  "transaction.operationsHeading": "Operations",
+  "transaction.operationsCaption": "Transaction operations",
+  "transaction.opColType": "Type",
+  "transaction.opColFrom": "From",
+  "transaction.opColTo": "To",
+  "transaction.opColAmount": "Amount",
+  "transaction.opColTime": "Time",
+  "transaction.noOperations":
+    "No operations were indexed for this transaction.",
+
   // ── Stats page ────────────────────────────────────────────────────────
   "stats.heading": "Network Stats",
   "stats.description":
@@ -435,6 +460,28 @@ const en: MessageCatalogue = {
   "assets.heading": "Assets",
   "assets.description":
     "Every asset Lumina indexes, with the supply and holder counts behind it.",
+
+  // ── Asset detail page ─────────────────────────────────────────────────
+  "assetDetail.backToAssets": "\u2190 Back to Assets",
+  "assetDetail.eyebrow": "Asset",
+  "assetDetail.nativeAsset": "Native asset",
+  "assetDetail.customAsset": "Custom asset",
+  "assetDetail.nativeStellarAsset": "Native Stellar asset",
+  "assetDetail.statSupply": "Supply",
+  "assetDetail.statHolders": "Holders",
+  "assetDetail.stat30dVolume": "30d Volume",
+  "assetDetail.detailsAriaLabel": "Asset details",
+  "assetDetail.rowAssetCode": "Asset code",
+  "assetDetail.rowIssuer": "Issuer",
+  "assetDetail.transferVolumeHeading": "Transfer Volume",
+  "assetDetail.noActivityTitle": "No activity in the last 30 days",
+  "assetDetail.noActivityBody":
+    "Transfer volume for {asset} will appear here once this asset is sent or received.",
+  "assetDetail.chartTitle": "{asset} transfer volume",
+  "assetDetail.chartDescription":
+    "Daily transfer volume for {asset} over the last 30 days.",
+  "assetDetail.chartCaption":
+    "Transfer volume (sent + received) per day \u00b7 last 30 days \u00b7 daily buckets",
 
   // ── Watch page ────────────────────────────────────────────────────────
   "watch.backgroundNotifications": "Background notifications",

@@ -17,10 +17,6 @@ const es: MessageCatalogue = {
   "error.retry": "Reintentar",
   "error.retrying": "Reintentando…",
 
-  // ── Network status ────────────────────────────────────────────────────
-  "status.offline":
-    "Estás sin conexión. Se muestran los datos ya cargados; Lumina se actualizará cuando vuelvas a conectarte.",
-
   // ── 404 ───────────────────────────────────────────────────────────────
   "notFound.code": "404",
   "notFound.title": "Página no encontrada",
@@ -353,6 +349,35 @@ const es: MessageCatalogue = {
   "transactions.heading": "Transacciones",
   "transactions.loading": "Cargando transacciones…",
 
+  // ── Transaction detail page ───────────────────────────────────────────
+  "transaction.backToTransactions": "\u2190 Volver a Transacciones",
+  "transaction.notFoundTitle": "Transacción no encontrada",
+  "transaction.notFoundBody":
+    "La transacción {hash} no está en el índice \u2014 puede ser demasiado reciente o nunca haber sido incluida en un ledger. Verifica el hash y la red, y búscala de nuevo después de que la transacción se haya confirmado.",
+  "transaction.includedInLedger": "Incluida en el ledger {ledger}",
+  "transaction.statStatus": "Estado",
+  "transaction.statFee": "Tarifa",
+  "transaction.statOperations": "Operaciones",
+  "transaction.statTime": "Hora",
+  "transaction.statusSuccessful": "Exitosa",
+  "transaction.statusFailed": "Fallida",
+  "transaction.detailsHeading": "Detalles",
+  "transaction.sourceAccount": "Cuenta de origen",
+  "transaction.viewSourceAtLedger": "Ver cuenta de origen en el ledger {ledger}",
+  "transaction.memoType": "Tipo de memo",
+  "transaction.memoTypeNone": "ninguno",
+  "transaction.memo": "Memo",
+  "transaction.preconditionsHeading": "Precondiciones",
+  "transaction.operationsHeading": "Operaciones",
+  "transaction.operationsCaption": "Operaciones de la transacción",
+  "transaction.opColType": "Tipo",
+  "transaction.opColFrom": "De",
+  "transaction.opColTo": "Para",
+  "transaction.opColAmount": "Cantidad",
+  "transaction.opColTime": "Hora",
+  "transaction.noOperations":
+    "No se indexaron operaciones para esta transacción.",
+
   // ── Stats page ────────────────────────────────────────────────────────
   "stats.heading": "Estadísticas de la red",
   "stats.description":
@@ -440,6 +465,28 @@ const es: MessageCatalogue = {
   "assets.heading": "Activos",
   "assets.description":
     "Todos los activos que indexa Lumina, con el suministro y el número de titulares que hay detrás.",
+
+  // ── Asset detail page ─────────────────────────────────────────────────
+  "assetDetail.backToAssets": "\u2190 Volver a Activos",
+  "assetDetail.eyebrow": "Activo",
+  "assetDetail.nativeAsset": "Activo nativo",
+  "assetDetail.customAsset": "Activo personalizado",
+  "assetDetail.nativeStellarAsset": "Activo nativo de Stellar",
+  "assetDetail.statSupply": "Suministro",
+  "assetDetail.statHolders": "Titulares",
+  "assetDetail.stat30dVolume": "Volumen 30d",
+  "assetDetail.detailsAriaLabel": "Detalles del activo",
+  "assetDetail.rowAssetCode": "Código del activo",
+  "assetDetail.rowIssuer": "Emisor",
+  "assetDetail.transferVolumeHeading": "Volumen de transferencias",
+  "assetDetail.noActivityTitle": "Sin actividad en los últimos 30 días",
+  "assetDetail.noActivityBody":
+    "El volumen de transferencias de {asset} aparecerá aquí cuando este activo se envíe o reciba.",
+  "assetDetail.chartTitle": "Volumen de transferencias de {asset}",
+  "assetDetail.chartDescription":
+    "Volumen de transferencias diario de {asset} en los últimos 30 días.",
+  "assetDetail.chartCaption":
+    "Volumen de transferencias (enviado + recibido) por día \u00b7 últimos 30 días \u00b7 buckets diarios",
 
   // ── Watch page ────────────────────────────────────────────────────────
   "watch.backgroundNotifications": "Notificaciones en segundo plano",

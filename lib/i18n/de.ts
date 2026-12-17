@@ -16,10 +16,6 @@ const de: MessageCatalogue = {
   "error.retry": "Erneut versuchen",
   "error.retrying": "Wird erneut versucht\u2026",
 
-  // ── Network status ────────────────────────────────────────────────────
-  "status.offline":
-    "Sie sind offline. Es werden bereits geladene Daten angezeigt; Lumina aktualisiert sich, wenn Sie sich erneut verbinden.",
-
   // ── 404 ───────────────────────────────────────────────────────────────
   "notFound.code": "404",
   "notFound.title": "Seite nicht gefunden",
@@ -358,6 +354,35 @@ const de: MessageCatalogue = {
   "transactions.heading": "Transaktionen",
   "transactions.loading": "Transaktionen werden geladen\u2026",
 
+  // ── Transaction detail page ───────────────────────────────────────────
+  "transaction.backToTransactions": "\u2190 Zurück zu Transaktionen",
+  "transaction.notFoundTitle": "Transaktion nicht gefunden",
+  "transaction.notFoundBody":
+    "Die Transaktion {hash} ist nicht im Index \u2014 sie ist möglicherweise zu neu oder wurde nie in einen Ledger aufgenommen. Überprüfen Sie den Hash und das Netzwerk und suchen Sie erneut, nachdem die Transaktion bestätigt wurde.",
+  "transaction.includedInLedger": "Enthalten in Ledger {ledger}",
+  "transaction.statStatus": "Status",
+  "transaction.statFee": "Gebühr",
+  "transaction.statOperations": "Operationen",
+  "transaction.statTime": "Zeit",
+  "transaction.statusSuccessful": "Erfolgreich",
+  "transaction.statusFailed": "Fehlgeschlagen",
+  "transaction.detailsHeading": "Details",
+  "transaction.sourceAccount": "Quellkonto",
+  "transaction.viewSourceAtLedger": "Quellkonto bei Ledger {ledger} anzeigen",
+  "transaction.memoType": "Memo-Typ",
+  "transaction.memoTypeNone": "keiner",
+  "transaction.memo": "Memo",
+  "transaction.preconditionsHeading": "Vorbedingungen",
+  "transaction.operationsHeading": "Operationen",
+  "transaction.operationsCaption": "Transaktionsoperationen",
+  "transaction.opColType": "Typ",
+  "transaction.opColFrom": "Von",
+  "transaction.opColTo": "An",
+  "transaction.opColAmount": "Betrag",
+  "transaction.opColTime": "Zeit",
+  "transaction.noOperations":
+    "Für diese Transaktion wurden keine Operationen indexiert.",
+
   // ── Stats page ────────────────────────────────────────────────────────
   "stats.heading": "Netzwerk-Statistiken",
   "stats.description":
@@ -445,6 +470,28 @@ const de: MessageCatalogue = {
   "assets.heading": "Assets",
   "assets.description":
     "Jedes Asset, das Lumina indexiert, mit Angebot und Inhaberzahlen.",
+
+  // ── Asset detail page ─────────────────────────────────────────────────
+  "assetDetail.backToAssets": "\u2190 Zurück zu Assets",
+  "assetDetail.eyebrow": "Asset",
+  "assetDetail.nativeAsset": "Nativer Asset",
+  "assetDetail.customAsset": "Benutzerdefinierter Asset",
+  "assetDetail.nativeStellarAsset": "Nativer Stellar-Asset",
+  "assetDetail.statSupply": "Angebot",
+  "assetDetail.statHolders": "Inhaber",
+  "assetDetail.stat30dVolume": "30-Tage-Volumen",
+  "assetDetail.detailsAriaLabel": "Asset-Details",
+  "assetDetail.rowAssetCode": "Asset-Code",
+  "assetDetail.rowIssuer": "Emittent",
+  "assetDetail.transferVolumeHeading": "Überweisungsvolumen",
+  "assetDetail.noActivityTitle": "Keine Aktivität in den letzten 30 Tagen",
+  "assetDetail.noActivityBody":
+    "Das Überweisungsvolumen für {asset} wird hier angezeigt, sobald dieser Asset gesendet oder empfangen wurde.",
+  "assetDetail.chartTitle": "{asset} Überweisungsvolumen",
+  "assetDetail.chartDescription":
+    "Tägliches Überweisungsvolumen für {asset} in den letzten 30 Tagen.",
+  "assetDetail.chartCaption":
+    "Überweisungsvolumen (gesendet + empfangen) pro Tag \u00b7 letzte 30 Tage \u00b7 Tages-Buckets",
 
   // ── Watch page ────────────────────────────────────────────────────────
   "watch.backgroundNotifications": "Hintergrund-Benachrichtigungen",
