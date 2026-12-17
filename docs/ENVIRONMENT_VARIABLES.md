@@ -81,6 +81,26 @@ Variables prefixed with `NEXT_PUBLIC_` are **baked into the JavaScript bundle at
 - **Must match backend**: The corresponding private key must be held by your push notification backend service.
 - **Effect**: When set, users can enable browser push notifications for watched activity. Without it, the UI still renders but subscriptions fail silently.
 
+### NEXT_PUBLIC_APP_VERSION
+
+- **Default**: The value of `npm_package_version` from `package.json`; falls back to `"unknown"` if not available.
+- **Purpose**: The semantic version of the deployed application, displayed in the footer and included in error reports for debugging and tracking.
+- **Must match backend**: No.
+- **Effect**: Used in:
+  - Footer component to show the current app version to users
+  - Error reporting payload to identify which release a bug occurred in
+  - Source map uploads to correlate browser errors with specific builds
+
+### NEXT_PUBLIC_FEATURE_ANALYTICS
+
+- **Default**: Unset. Analytics are disabled by default.
+- **Purpose**: Enables privacy-respecting usage analytics that collect no personal data. When enabled, the browser sends usage signals to track feature adoption and user interactions.
+- **Valid values**:
+  - `"true"`, `"1"`, or `"yes"` to enable
+  - Any other value or unset to disable
+- **Privacy**: No personal data (email, addresses, IPs, URLs) is collected. Only feature usage and interaction patterns are tracked.
+- **Effect**: When enabled, the analytics feature is activated in the browser. Without it, the app functions normally but feature usage metrics are not collected.
+
 ## Server-Side Variables (Runtime)
 
 Variables without the `NEXT_PUBLIC_` prefix are server-side only — they are read at runtime on the server and are not sent to the browser.
