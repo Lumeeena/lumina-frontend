@@ -16,11 +16,12 @@ export default function LanguageSelector({
   ],
 }: LanguageSelectorProps) {
   return (
-    <div className="flex gap-2 flex-wrap">
+    <div className="flex gap-2 flex-wrap" role="group" aria-label="Select programming language">
       {languages.map((lang) => (
         <button
           key={lang.id}
           onClick={() => onChange(lang.id)}
+          aria-current={selected === lang.id ? 'true' : undefined}
           className={`px-4 py-2 text-sm font-semibold rounded-lg transition-colors ${
             selected === lang.id
               ? 'bg-[var(--color-accent-fill)] text-[var(--color-accent-text)]'
