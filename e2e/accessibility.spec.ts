@@ -31,7 +31,8 @@ for (const path of ROUTES) {
   test(`a11y: ${path} has no serious or critical violations`, async ({
     page,
   }) => {
-    await page.goto(path);
+    const response = await page.goto(path);
+    expect(response?.ok(), `${path} must load before the axe scan`).toBe(true);
 
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])

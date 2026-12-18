@@ -121,6 +121,26 @@ export const WATCHES: RouteInfo = {
 };
 
 /**
+ * Routes that have their own page metadata but are deliberately not in
+ * `STABLE_ROUTES`: they are not nav destinations, so the nav, sitemap and
+ * shortcut inventories leave them out. Keeping their identity here still gives
+ * each one a single source for its title and description.
+ */
+export const STATUS: RouteInfo = {
+  path: "/status",
+  label: "Status & Changelog",
+  description:
+    "Live health of the Lumina GraphQL API and indexer, plus a changelog of recent features and fixes.",
+};
+
+export const DEVELOPER_WEBHOOKS: RouteInfo = {
+  path: "/developers/webhooks",
+  label: "Webhooks",
+  description:
+    "Register, test and manage webhooks that notify your service of Stellar transactions, payments and account updates indexed by Lumina.",
+};
+
+/**
  * The routes a crawler should be pointed at, in the order the sitemap lists
  * them — most important first, which is also the order Google's docs suggest
  * for a flat list of equally important pages.

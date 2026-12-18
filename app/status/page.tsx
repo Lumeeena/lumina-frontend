@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import { routeMetadata } from "@/lib/metadata";
+import { STATUS } from "@/lib/routes";
 
 export const dynamic = "force-dynamic";
 
 export function generateMetadata(): Metadata {
-  return routeMetadata({
-    label: "Status & Changelog",
-    description: "Current system status and recent changes to Lumina.",
-    path: "/status",
-  });
+  return routeMetadata(STATUS);
 }
 
 const changelog = [
