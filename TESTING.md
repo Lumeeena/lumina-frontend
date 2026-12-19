@@ -10,6 +10,23 @@ npm run test:e2e      # Playwright, against a production build
 CI runs both suites on every PR and uploads the coverage and Playwright reports
 as artifacts.
 
+## Environment variables
+
+### E2E (Playwright — `playwright.config.ts`)
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `E2E_GRAPHQL_URL` | No | GraphQL endpoint the app server and specs use during E2E runs. Defaults to `http://127.0.0.1:59999/graphql` (a dead port) so the suite exercises the unreachable-backend fallbacks without a live indexer. Set it to a real endpoint in the live-backend CI job. |
+| `CI` | No | Standard CI flag. Enables `forbidOnly`, increases retries to 2, limits workers to 1, and switches the reporter to HTML + list. Also disables `reuseExistingServer` so Playwright always starts a fresh build. |
+
+### Web-vitals (Playwright — `playwright.vitals.config.ts`)
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `VITALS_APP_DIR` | No | Absolute path to the Next.js app that the vitals suite measures. Defaults to `process.cwd()`. Set it when measuring a candidate build that lives in a directory other than the working directory (e.g. a sibling checkout in CI). |
+| `VITALS_REFERENCE_RUN` | No | Set to `"1"` to record the baseline vitals for the current branch. When set, the per-route tests write reference measurements instead of comparing against them, and the coverage-gap test is skipped. |
+| `UPDATE_VITALS` | No | Set to `"1"` to overwrite the committed baseline JSON file with the measurements from the current run. Used by the vitals-reporter script when accepting a deliberate performance change. |
+
 ## Hydration regressions
 
 The Vitest setup fails any test that emits a React hydration warning or error.
