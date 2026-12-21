@@ -483,6 +483,21 @@ query ContractStorageEntries($contractId: String!, $keyPrefix: String, $durabili
   }
 }
 
+query ContractTokenTransfers($contractId: String!, $limit: Int, $cursor: String, $network: Network) {
+  tokenTransfers(contractId: $contractId, limit: $limit, cursor: $cursor, network: $network) {
+    items {
+      from
+      to
+      amount
+      ledger
+    }
+    pageInfo {
+      hasNextPage
+      cursor
+    }
+  }
+}
+
 query LedgerDetail($sequence: Int!, $network: Network, $limit: Int, $cursor: String) {
   ledger(sequence: $sequence, network: $network) {
     sequence

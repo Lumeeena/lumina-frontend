@@ -300,6 +300,23 @@ type Query {
   ): ContractStorageEntryPage!
 
   """
+  Fetch indexed SEP-41 token transfers for a contract, newest first.
+
+  Amounts are decimal strings so token precision is preserved.
+  """
+  tokenTransfers(
+    """Network to read; defaults to the primary network configured for this deployment."""
+    network: Network
+    contractId: String!
+    """Maximum page size is 100. Larger limits are rejected."""
+    limit: Int = 20
+    """Opaque cursor from a previous page's `pageInfo`; see `PageInfo`."""
+    cursor: String
+    """Traversal direction from cursor; defaults to FORWARD."""
+    direction: PaginationDirection = FORWARD
+  ): TokenTransferPage!
+
+  """
   Get a single ledger by sequence number.
 
   Indexed only — no Horizon fallback, since a ledger the indexer has not reached
@@ -775,6 +792,11 @@ type ContractStorageEntryPage {
   pageInfo: PageInfo!
 }
 
+type TokenTransferPage {
+  items: [TokenTransfer!]!
+  pageInfo: PageInfo!
+}
+
 type AssetPage {
   items: [Asset!]!
   pageInfo: PageInfo!
@@ -1132,6 +1154,14 @@ type ContractStorageEntry {
 
   """Ledger at which this entry's TTL expires, if the RPC reported one."""
   liveUntilLedger: Int
+}
+
+"""One indexed SEP-41 token transfer."""
+type TokenTransfer {
+  from: String!
+  to: String!
+  amount: String!
+  ledger: Int!
 }
 
 # ─── Enums ───────────────────────────────────────────────────────────────────
