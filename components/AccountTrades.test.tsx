@@ -1,8 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import {
-  type AccountTradesQuery,
-} from "@/lib/generated/graphql";
+import type { AccountTradesQuery } from "@/lib/generated/graphql";
 import { gqlFetch } from "@/lib/graphql";
 import AccountTrades from "./AccountTrades";
 
@@ -64,7 +62,7 @@ describe("AccountTrades", () => {
     expect(
       screen.getByRole("region", { name: "Account trades" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("XLM/USD")).toBeInTheDocument();
+    expect(screen.getAllByText("XLM/USD")).toHaveLength(10);
     expect(
       screen.getByRole("link", {
         name: `View counterparty account ${COUNTERPARTY}`,
