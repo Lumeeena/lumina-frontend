@@ -5,11 +5,18 @@ export function truncateAddress(address: string, chars = 4): string {
   return `${address.slice(0, chars + 1)}...${address.slice(-chars)}`;
 }
 
+export function formatAddress(address: string, chars = 4): string {
+  return truncateAddress(address, chars);
+}
+
 export function timeAgo(isoString: string): string {
   const diff = Date.now() - new Date(isoString).getTime();
   const seconds = Math.floor(diff / 1000);
   const locale = getLocale();
-  const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto", style: "short" });
+  const rtf = new Intl.RelativeTimeFormat(locale, {
+    numeric: "auto",
+    style: "short",
+  });
 
   if (seconds < 60) return rtf.format(-seconds, "second");
   const minutes = Math.floor(seconds / 60);
@@ -120,7 +127,9 @@ export function formatStroops(stroops: bigint | number | string): string {
   const abs = negative ? -value : value;
   const whole = abs / one;
   const frac = (abs % one).toString().padStart(7, "0").replace(/0+$/, "");
-  const wholeFormatted = new Intl.NumberFormat(getLocale()).format(Number(whole));
+  const wholeFormatted = new Intl.NumberFormat(getLocale()).format(
+    Number(whole),
+  );
   return `${negative ? "-" : ""}${wholeFormatted}${frac ? `.${frac}` : ""}`;
 }
 
