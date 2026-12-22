@@ -193,6 +193,31 @@ describe("OwnerContracts", () => {
     expect(screen.queryByRole("button", { name: /^deactivate$/i })).toBeNull();
   });
 
+  it("requires confirmation before deregistering a deactivated, unstaked contract", async () => {
+    const deregister = vi.fn(async () => {});
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
+    renderDashboard({
+      loadContracts: async () => [entry({ active: false })],
+      deregister,
+    });
+
+    await screen.findByText("My Protocol");
+    await userEvent.click(
+      screen.getByRole("button", { name: /^deregister$/i }),
+    );
+
+    await waitFor(() =>
+      expect(deregister).toHaveBeenCalledWith(
+        C1,
+        OWNER,
+        expect.any(Function),
+      ),
+    );
+    expect(confirm).toHaveBeenCalled();
+    expect(screen.queryByText("My Protocol")).toBeNull();
+    confirm.mockRestore();
+  });
+
   it("deactivates and reflects the new state without a reload", async () => {
     const deactivate = vi.fn(async () => {});
     const onChanged = vi.fn();

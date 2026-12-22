@@ -11,7 +11,10 @@ vi.mock("next/link", () => ({
 
 import RegistryContractInfo from "./RegistryContractInfo";
 import { ToastProvider } from "@/components/ui/Toast";
-import { EXPECTED_REGISTRY_VERSION } from "@/lib/registry";
+import {
+  EXPECTED_REGISTRY_VERSION,
+  type RegistryConfig,
+} from "@/lib/registry";
 
 const CONTRACT_ID = "CAYUDQPV3RKPM3EXDFGI3457FV677JLUCJ4OLKWGCUBPRIHYKXK3WFAZ";
 const PASSPHRASES = {
@@ -30,18 +33,30 @@ function renderInfo(props: {
   passphrase?: string;
   contractId?: string;
   readVersion?: () => Promise<number>;
+  readConfig?: () => Promise<RegistryConfig>;
+  readPaused?: () => Promise<boolean>;
 }) {
   const readVersion = props.readVersion ?? vi.fn(() => Promise.resolve(EXPECTED_REGISTRY_VERSION));
+  const readConfig = props.readConfig ?? vi.fn(async () => ({
+    admin: "GADMIN",
+    feeReceiver: "GFEERECEIVER",
+    registerFee: BigInt(100),
+    minStake: BigInt(200),
+    slashTimelockLedgers: 300,
+  }));
+  const readPaused = props.readPaused ?? vi.fn(async () => false);
   render(
     <ToastProvider>
       <RegistryContractInfo
         contractId={props.contractId ?? CONTRACT_ID}
         passphrase={props.passphrase}
         readVersion={readVersion}
+        readConfig={readConfig}
+        readPaused={readPaused}
       />
     </ToastProvider>,
   );
-  return { readVersion };
+  return { readVersion, readConfig, readPaused };
 }
 
 describe("RegistryContractInfo", () => {
@@ -120,6 +135,21 @@ describe("RegistryContractInfo", () => {
     expect(await within(section()).findByRole("alert")).toHaveTextContent(
       `This registry does not report a version, so it may not match this frontend (expects version ${EXPECTED_REGISTRY_VERSION}).`,
     );
+  });
+
+  it("shows registry configuration and a pause banner", async () => {
+    renderInfo({
+      passphrase: PASSPHRASES.testnet,
+      readPaused: () => Promise.resolve(true),
+    });
+
+    expect(
+      await within(section()).findByText("Registry configuration"),
+    ).toBeTruthy();
+    expect(within(section()).getByText("Minimum stake")).toBeTruthy();
+    expect(
+      within(section()).getByRole("status"),
+    ).toHaveTextContent("Registry writes are paused");
   });
 
   it("ignores a version read that settles after unmount", async () => {

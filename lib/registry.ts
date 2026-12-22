@@ -487,6 +487,74 @@ export async function getSlashes(
  */
 export const EXPECTED_REGISTRY_VERSION = 2;
 
+export interface RegistryConfig {
+  admin: string;
+  feeReceiver: string;
+  registerFee: bigint;
+  minStake: bigint;
+  slashTimelockLedgers: number;
+}
+
+interface RegistryConfigScVal {
+  admin: string;
+  fee_receiver: string;
+  register_fee: bigint;
+  min_stake: bigint;
+  slash_timelock_ledgers: number;
+}
+
+function toRegistryConfig(c: RegistryConfigScVal): RegistryConfig {
+  return {
+    admin: c.admin,
+    feeReceiver: c.fee_receiver,
+    registerFee: BigInt(c.register_fee),
+    minStake: BigInt(c.min_stake),
+    slashTimelockLedgers: Number(c.slash_timelock_ledgers),
+  };
+}
+
+/**
+ * Public registry configuration. Read-only; the contract exposes this so users
+ * can see fees, minimum stake, timelock and the admin/fee-receiver addresses.
+ */
+export async function getRegistryConfig(
+  registryContractId: string = REGISTRY_CONTRACT_ID,
+  rpcUrl: string = SOROBAN_RPC_URL,
+  readAccount: string = DEFAULT_READ_ACCOUNT,
+  networkPassphrase: string = NETWORK_PASSPHRASE,
+): Promise<RegistryConfig> {
+  const retval = await simulate(
+    "get_config",
+    [],
+    registryContractId,
+    rpcUrl,
+    readAccount,
+    networkPassphrase,
+  );
+  return toRegistryConfig(scValToNative(retval) as RegistryConfigScVal);
+}
+
+/**
+ * Whether writes are paused. When true, mutating actions fail on-chain, so the
+ * UI should warn before the user attempts them.
+ */
+export async function isRegistryPaused(
+  registryContractId: string = REGISTRY_CONTRACT_ID,
+  rpcUrl: string = SOROBAN_RPC_URL,
+  readAccount: string = DEFAULT_READ_ACCOUNT,
+  networkPassphrase: string = NETWORK_PASSPHRASE,
+): Promise<boolean> {
+  const retval = await simulate(
+    "is_paused",
+    [],
+    registryContractId,
+    rpcUrl,
+    readAccount,
+    networkPassphrase,
+  );
+  return Boolean(scValToNative(retval));
+}
+
 /** Thrown when the deployed registry is not the build this frontend targets. */
 export class RegistryVersionError extends Error {
   name = "RegistryVersionError";

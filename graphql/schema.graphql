@@ -170,6 +170,16 @@ type Query {
     includeTotalCount: Boolean = false
   ): AccountPage!
 
+  """Accounts ranked by native XLM balance."""
+  topAccounts(
+    """Network to read; defaults to the primary network configured for this deployment."""
+    network: Network
+    """Rows per page. Defaults to 20."""
+    limit: Int = 20
+    """Opaque cursor from a previous page's pageInfo."""
+    cursor: String
+  ): TopAccountPage!
+
   """
   Indexed creation and merge operations for an account, newest first.
   Works even after the account has been removed, and includes repeated
@@ -1588,6 +1598,20 @@ type AccountSummary {
 """One page of account summaries. Cursor-paginated."""
 type AccountPage {
   items: [AccountSummary!]!
+  pageInfo: PageInfo!
+}
+
+"""An account and its indexed native balance."""
+type TopAccount {
+  address: String!
+  balance: String!
+  sequence: String
+  lastModifiedLedger: Int
+}
+
+"""One page of accounts ranked by native balance."""
+type TopAccountPage {
+  items: [TopAccount!]!
   pageInfo: PageInfo!
 }
 

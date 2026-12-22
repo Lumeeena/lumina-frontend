@@ -113,6 +113,11 @@ export interface OwnerContractsProps {
     owner: string,
     onFeeEstimated?: (fee: string) => void,
   ) => Promise<{ hash: string } | void>;
+  deregister?: (
+    contractId: string,
+    owner: string,
+    onFeeEstimated?: (fee: string) => void,
+  ) => Promise<{ hash: string } | void>;
   /** The wallet's native balance and how many ledger entries it owns, for the reserve check. */
   loadBalance?: (
     address: string,
@@ -243,6 +248,26 @@ const defaultWithdraw = (
       ),
   );
 
+const defaultDeregister = (
+  contractId: string,
+  owner: string,
+  onFeeEstimated?: (fee: string) => void,
+) =>
+  trackTransaction(
+    t("owner.pendingDeregister", { contract: truncateAddress(contractId, 5) }),
+    (report) =>
+      callRegistry(
+        owner,
+        "deregister",
+        [
+          nativeToScVal(owner, { type: "address" }),
+          nativeToScVal(contractId, { type: "address" }),
+        ],
+        onFeeEstimated,
+        report,
+      ),
+  );
+
 /**
  * The unmet good-standing conditions for `withdraw_stake`, worked out up front
  * so the owner is told why it is blocked instead of meeting the contract's
@@ -283,6 +308,7 @@ export default function OwnerContracts({
   deactivate = defaultDeactivate,
   stake = defaultStake,
   withdraw = defaultWithdraw,
+  deregister = defaultDeregister,
   loadBalance = defaultLoadBalance,
   onChanged,
 }: OwnerContractsProps) {
@@ -307,7 +333,7 @@ export default function OwnerContracts({
   const [pendingId, setPendingId] = useState<string | null>(null);
   const [pendingPhase, setPendingPhase] = useState<TxPhase>("idle");
   const [pendingAction, setPendingAction] = useState<
-    "deactivate" | "stake" | "withdraw"
+    "deactivate" | "stake" | "withdraw" | "deregister"
   >("deactivate");
   const [stakeInfo, setStakeInfo] = useState<Record<string, StakeInfo>>({});
   const [stakeInput, setStakeInput] = useState<Record<string, string>>({});
@@ -621,6 +647,55 @@ export default function OwnerContracts({
     }
   }
 
+  async function handleDeregister(entry: RegistryEntry) {
+    if (
+      !window.confirm(
+        t("owner.deregisterConfirm", { name: entry.name }),
+      )
+    ) {
+      return;
+    }
+
+    setPendingId(entry.contractId);
+    setPendingAction("deregister");
+    setPendingPhase("building");
+    setEstimatedFee(null);
+    setRowError((prev) => {
+      const next = { ...prev };
+      delete next[entry.contractId];
+      return next;
+    });
+
+    try {
+      const result = await deregister(
+        entry.contractId,
+        walletAddress,
+        setEstimatedFee,
+      );
+      if (result?.hash) {
+        setPendingTxHash(result.hash);
+        rememberTransaction(result.hash);
+      }
+      setEntries((prev) =>
+        prev.filter((candidate) => candidate.contractId !== entry.contractId),
+      );
+      onChanged?.();
+      refreshHistory();
+    } catch (err) {
+      const message =
+        err instanceof ContractCallError
+          ? err.message
+          : err instanceof Error
+            ? err.message
+            : t("owner.deregistrationFailed");
+      setRowError((prev) => ({ ...prev, [entry.contractId]: message }));
+    } finally {
+      setPendingId(null);
+      setPendingPhase("idle");
+      setPendingTxHash(null);
+    }
+  }
+
   if (state === "loading") {
     return <InlineLoading label={t("owner.loadingContracts")} />;
   }
@@ -693,6 +768,19 @@ export default function OwnerContracts({
                     : t("owner.deactivate")}
                 </button>
               )}
+              {!entry.active &&
+                isOwner &&
+                info?.stake === BigInt(0) && (
+                  <button
+                    onClick={() => void handleDeregister(entry)}
+                    disabled={isPending}
+                    className="shrink-0 border border-[var(--color-error-border)] text-[var(--color-error-text)] hover:bg-[var(--color-error-bg)] disabled:opacity-50 font-bold text-xs px-3 py-2 rounded-lg transition-colors"
+                  >
+                    {isPending && pendingAction === "deregister"
+                      ? t("owner.deregistering")
+                      : t("owner.deregister")}
+                  </button>
+                )}
             </div>
 
             <div className="mt-3 border-t border-[var(--color-bg-overlay)] pt-3">

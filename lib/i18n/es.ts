@@ -184,6 +184,12 @@ const es: MessageCatalogue = {
   "owner.noContractsHint":
     "Regístralo con el formulario para incluirlo en la indexación de Lumina.",
   "owner.deactivate": "Desactivar",
+  "owner.deregister": "Anular registro",
+  "owner.deregistering": "Anulando registro…",
+  "owner.deregisterConfirm":
+    "¿Eliminar permanentemente {name} del registro? Esta acción no se puede deshacer.",
+  "owner.deregistrationFailed": "No se pudo anular el registro.",
+  "owner.pendingDeregister": "Anular registro de {contract}",
   "owner.preparing": "Preparando…",
   "owner.approveInWallet": "Aprobar en la billetera…",
   "owner.active": "Activo",
@@ -228,6 +234,25 @@ const es: MessageCatalogue = {
   "registryEvent.metadataUpdated": "Metadatos actualizados",
   "registryEvent.ownershipTransferred": "Propiedad transferida",
   "registryEvent.unknown": "Evento de registro",
+  "registry.configTitle": "Configuración del registro",
+  "registry.admin": "Administrador",
+  "registry.feeReceiver": "Receptor de comisión",
+  "registry.registerFee": "Comisión de registro",
+  "registry.minimumStake": "Stake mínimo",
+  "registry.slashTimelock": "Bloqueo temporal de sanción",
+  "registry.writesPaused": "Escrituras pausadas",
+  "registry.pauseBanner":
+    "Las escrituras del registro están pausadas. El registro y otras acciones pueden fallar hasta que se reanude.",
+  "registry.configLoading": "Cargando la configuración del registro…",
+  "registry.configUnavailable":
+    "La configuración del registro no está disponible ahora.",
+  "registry.unknown": "Desconocido",
+  "registry.yes": "Sí",
+  "registry.no": "No",
+  "accounts.topTitle": "Cuentas principales",
+  "accounts.topDescription":
+    "Cuentas clasificadas por saldo de XLM nativo. Esta clasificación refleja las cuentas indexadas por esta implementación de Lumina y los saldos registrados por el indexador.",
+  "accounts.topLoading": "Cargando cuentas principales…",
 
   // ── Soroban transaction pipeline ──────────────────────────────────────
   "soroban.couldNotPrepare": "No se pudo preparar la transacción.",
