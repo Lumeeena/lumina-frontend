@@ -64,15 +64,24 @@ export default async function AccountsIndexPage({
         ]}
       />
 
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-[var(--color-text-primary)] mb-1">
-          Accounts
-        </h1>
-        <p className="text-sm text-[var(--color-text-muted)] max-w-2xl">
-          Accounts indexed by this Lumina deployment, ordered by most recent
-          activity. This list covers accounts the indexer has seen on the
-          network — not every account on Stellar.
-        </p>
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-[var(--color-text-primary)] mb-1">
+            Accounts
+          </h1>
+          <p className="text-sm text-[var(--color-text-muted)] max-w-2xl">
+            Accounts indexed by this Lumina deployment, ordered by most recent
+            activity. This list covers accounts the indexer has seen on the
+            network — not every account on Stellar.
+          </p>
+        </div>
+        <Link
+          href="/accounts/top"
+          className="inline-flex items-center gap-1 self-start rounded-lg border border-[var(--color-border-default)] px-4 py-2 text-sm font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-bg-subtle)] transition-colors"
+        >
+          Top accounts
+          <span aria-hidden="true">→</span>
+        </Link>
       </div>
 
       {unavailable ? (

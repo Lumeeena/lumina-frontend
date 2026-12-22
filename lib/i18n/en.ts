@@ -182,6 +182,12 @@ const en: MessageCatalogue = {
   "owner.noContractsHint":
     "Register one with the form to opt it into Lumina indexing.",
   "owner.deactivate": "Deactivate",
+  "owner.deregister": "Deregister",
+  "owner.deregistering": "Deregistering\u2026",
+  "owner.deregisterConfirm":
+    "Permanently remove {name} from the registry? This cannot be undone.",
+  "owner.deregistrationFailed": "Deregistration failed.",
+  "owner.pendingDeregister": "Deregister {contract}",
   "owner.preparing": "Preparing\u2026",
   "owner.approveInWallet": "Approve in wallet\u2026",
   "owner.active": "Active",
@@ -226,6 +232,25 @@ const en: MessageCatalogue = {
   "registryEvent.metadataUpdated": "Metadata updated",
   "registryEvent.ownershipTransferred": "Ownership transferred",
   "registryEvent.unknown": "Registry event",
+  "registry.configTitle": "Registry configuration",
+  "registry.admin": "Admin",
+  "registry.feeReceiver": "Fee receiver",
+  "registry.registerFee": "Register fee",
+  "registry.minimumStake": "Minimum stake",
+  "registry.slashTimelock": "Slash timelock",
+  "registry.writesPaused": "Writes paused",
+  "registry.pauseBanner":
+    "Registry writes are paused. Registration and other write actions may fail until the registry is unpaused.",
+  "registry.configLoading": "Loading registry configuration\u2026",
+  "registry.configUnavailable":
+    "Registry configuration is unavailable right now.",
+  "registry.unknown": "Unknown",
+  "registry.yes": "Yes",
+  "registry.no": "No",
+  "accounts.topTitle": "Top accounts",
+  "accounts.topDescription":
+    "Accounts ranked by native XLM balance. This ranking reflects accounts indexed by this Lumina deployment and the balances the indexer has recorded.",
+  "accounts.topLoading": "Loading top accounts\u2026",
 
   // ── Soroban transaction pipeline ──────────────────────────────────────
   "soroban.couldNotPrepare": "Could not prepare the transaction.",

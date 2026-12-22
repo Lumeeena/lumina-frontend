@@ -184,6 +184,12 @@ const pt: MessageCatalogue = {
   "owner.noContractsHint":
     "Registre um pelo formulário para incluí-lo na indexação da Lumina.",
   "owner.deactivate": "Desativar",
+  "owner.deregister": "Cancelar registro",
+  "owner.deregistering": "Cancelando registro…",
+  "owner.deregisterConfirm":
+    "Remover permanentemente {name} do registro? Esta ação não pode ser desfeita.",
+  "owner.deregistrationFailed": "Falha ao cancelar o registro.",
+  "owner.pendingDeregister": "Cancelar registro de {contract}",
   "owner.preparing": "Preparando…",
   "owner.approveInWallet": "Aprovar na carteira…",
   "owner.active": "Ativo",
@@ -228,6 +234,25 @@ const pt: MessageCatalogue = {
   "registryEvent.metadataUpdated": "Metadados atualizados",
   "registryEvent.ownershipTransferred": "Propriedade transferida",
   "registryEvent.unknown": "Evento de registro",
+  "registry.configTitle": "Configuração do registro",
+  "registry.admin": "Administrador",
+  "registry.feeReceiver": "Destinatário da taxa",
+  "registry.registerFee": "Taxa de registro",
+  "registry.minimumStake": "Stake mínimo",
+  "registry.slashTimelock": "Bloqueio de penalidade",
+  "registry.writesPaused": "Gravações pausadas",
+  "registry.pauseBanner":
+    "As gravações do registro estão pausadas. Registro e outras ações de gravação podem falhar até serem retomadas.",
+  "registry.configLoading": "Carregando configuração do registro…",
+  "registry.configUnavailable":
+    "A configuração do registro não está disponível no momento.",
+  "registry.unknown": "Desconhecido",
+  "registry.yes": "Sim",
+  "registry.no": "Não",
+  "accounts.topTitle": "Contas principais",
+  "accounts.topDescription":
+    "Contas classificadas pelo saldo nativo em XLM. Esta classificação reflete as contas indexadas por esta implementação Lumina e os saldos registrados pelo indexador.",
+  "accounts.topLoading": "Carregando contas principais…",
 
   // ── Soroban transaction pipeline ──────────────────────────────────────
   "soroban.couldNotPrepare": "Não foi possível preparar a transação.",

@@ -159,6 +159,11 @@ export interface MessageCatalogue {
   "owner.noContracts": string;
   "owner.noContractsHint": string;
   "owner.deactivate": string;
+  "owner.deregister": string;
+  "owner.deregistering": string;
+  "owner.deregisterConfirm": string;
+  "owner.deregistrationFailed": string;
+  "owner.pendingDeregister": string;
   "owner.preparing": string;
   "owner.approveInWallet": string;
   "owner.active": string;
@@ -198,6 +203,22 @@ export interface MessageCatalogue {
   "registryEvent.metadataUpdated": string;
   "registryEvent.ownershipTransferred": string;
   "registryEvent.unknown": string;
+  "registry.configTitle": string;
+  "registry.admin": string;
+  "registry.feeReceiver": string;
+  "registry.registerFee": string;
+  "registry.minimumStake": string;
+  "registry.slashTimelock": string;
+  "registry.writesPaused": string;
+  "registry.pauseBanner": string;
+  "registry.configLoading": string;
+  "registry.configUnavailable": string;
+  "registry.unknown": string;
+  "registry.yes": string;
+  "registry.no": string;
+  "accounts.topTitle": string;
+  "accounts.topDescription": string;
+  "accounts.topLoading": string;
 
   // ── Soroban transaction pipeline ──────────────────────────────────────
   "soroban.couldNotPrepare": string;

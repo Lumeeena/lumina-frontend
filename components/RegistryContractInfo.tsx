@@ -6,17 +6,26 @@ import CopyAddressButton from "@/components/CopyAddressButton";
 import {
   checkRegistryVersion,
   EXPECTED_REGISTRY_VERSION,
+  getRegistryConfig,
   getRegistryVersion,
+  isRegistryPaused,
   NETWORK_PASSPHRASE,
   REGISTRY_CONTRACT_ID,
+  type RegistryConfig,
 } from "@/lib/registry";
+import { formatStroops, truncateAddress } from "@/lib/formatters";
 import { DEFAULT_NETWORK, networkForPassphrase, withNetwork } from "@/lib/network";
+import { t } from "@/lib/i18n";
 
 export interface RegistryContractInfoProps {
   contractId?: string;
   passphrase?: string;
   /** Reads the deployed build number; injected so tests need no RPC. */
   readVersion?: () => Promise<number>;
+  /** Reads registry config; injected so tests need no RPC. */
+  readConfig?: () => Promise<RegistryConfig>;
+  /** Reads pause state; injected so tests need no RPC. */
+  readPaused?: () => Promise<boolean>;
 }
 
 /**
@@ -28,8 +37,13 @@ export default function RegistryContractInfo({
   contractId = REGISTRY_CONTRACT_ID,
   passphrase = NETWORK_PASSPHRASE,
   readVersion = getRegistryVersion,
+  readConfig = getRegistryConfig,
+  readPaused = isRegistryPaused,
 }: RegistryContractInfoProps) {
   const [versionWarning, setVersionWarning] = useState<string | null>(null);
+  const [config, setConfig] = useState<RegistryConfig | null>(null);
+  const [configError, setConfigError] = useState(false);
+  const [paused, setPaused] = useState<boolean | null>(null);
   const network = networkForPassphrase(passphrase);
 
   useEffect(() => {
@@ -54,6 +68,37 @@ export default function RegistryContractInfo({
       cancelled = true;
     };
   }, [readVersion]);
+
+  useEffect(() => {
+    let cancelled = false;
+    readConfig().then(
+      (value) => {
+        if (!cancelled) setConfig(value);
+      },
+      () => {
+        if (!cancelled) setConfigError(true);
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [readConfig]);
+
+  useEffect(() => {
+    let cancelled = false;
+    readPaused().then(
+      (value) => {
+        if (!cancelled) setPaused(value);
+      },
+      () => {
+        // If pause state cannot be read, do not block the page; the contract
+        // remains the source of truth.
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [readPaused]);
 
   return (
     <section
@@ -86,6 +131,73 @@ export default function RegistryContractInfo({
           {versionWarning}
         </p>
       )}
+      {paused && (
+        <p
+          role="status"
+          aria-live="polite"
+          className="mt-3 rounded-lg border border-[var(--color-warning-border,#f59e0b)] bg-[var(--color-warning-bg,#fffbeb)] px-3 py-2 text-[var(--color-warning-text,#92400e)]"
+        >
+          {t("registry.pauseBanner")}
+        </p>
+      )}
+
+      <div className="mt-4 border-t border-[var(--color-border-default)] pt-3">
+        <h3 className="text-xs font-bold uppercase tracking-[0.06em] text-[var(--color-text-muted)] mb-2">
+          {t("registry.configTitle")}
+        </h3>
+        {config ? (
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs">
+            <div>
+              <dt className="text-[var(--color-text-muted)]">{t("registry.admin")}</dt>
+              <dd className="mono text-[var(--color-text-primary)] break-all" title={config.admin}>
+                {truncateAddress(config.admin, 8)}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[var(--color-text-muted)]">{t("registry.feeReceiver")}</dt>
+              <dd className="mono text-[var(--color-text-primary)] break-all" title={config.feeReceiver}>
+                {truncateAddress(config.feeReceiver, 8)}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[var(--color-text-muted)]">{t("registry.registerFee")}</dt>
+              <dd className="mono text-[var(--color-text-primary)]">
+                {formatStroops(config.registerFee)} XLM
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[var(--color-text-muted)]">{t("registry.minimumStake")}</dt>
+              <dd className="mono text-[var(--color-text-primary)]">
+                {formatStroops(config.minStake)} XLM
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[var(--color-text-muted)]">{t("registry.slashTimelock")}</dt>
+              <dd className="mono text-[var(--color-text-primary)]">
+                {config.slashTimelockLedgers.toLocaleString()} ledgers
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[var(--color-text-muted)]">{t("registry.writesPaused")}</dt>
+              <dd className="text-[var(--color-text-primary)]">
+                {paused == null
+                  ? t("registry.unknown")
+                  : paused
+                    ? t("registry.yes")
+                    : t("registry.no")}
+              </dd>
+            </div>
+          </dl>
+        ) : configError ? (
+          <p className="text-xs text-[var(--color-text-muted)]">
+            {t("registry.configUnavailable")}
+          </p>
+        ) : (
+          <p className="text-xs text-[var(--color-text-muted)]">
+            {t("registry.configLoading")}
+          </p>
+        )}
+      </div>
     </section>
   );
 }

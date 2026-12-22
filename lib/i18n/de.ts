@@ -186,6 +186,12 @@ const de: MessageCatalogue = {
   "owner.noContractsHint":
     "Registrieren Sie einen mit dem Formular, um ihn in die Lumina-Indizierung aufzunehmen.",
   "owner.deactivate": "Deaktivieren",
+  "owner.deregister": "Registrierung entfernen",
+  "owner.deregistering": "Registrierung wird entfernt\u2026",
+  "owner.deregisterConfirm":
+    "{name} dauerhaft aus der Registrierung entfernen? Dies kann nicht rückgängig gemacht werden.",
+  "owner.deregistrationFailed": "Die Registrierung konnte nicht entfernt werden.",
+  "owner.pendingDeregister": "Registrierung {contract} entfernen",
   "owner.preparing": "Vorbereiten\u2026",
   "owner.approveInWallet": "Im Wallet genehmigen\u2026",
   "owner.active": "Aktiv",
@@ -233,6 +239,25 @@ const de: MessageCatalogue = {
   "registryEvent.metadataUpdated": "Metadaten aktualisiert",
   "registryEvent.ownershipTransferred": "Eigentum übertragen",
   "registryEvent.unknown": "Registry-Ereignis",
+  "registry.configTitle": "Registry-Konfiguration",
+  "registry.admin": "Administrator",
+  "registry.feeReceiver": "Gebührenempfänger",
+  "registry.registerFee": "Registrierungsgebühr",
+  "registry.minimumStake": "Mindesteinsatz",
+  "registry.slashTimelock": "Slash-Sperrfrist",
+  "registry.writesPaused": "Schreibzugriffe pausiert",
+  "registry.pauseBanner":
+    "Registry-Schreibzugriffe sind pausiert. Registrierung und andere Schreibaktionen können bis zur Reaktivierung fehlschlagen.",
+  "registry.configLoading": "Registry-Konfiguration wird geladen\u2026",
+  "registry.configUnavailable":
+    "Die Registry-Konfiguration ist derzeit nicht verfügbar.",
+  "registry.unknown": "Unbekannt",
+  "registry.yes": "Ja",
+  "registry.no": "Nein",
+  "accounts.topTitle": "Top-Konten",
+  "accounts.topDescription":
+    "Konten nach ihrem nativen XLM-Guthaben sortiert. Diese Rangliste basiert auf Konten und Salden, die von dieser Lumina-Instanz indiziert wurden.",
+  "accounts.topLoading": "Top-Konten werden geladen\u2026",
 
   // ── Soroban transaction pipeline ──────────────────────────────────────
   "soroban.couldNotPrepare": "Die Transaktion konnte nicht vorbereitet werden.",
