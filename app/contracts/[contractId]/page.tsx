@@ -15,7 +15,9 @@ import {
 } from "@/lib/contractStorage";
 import {
   ContractStorageEntriesDocument,
+  ContractTokenTransfersDocument,
   type ContractStorageEntriesQuery,
+  type ContractTokenTransfersQuery,
 } from "@/lib/generated/graphql";
 import BackendUnavailable from "@/components/BackendUnavailable";
 import CopyAddressButton from "@/components/CopyAddressButton";
@@ -36,15 +38,17 @@ export function generateMetadata({
     const short = truncateAddress(contractId, 6);
     return routeMetadata({
       label: `Contract ${short}`,
-      description: `Soroban contract ${contractId}: storage entries and history, indexed on Lumina.`,
+      description: `Soroban contract ${contractId}: storage entries and token transfers, indexed on Lumina.`,
       path: `/contracts/${contractId}`,
     });
   });
 }
 
 const CONTRACT_STORAGE_PAGE_SIZE = 25;
+const CONTRACT_TOKEN_TRANSFERS_PAGE_SIZE = 25;
 
 type StorageItem = ContractStorageEntriesQuery["contractStorageEntries"]["items"][number];
+type TokenTransferItem = ContractTokenTransfersQuery["tokenTransfers"]["items"][number];
 
 async function getContractStorage(
   contractId: string,
@@ -64,6 +68,30 @@ async function getContractStorage(
       durability: filters.durability ?? null,
     });
     return { ...data.contractStorageEntries, unavailable: false };
+  } catch {
+    return {
+      items: [],
+      pageInfo: { hasNextPage: false, cursor: null },
+      unavailable: true,
+    };
+  }
+}
+
+async function getContractTokenTransfers(
+  contractId: string,
+  cursor?: string,
+): Promise<{
+  items: TokenTransferItem[];
+  pageInfo: { hasNextPage: boolean; cursor: string | null };
+  unavailable: boolean;
+}> {
+  try {
+    const data = await gqlFetch(GRAPHQL_URL, ContractTokenTransfersDocument, {
+      contractId,
+      limit: CONTRACT_TOKEN_TRANSFERS_PAGE_SIZE,
+      cursor: cursor ?? null,
+    });
+    return { ...data.tokenTransfers, unavailable: false };
   } catch {
     return {
       items: [],
@@ -129,16 +157,26 @@ export default async function ContractPage({
   const query = await searchParams;
   const filters = parseStorageFilters(query);
   const storageCursor = singleParam(query.storageCursor) || undefined;
+  const activeTab = singleParam(query.tab) === "transfers" ? "transfers" : "storage";
+  const transferCursor = singleParam(query.transferCursor) || undefined;
   const filtersActive = Boolean(
     filters.keyPrefix || filters.durability || filters.invalidKeyPrefix,
   );
 
-  const [storage, contractInterface] = await Promise.all([
+  const [storage, contractInterface, transfers] = await Promise.all([
     getContractStorage(contractId, filters, storageCursor),
     getContractInterface(GRAPHQL_URL, contractId),
+    activeTab === "transfers"
+      ? getContractTokenTransfers(contractId, transferCursor)
+      : Promise.resolve(null),
   ]);
 
   const { deployment } = contractInterface;
+  const transferHref = (cursor?: string | null) => {
+    const params = new URLSearchParams({ tab: "transfers" });
+    if (cursor) params.set("transferCursor", cursor);
+    return `/contracts/${encodeURIComponent(contractId)}?${params}`;
+  };
 
   return (
     <div className="max-w-[1160px] mx-auto px-4 sm:px-7 py-12">
@@ -164,7 +202,7 @@ export default async function ContractPage({
         <ContractActions contract={contractInterface} contractId={contractId} />
       </div>
       <p className="text-[var(--color-text-muted)] text-[13px] mb-6">
-        Soroban contract interface and storage
+        Soroban contract interface, storage and token transfers
       </p>
 
       {/* Deployment details section (#379) */}
@@ -270,13 +308,39 @@ export default async function ContractPage({
         )}
       </section>
 
-      <section aria-labelledby="storage-heading" className="mb-8">
-        <h2
-          id="storage-heading"
-          className="font-extrabold text-base mb-3 text-[var(--color-text-primary)]"
+      <nav
+        aria-label="Contract data"
+        className="flex gap-2 border-b border-[var(--color-border-default)] mb-5"
+      >
+        <Link
+          href={storageHref(contractId, filters)}
+          aria-current={activeTab === "storage" ? "page" : undefined}
+          className={`px-4 py-2 text-sm font-semibold border-b-2 ${
+            activeTab === "storage"
+              ? "border-[var(--color-accent-fill)] text-[var(--color-accent-text)]"
+              : "border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
+          }`}
         >
           Storage Entries
-        </h2>
+        </Link>
+        <Link
+          href={transferHref()}
+          aria-current={activeTab === "transfers" ? "page" : undefined}
+          className={`px-4 py-2 text-sm font-semibold border-b-2 ${
+            activeTab === "transfers"
+              ? "border-[var(--color-accent-fill)] text-[var(--color-accent-text)]"
+              : "border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
+          }`}
+        >
+          Token Transfers
+        </Link>
+      </nav>
+
+      {activeTab === "storage" && (
+        <section aria-labelledby="storage-heading" className="mb-8">
+          <h2 id="storage-heading" className="sr-only">
+            Storage Entries
+          </h2>
 
         {storage.unavailable ? (
           <BackendUnavailable />
@@ -421,7 +485,97 @@ export default async function ContractPage({
             )}
           </>
         )}
-      </section>
+        </section>
+      )}
+
+      {activeTab === "transfers" && (
+        <section aria-labelledby="transfers-heading" className="mb-8">
+          <h2 className="font-extrabold text-base mb-3 text-[var(--color-text-primary)]">
+            <span id="transfers-heading">Token Transfers</span>
+          </h2>
+          {transfers?.unavailable ? (
+            <BackendUnavailable />
+          ) : !transfers || transfers.items.length === 0 ? (
+            <div className="rounded-xl border border-[var(--color-border-default)] bg-[var(--color-bg-subtle)] p-8 text-center">
+              <p className="text-sm text-[var(--color-text-muted)]">
+                No token transfers indexed for this contract yet.
+              </p>
+            </div>
+          ) : (
+            <>
+              <div className="rounded-xl border border-[var(--color-border-default)] overflow-x-auto mb-4">
+                <table className="w-full text-sm border-collapse">
+                  <caption className="sr-only">Token transfers for this contract</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" className={th}>From</th>
+                      <th scope="col" className={th}>To</th>
+                      <th scope="col" className={th}>Amount</th>
+                      <th scope="col" className={th}>Ledger</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {transfers.items.map((transfer, index) => (
+                      <tr
+                        key={`${transfer.ledger}-${transfer.from}-${transfer.to}-${index}`}
+                        className="border-b border-[var(--color-bg-overlay)] last:border-0"
+                      >
+                        <td className="py-2.5 px-3 mono text-xs">
+                          <Link
+                            href={`/accounts/${transfer.from}`}
+                            className="text-[var(--color-accent-text)] hover:underline"
+                            title={transfer.from}
+                          >
+                            {truncateAddress(transfer.from, 6)}
+                          </Link>
+                        </td>
+                        <td className="py-2.5 px-3 mono text-xs">
+                          <Link
+                            href={`/accounts/${transfer.to}`}
+                            className="text-[var(--color-accent-text)] hover:underline"
+                            title={transfer.to}
+                          >
+                            {truncateAddress(transfer.to, 6)}
+                          </Link>
+                        </td>
+                        <td className="py-2.5 px-3 mono text-xs text-[var(--color-text-primary)]">
+                          {transfer.amount}
+                        </td>
+                        <td className="py-2.5 px-3 mono text-xs">
+                          <Link
+                            href={`/ledgers/${transfer.ledger}`}
+                            className="text-[var(--color-accent-text)] hover:underline"
+                          >
+                            {transfer.ledger.toLocaleString()}
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="flex justify-end gap-3">
+                {transferCursor && (
+                  <Link
+                    href={transferHref()}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--color-border-default)] px-4 py-2 text-sm font-medium text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-raised)] transition-colors"
+                  >
+                    ← First page
+                  </Link>
+                )}
+                {transfers.pageInfo.hasNextPage && transfers.pageInfo.cursor && (
+                  <Link
+                    href={transferHref(transfers.pageInfo.cursor)}
+                    className="inline-flex items-center gap-1 rounded-lg bg-[var(--color-accent-fill)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition-opacity"
+                  >
+                    Next →
+                  </Link>
+                )}
+              </div>
+            </>
+          )}
+        </section>
+      )}
     </div>
   );
 }

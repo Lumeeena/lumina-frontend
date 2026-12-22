@@ -1513,3 +1513,39 @@ export const ContractStorageEntriesDocument = new TypedDocumentString(`
   }
 }
     `) as unknown as TypedDocumentString<ContractStorageEntriesQuery, ContractStorageEntriesQueryVariables>;
+
+export type ContractTokenTransfersQueryVariables = Exact<{
+  contractId: Scalars['String']['input'];
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  cursor?: InputMaybe<Scalars['String']['input']>;
+  network?: InputMaybe<Network>;
+}>;
+
+export type ContractTokenTransfersQuery = {
+  tokenTransfers: {
+    items: Array<{
+      from: string;
+      to: string;
+      amount: string;
+      ledger: number;
+    }>;
+    pageInfo: { hasNextPage: boolean; cursor: string | null };
+  };
+};
+
+export const ContractTokenTransfersDocument = new TypedDocumentString(`
+    query ContractTokenTransfers($contractId: String!, $limit: Int, $cursor: String, $network: Network) {
+  tokenTransfers(contractId: $contractId, limit: $limit, cursor: $cursor, network: $network) {
+    items {
+      from
+      to
+      amount
+      ledger
+    }
+    pageInfo {
+      hasNextPage
+      cursor
+    }
+  }
+}
+    `) as unknown as TypedDocumentString<ContractTokenTransfersQuery, ContractTokenTransfersQueryVariables>;

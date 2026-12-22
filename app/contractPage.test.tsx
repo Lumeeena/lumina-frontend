@@ -49,11 +49,13 @@ function contractInterface(
   };
 }
 
-async function renderPage() {
+async function renderPage(
+  searchParams: Record<string, string | string[] | undefined> = {},
+) {
   return render(
     await ContractPage({
       params: Promise.resolve({ contractId: CONTRACT }),
-      searchParams: Promise.resolve({}),
+      searchParams: Promise.resolve(searchParams),
     }),
   );
 }
@@ -138,5 +140,58 @@ describe("ContractPage deployment section", () => {
     expect(
       within(deploymentSection()).getAllByText("Unavailable"),
     ).toHaveLength(2);
+  });
+
+  it("shows paginated token transfers with linked addresses and ledger", async () => {
+    gqlFetch.mockImplementation((_url, document) => {
+      if (document.toString().includes("query ContractTokenTransfers")) {
+        return Promise.resolve({
+          tokenTransfers: {
+            items: [
+              {
+                from: DEPLOYER,
+                to: SIBLING,
+                amount: "12.5",
+                ledger: 1234,
+              },
+            ],
+            pageInfo: { hasNextPage: true, cursor: "next-cursor" },
+          },
+        });
+      }
+      return Promise.resolve({
+        contractStorageEntries: {
+          items: [],
+          pageInfo: { hasNextPage: false, cursor: null },
+        },
+      });
+    });
+    getContractInterface.mockResolvedValue(contractInterface(null));
+    await renderPage({ tab: "transfers" });
+
+    expect(
+      screen.getByRole("link", { name: "Token Transfers" }),
+    ).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("columnheader", { name: "From" })).toBeTruthy();
+    expect(screen.getByRole("columnheader", { name: "To" })).toBeTruthy();
+    expect(screen.getByRole("columnheader", { name: "Amount" })).toBeTruthy();
+    expect(screen.getByRole("columnheader", { name: "Ledger" })).toBeTruthy();
+    expect(screen.getByText("12.5")).toBeTruthy();
+    expect(screen.getByTitle(DEPLOYER).closest("a")).toHaveAttribute(
+      "href",
+      `/accounts/${DEPLOYER}`,
+    );
+    expect(screen.getByTitle(SIBLING).closest("a")).toHaveAttribute(
+      "href",
+      `/accounts/${SIBLING}`,
+    );
+    expect(screen.getByRole("link", { name: "1,234" })).toHaveAttribute(
+      "href",
+      "/ledgers/1234",
+    );
+    expect(screen.getByRole("link", { name: "Next →" })).toHaveAttribute(
+      "href",
+      `/contracts/${CONTRACT}?tab=transfers&transferCursor=next-cursor`,
+    );
   });
 });
