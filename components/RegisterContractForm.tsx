@@ -11,7 +11,7 @@
 import { useEffect, useState } from 'react';
 import { nativeToScVal } from '@stellar/stellar-sdk/base';
 import { REGISTRY_CATEGORIES, type RegistryCategory } from '@/lib/categories';
-import { NETWORK_PASSPHRASE, REGISTRY_CONTRACT_ID, SOROBAN_RPC_URL } from '@/lib/registry';
+import { CATEGORY_MESSAGE_KEYS, NETWORK_PASSPHRASE, REGISTRY_CONTRACT_ID, SOROBAN_RPC_URL } from '@/lib/registry';
 import { createStellarDriver, submitContractCall, WalletRejectedError, type TxPhase } from '@/lib/sorobanTx';
 import { trackTransaction } from '@/lib/pendingTransactions';
 import { formatStroops } from '@/lib/formatters';
@@ -170,7 +170,7 @@ export default function RegisterContractForm({
     const input: RegistrationInput = {
       contractId: contractId.trim(),
       name: name.trim(),
-      description: description.trim() || 'No description provided.',
+      description: description.trim() || t('register.noDescription'),
       categories,
     };
     if (!input.contractId || !input.name) return;
@@ -230,7 +230,7 @@ export default function RegisterContractForm({
         label={t('register.contractId')}
         value={contractId}
         onChange={e => setContractId(e.target.value)}
-        placeholder="CABC...EXAMPLE"
+        placeholder={t('register.contractIdPlaceholder')}
         inputClassName="mono"
         required
       />
@@ -240,7 +240,7 @@ export default function RegisterContractForm({
         label={t('register.projectName')}
         value={name}
         onChange={e => setName(e.target.value)}
-        placeholder="My Protocol"
+        placeholder={t('register.namePlaceholder')}
         required
       />
 
@@ -250,7 +250,7 @@ export default function RegisterContractForm({
         value={description}
         onChange={e => setDescription(e.target.value)}
         rows={3}
-        placeholder="A DeFi protocol on Stellar"
+        placeholder={t('register.descriptionPlaceholder')}
         inputClassName="resize-y"
       />
 
@@ -278,7 +278,7 @@ export default function RegisterContractForm({
                     : 'bg-[var(--color-bg-base)] text-[var(--color-text-secondary)] border-[var(--color-border-default)] hover:border-[var(--color-border-strong)]'
                 }`}
               >
-                {category}
+                {t(CATEGORY_MESSAGE_KEYS[category])}
               </button>
             );
           })}

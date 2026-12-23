@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { truncateAddress } from "@/lib/formatters";
+import { t } from "@/lib/i18n";
 
 interface ContractLinkProps {
   contractId: string;
@@ -21,7 +22,7 @@ export default function ContractLink({
   return (
     <Link
       href={`/contracts/${contractId}`}
-      aria-label={`Contract ${contractId}`}
+      aria-label={t("common.contractLabel", { contractId })}
       className={`text-[var(--color-accent-text)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-fill)] mono ${className}`}
       title={contractId}
     >

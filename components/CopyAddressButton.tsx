@@ -55,7 +55,7 @@ export default function CopyAddressButton({
       addToast({
         type: "error",
         title: t("copy.failed"),
-        message: "Select and copy the address manually.",
+        message: t("copy.manualHint"),
       });
     }
   }

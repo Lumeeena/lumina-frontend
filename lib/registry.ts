@@ -20,6 +20,7 @@ import {
   xdr,
 } from "@stellar/stellar-sdk/base";
 import { Api, Server } from "@stellar/stellar-sdk/rpc";
+import type { MessageKey } from "./i18n/types";
 
 export const REGISTRY_CONTRACT_ID =
   process.env.NEXT_PUBLIC_REGISTRY_CONTRACT_ID ??
@@ -91,6 +92,18 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   Oracle: "Oracle",
   Dao: "DAO",
   Other: "Other",
+};
+
+export const CATEGORY_MESSAGE_KEYS: Record<Category, MessageKey> = {
+  DeFi: "registry.category.DeFi",
+  Nft: "registry.category.Nft",
+  Gaming: "registry.category.Gaming",
+  Identity: "registry.category.Identity",
+  Infrastructure: "registry.category.Infrastructure",
+  Payments: "registry.category.Payments",
+  Oracle: "registry.category.Oracle",
+  Dao: "registry.category.Dao",
+  Other: "registry.category.Other",
 };
 
 export function isCategory(

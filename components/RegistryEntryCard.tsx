@@ -7,9 +7,9 @@
  * per-contract read, so it is fetched the first time the section is expanded
  * rather than for every row up front.
  */
-import type { RegistryProfile } from '@/lib/registry';
+import type { Category, RegistryProfile } from '@/lib/registry';
 import RegistrySlashHistory from './RegistrySlashHistory';
-import { CATEGORY_LABELS } from '@/lib/registry';
+import { CATEGORY_MESSAGE_KEYS } from '@/lib/registry';
 import { LifetimeSlashedBadge, StakeBadge, VerifiedBadge } from './RegistryBadges';
 import ContractLink from './ContractLink';
 import { t } from '@/lib/i18n';
@@ -43,7 +43,9 @@ export default function RegistryEntryCard({ profile }: RegistryEntryCardProps) {
               key={category}
               className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--color-accent-surface)] text-[var(--color-accent-text)]"
             >
-              {CATEGORY_LABELS[category]}
+              {category in CATEGORY_MESSAGE_KEYS
+                ? t(CATEGORY_MESSAGE_KEYS[category as Category])
+                : category}
             </li>
           ))}
         </ul>

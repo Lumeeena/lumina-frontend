@@ -145,6 +145,7 @@ const de: MessageCatalogue = {
   "copy.copiedAddress": "Adresse in die Zwischenablage kopiert",
   "copy.copyHash": "Transaktionshash in die Zwischenablage kopieren",
   "copy.copiedHash": "Transaktionshash in die Zwischenablage kopiert",
+  "copy.manualHint": "Wählen Sie die Adresse aus und kopieren Sie sie manuell.",
 
   // ── Load more footer ──────────────────────────────────────────────────
   "loadMore.loadMore": "Mehr laden",
@@ -165,8 +166,12 @@ const de: MessageCatalogue = {
 
   // ── Register contract form ────────────────────────────────────────────
   "register.contractId": "Vertrags-ID",
+  "register.contractIdPlaceholder": "CABC...BEISPIEL",
   "register.projectName": "Projektname",
+  "register.namePlaceholder": "Mein Protokoll",
   "register.description": "Beschreibung",
+  "register.descriptionPlaceholder": "Ein DeFi-Protokoll auf Stellar",
+  "register.noDescription": "Keine Beschreibung angegeben.",
   "register.categoriesLabel": "Kategorien",
   "register.categoriesHint": "(mindestens eine auswählen)",
   "register.selectCategory": "Wählen Sie mindestens eine Kategorie.",
@@ -335,6 +340,9 @@ const de: MessageCatalogue = {
   "common.copy": "Kopieren",
   "common.copied": "Kopiert!",
   "common.xlm": "XLM",
+  "common.contractLabel": "Vertrag {contractId}",
+  "common.timeWithTimezone": "{time} (Ihre lokale Zeitzone)",
+  "common.timeAriaLabel": "{relative}; {absolute} (Ihre lokale Zeitzone)",
 
   // ── Skip link ─────────────────────────────────────────────────────────
   "skipLink.skipToMain": "Zum Hauptinhalt springen",
@@ -427,9 +435,22 @@ const de: MessageCatalogue = {
 
   // ── Registry page ─────────────────────────────────────────────────────
   "registry.loading": "Registry wird geladen\u2026",
+  "registry.loadingState": "Registry wird geladen",
+  "registry.descriptionNetwork":
+    "Ein on-chain Soroban-Manifest der Verträge, die Lumina indexiert. Registrieren Sie Ihren Vertrag, um in die priorisierte Indizierung aufgenommen zu werden \u2014 permissionslos, auf Stellar/Soroban {network}.",
+  "registry.unavailableTitle": "Die Registry ist auf {network} nicht bereitgestellt",
+  "registry.unavailableBody":
+    "Die Registry ist ein einziger Vertrag, und diese Bereitstellung stellt sie nur auf {deployedOn} bereit. Auf {selected} gibt es nichts aufzulisten oder zu registrieren.",
+  "registry.openRegistry": "{network}-Registry öffnen",
+  "registry.unknownNetworkPassphrase":
+    "Die Netzwerk-Passphrase dieser Bereitstellung passt zu keinem Lumina bekannten Netzwerk, daher hat die Registry kein Netzwerk zum Lesen.",
+  "registry.implicitNetwork":
+    "Die Registry wird nur auf {network} bereitgestellt, daher zeigt diese Seite {network}.",
   "registry.sessionRestoreFailed": "Ihre gespeicherte Wallet-Sitzung konnte nicht wiederhergestellt werden.",
   "registry.networkMismatchTitle": "Falsches Netzwerk",
   "registry.networkMismatch": "Ihr Wallet verwendet {walletNetwork}, diese App jedoch {appNetwork}. Wechseln Sie in Ihrem Wallet zum Stellar-Testnetz und versuchen Sie es erneut.",
+  "registry.networkMismatchHint":
+    "Wechseln Sie in Ihrem Wallet zum Stellar-Testnetz und versuchen Sie es erneut.",
   "registry.connectFailed": "Verbindung mit Ihrem Wallet konnte nicht hergestellt werden.",
   "registry.disconnectFailed": "Ihr Wallet konnte nicht getrennt werden. Trennen Sie die Verbindung in der Wallet-Erweiterung und laden Sie diese Seite neu.",
   "registry.walletRetry": "{error} \u00d6ffnen Sie Ihr Wallet und w\u00e4hlen Sie \u201eWallet verbinden\u201c, um es erneut zu versuchen.",
@@ -462,6 +483,16 @@ const de: MessageCatalogue = {
   "registry.noActiveContracts": "Keine aktiven {category}-Verträge.",
   "registry.noContractsYet": "Noch keine Verträge registriert.",
   "registry.couldNotReach": "Registry-Vertrag konnte nicht erreicht werden.",
+  "registry.dataUnavailable": "Registry-Daten sind vorübergehend nicht verfügbar.",
+  "registry.contractInfoTitle": "Registry-Vertrag",
+  "registry.networkLabel": "Netzwerk: {network}",
+  "registry.unknownNetwork": "Unbekanntes Netzwerk",
+  "registry.openInspector": "Im Vertragsinspektor öffnen",
+  "registry.versionMismatch":
+    "Diese Registry hat Version {onChain}, aber dieses Frontend erwartet Version {expected}. Die Registrierung ist blockiert, bis sie übereinstimmen.",
+  "registry.versionMissing":
+    "Diese Registry meldet keine Version, daher passt sie möglicherweise nicht zu diesem Frontend (erwartet Version {expected}).",
+  "registry.ledgers": "{count} Ledger",
 
   // ── GraphQL page ──────────────────────────────────────────────────────
   "graphql.heading": "GraphQL Playground",
@@ -840,6 +871,14 @@ const de: MessageCatalogue = {
   "registryEntryCard.retryHistory": "Verlauf erneut versuchen",
   "registryEntryCard.noSlashes": "Keine Slashes aufgezeichnet.",
   "registryEntryCard.ledger": "Ledger {ledger}",
+  // ── registryBadges ──
+  "registryBadges.verified": "Verifiziert",
+  "registryBadges.attested": "Von der Registry-Governance bestätigt",
+  "registryBadges.staked": "Gestakt {amount} XLM",
+  "registryBadges.stakeTitle": "Aktueller Stake für diese Registrierung",
+  "registryBadges.slashed": "Gekürzt {amount} XLM",
+  "registryBadges.slashedTitle":
+    "Lebenszeit-Gesamtsumme von der Registry-Governance gekürzt",
   // ── searchBar ──
   "searchBar.searchKindAccount": "Konto",
   "searchBar.searchKindContract": "Vertrag",

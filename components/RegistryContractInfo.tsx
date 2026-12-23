@@ -53,13 +53,18 @@ export default function RegistryContractInfo({
         const status = checkRegistryVersion(onChain);
         if (cancelled || status.status === "match") return;
         setVersionWarning(
-          `This registry is version ${onChain}, but this frontend expects version ${EXPECTED_REGISTRY_VERSION}. Registering is blocked until they match.`,
+          t("registry.versionMismatch", {
+            onChain,
+            expected: EXPECTED_REGISTRY_VERSION,
+          }),
         );
       },
       () => {
         if (!cancelled) {
           setVersionWarning(
-            `This registry does not report a version, so it may not match this frontend (expects version ${EXPECTED_REGISTRY_VERSION}).`,
+            t("registry.versionMissing", {
+              expected: EXPECTED_REGISTRY_VERSION,
+            }),
           );
         }
       },
@@ -109,10 +114,12 @@ export default function RegistryContractInfo({
         id="registry-contract-heading"
         className="font-bold text-[var(--color-text-primary)] mb-2"
       >
-        Registry contract
+        {t("registry.contractInfoTitle")}
       </h2>
       <p className="text-[var(--color-text-muted)] mb-2">
-        Network: {network ? network.label : "Unknown network"}
+        {t("registry.networkLabel", {
+          network: network ? network.label : t("registry.unknownNetwork"),
+        })}
       </p>
       <div className="flex flex-wrap items-center gap-3 mb-2">
         <code className="mono break-all text-[var(--color-text-primary)]">
@@ -124,7 +131,7 @@ export default function RegistryContractInfo({
         href={withNetwork(`/contracts/${contractId}`, network?.id ?? DEFAULT_NETWORK)}
         className="text-[var(--color-accent-text)] hover:underline"
       >
-        Open in contract inspector
+        {t("registry.openInspector")}
       </Link>
       {versionWarning && (
         <p role="alert" className="mt-3 text-[var(--color-error-text)]">
@@ -174,7 +181,9 @@ export default function RegistryContractInfo({
             <div>
               <dt className="text-[var(--color-text-muted)]">{t("registry.slashTimelock")}</dt>
               <dd className="mono text-[var(--color-text-primary)]">
-                {config.slashTimelockLedgers.toLocaleString()} ledgers
+                {t("registry.ledgers", {
+                  count: config.slashTimelockLedgers.toLocaleString(),
+                })}
               </dd>
             </div>
             <div>
