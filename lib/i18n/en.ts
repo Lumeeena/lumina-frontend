@@ -141,6 +141,7 @@ const en: MessageCatalogue = {
   "copy.copiedAddress": "Address copied to clipboard",
   "copy.copyHash": "Copy transaction hash to clipboard",
   "copy.copiedHash": "Transaction hash copied to clipboard",
+  "copy.manualHint": "Select and copy the address manually.",
 
   // ── Load more footer ──────────────────────────────────────────────────
   "loadMore.loadMore": "Load more",
@@ -161,8 +162,12 @@ const en: MessageCatalogue = {
 
   // ── Register contract form ────────────────────────────────────────────
   "register.contractId": "Contract ID",
+  "register.contractIdPlaceholder": "CABC...EXAMPLE",
   "register.projectName": "Project Name",
+  "register.namePlaceholder": "My Protocol",
   "register.description": "Description",
+  "register.descriptionPlaceholder": "A DeFi protocol on Stellar",
+  "register.noDescription": "No description provided.",
   "register.categoriesLabel": "Categories",
   "register.categoriesHint": "(pick at least one)",
   "register.selectCategory": "Select at least one category.",
@@ -328,6 +333,9 @@ const en: MessageCatalogue = {
   "common.copy": "Copy",
   "common.copied": "Copied!",
   "common.xlm": "XLM",
+  "common.contractLabel": "Contract {contractId}",
+  "common.timeWithTimezone": "{time} (your local timezone)",
+  "common.timeAriaLabel": "{relative}; {absolute} (your local timezone)",
 
   // ── Skip link ─────────────────────────────────────────────────────────
   "skipLink.skipToMain": "Skip to main content",
@@ -419,9 +427,22 @@ const en: MessageCatalogue = {
 
   // ── Registry page ─────────────────────────────────────────────────────
   "registry.loading": "Loading registry\u2026",
+  "registry.loadingState": "Loading registry",
+  "registry.descriptionNetwork":
+    "An on-chain Soroban manifest of contracts Lumina indexes. Register your contract to opt into priority indexing \u2014 permissionless, on Stellar/Soroban {network}.",
+  "registry.unavailableTitle": "The Registry is not deployed on {network}",
+  "registry.unavailableBody":
+    "The Registry is a single contract, and this deployment only serves it on {deployedOn}. There is nothing to list or register on {selected}.",
+  "registry.openRegistry": "Open the {network} Registry",
+  "registry.unknownNetworkPassphrase":
+    "This deployment's network passphrase does not match a network Lumina knows, so the Registry has no network to read from.",
+  "registry.implicitNetwork":
+    "The Registry is deployed on {network} only, so this page shows {network}.",
   "registry.sessionRestoreFailed": "Your saved wallet session could not be restored.",
   "registry.networkMismatchTitle": "Network Mismatch",
   "registry.networkMismatch": "Your wallet is on {walletNetwork}, but this app uses {appNetwork}. Switch your wallet to the Stellar testnet before trying again.",
+  "registry.networkMismatchHint":
+    "Switch your wallet to the Stellar testnet before trying again.",
   "registry.connectFailed": "Could not connect to your wallet.",
   "registry.disconnectFailed": "Could not disconnect your wallet. Disconnect in the wallet extension, then refresh this page.",
   "registry.walletRetry": "{error} Open your wallet and choose Connect Wallet to try again.",
@@ -453,6 +474,16 @@ const en: MessageCatalogue = {
   "registry.noActiveContracts": "No active {category} contracts.",
   "registry.noContractsYet": "No contracts registered yet.",
   "registry.couldNotReach": "Couldn't reach the registry contract.",
+  "registry.dataUnavailable": "Registry data is temporarily unavailable.",
+  "registry.contractInfoTitle": "Registry contract",
+  "registry.networkLabel": "Network: {network}",
+  "registry.unknownNetwork": "Unknown network",
+  "registry.openInspector": "Open in contract inspector",
+  "registry.versionMismatch":
+    "This registry is version {onChain}, but this frontend expects version {expected}. Registering is blocked until they match.",
+  "registry.versionMissing":
+    "This registry does not report a version, so it may not match this frontend (expects version {expected}).",
+  "registry.ledgers": "{count} ledgers",
 
   // ── GraphQL page ──────────────────────────────────────────────────────
   "graphql.heading": "GraphQL Playground",
@@ -827,6 +858,14 @@ const en: MessageCatalogue = {
   "registryEntryCard.retryHistory": "Retry history",
   "registryEntryCard.noSlashes": "No slashes recorded.",
   "registryEntryCard.ledger": "ledger {ledger}",
+  // ── registryBadges ──
+  "registryBadges.verified": "Verified",
+  "registryBadges.attested": "Attested by registry governance",
+  "registryBadges.staked": "Staked {amount} XLM",
+  "registryBadges.stakeTitle": "Current stake posted against this registration",
+  "registryBadges.slashed": "Slashed {amount} XLM",
+  "registryBadges.slashedTitle":
+    "Lifetime total slashed by registry governance",
   // ── searchBar ──
   "searchBar.searchKindAccount": "Account",
   "searchBar.searchKindContract": "Contract",

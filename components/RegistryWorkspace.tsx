@@ -10,6 +10,7 @@ import {
   readPersistedSession,
   type WalletSession,
 } from "@/lib/wallet";
+import { t } from "@/lib/i18n";
 import WalletInfo from "./WalletInfo";
 import { Button } from "./ui/Button";
 import { refreshRegistry } from "@/app/registry/actions";
@@ -17,13 +18,14 @@ import { refreshRegistry } from "@/app/registry/actions";
 const RegisterContractForm = dynamic(() => import("./RegisterContractForm"));
 const OwnerContracts = dynamic(() => import("./OwnerContracts"));
 type Tab = "mine" | "all";
+type ConnectError = { message: string; networkMismatch?: boolean };
 
 export default function RegistryWorkspace({ listing }: { listing: ReactNode }) {
   const [wallet, setWallet] = useState<WalletSession | null>(null);
   const [walletResolving, setWalletResolving] = useState(true);
   const [connecting, setConnecting] = useState(false);
   const [disconnecting, setDisconnecting] = useState(false);
-  const [connectError, setConnectError] = useState<string | null>(null);
+  const [connectError, setConnectError] = useState<ConnectError | null>(null);
   const [walletLocked, setWalletLocked] = useState(false);
 
   // Convenience: address is still used in several places below.
@@ -52,7 +54,7 @@ export default function RegistryWorkspace({ listing }: { listing: ReactNode }) {
       () => {
         if (cancelled) return;
         setWalletResolving(false);
-        setConnectError("Your saved wallet session could not be restored.");
+        setConnectError({ message: t("registry.sessionRestoreFailed") });
       },
     );
 
@@ -68,7 +70,7 @@ export default function RegistryWorkspace({ listing }: { listing: ReactNode }) {
     try {
       const result = await connectWallet();
       if ("error" in result) {
-        setConnectError(result.error);
+        setConnectError({ message: result.error });
         setWalletLocked(result.isLocked ?? false);
       } else {
         // Check for network mismatch after successful connection
@@ -76,9 +78,16 @@ export default function RegistryWorkspace({ listing }: { listing: ReactNode }) {
         const session = await getConnectedWallet();
         setWallet(session);
         if (mismatch) {
-          setConnectError(
-            `${mismatch.error} Switch your wallet to the Stellar testnet before trying again.`,
-          );
+          setConnectError({
+            networkMismatch: true,
+            message:
+              mismatch.walletNetwork && mismatch.appNetwork
+                ? t("registry.networkMismatch", {
+                    walletNetwork: mismatch.walletNetwork,
+                    appNetwork: mismatch.appNetwork,
+                  })
+                : `${mismatch.error} ${t("registry.networkMismatchHint")}`,
+          });
         } else {
           // Re-fetch full session so we get name + icon too (#88).
           setTab("mine");
@@ -86,7 +95,7 @@ export default function RegistryWorkspace({ listing }: { listing: ReactNode }) {
         }
       }
     } catch {
-      setConnectError("Could not connect to your wallet.");
+      setConnectError({ message: t("registry.connectFailed") });
     } finally {
       setConnecting(false);
     }
@@ -100,9 +109,7 @@ export default function RegistryWorkspace({ listing }: { listing: ReactNode }) {
       setTab("all");
       setConnectError(null);
     } catch {
-      setConnectError(
-        "Could not disconnect your wallet. Disconnect in the wallet extension, then refresh this page.",
-      );
+      setConnectError({ message: t("registry.disconnectFailed") });
     } finally {
       setDisconnecting(false);
     }
@@ -117,27 +124,27 @@ export default function RegistryWorkspace({ listing }: { listing: ReactNode }) {
     <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-8 items-start">
       <div className="border border-[var(--color-border-default)] rounded-2xl p-6 bg-[var(--color-bg-subtle)]">
         <h2 className="font-extrabold text-base mb-[18px] text-[var(--color-text-primary)]">
-          Register a Contract
+          {t("registry.registerContract")}
         </h2>
 
         {walletResolving ? (
           <p className="text-[13px] text-[var(--color-text-muted)]">
-            Connecting…
+            {t("registry.connecting")}
           </p>
         ) : !walletAddress ? (
           <div className="flex flex-col gap-3">
             <p className="text-[13px] text-[var(--color-text-secondary)]">
-              Connect a wallet to register and manage contracts.
+              {t("registry.connectPrompt")}
             </p>
             <Button
               variant="primary"
               size="md"
               loading={connecting}
-              loadingText="Connecting…"
+              loadingText={t("registry.connecting")}
               onClick={handleConnect}
               className="w-full"
             >
-              Connect Wallet
+              {t("common.connect")}
             </Button>
             {connectError && (
               <div
@@ -146,20 +153,24 @@ export default function RegistryWorkspace({ listing }: { listing: ReactNode }) {
               >
                 {walletLocked ? (
                   <div>
-                    <p className="font-semibold mb-1">Your wallet is locked</p>
+                    <p className="font-semibold mb-1">
+                      {t("registry.walletLocked")}
+                    </p>
                     <p className="text-[var(--color-error-dark)]">
-                      Unlock your wallet extension and try again.
+                      {t("registry.unlockHint")}
                     </p>
                   </div>
-                ) : connectError.includes("Network mismatch") ? (
+                ) : connectError.networkMismatch ? (
                   <div>
-                    <p className="font-semibold mb-1">Network Mismatch</p>
+                    <p className="font-semibold mb-1">
+                      {t("registry.networkMismatchTitle")}
+                    </p>
                     <p className="text-[var(--color-error-dark)]">
-                      {connectError}
+                      {connectError.message}
                     </p>
                   </div>
                 ) : (
-                  connectError
+                  connectError.message
                 )}
               </div>
             )}
@@ -171,15 +182,17 @@ export default function RegistryWorkspace({ listing }: { listing: ReactNode }) {
                 role="alert"
                 className="text-xs text-[var(--color-error-text)] bg-[var(--color-error-bg)] rounded-lg px-3 py-2"
               >
-                {connectError.includes("Network mismatch") ? (
+                {connectError.networkMismatch ? (
                   <div>
-                    <p className="font-semibold mb-1">Network Mismatch</p>
+                    <p className="font-semibold mb-1">
+                      {t("registry.networkMismatchTitle")}
+                    </p>
                     <p className="text-[var(--color-error-dark)]">
-                      {connectError}
+                      {connectError.message}
                     </p>
                   </div>
                 ) : (
-                  connectError
+                  connectError.message
                 )}
               </div>
             )}
@@ -205,10 +218,10 @@ export default function RegistryWorkspace({ listing }: { listing: ReactNode }) {
             onClick={() => setTab("mine")}
             disabled={!walletAddress}
           >
-            My Contracts
+            {t("registry.myContracts")}
           </TabButton>
           <TabButton active={tab === "all"} onClick={() => setTab("all")}>
-            Recently Registered
+            {t("registry.recentlyRegistered")}
           </TabButton>
         </div>
 
@@ -223,7 +236,7 @@ export default function RegistryWorkspace({ listing }: { listing: ReactNode }) {
                 />
               ) : (
                 <p className="text-sm text-[var(--color-text-muted)]">
-                  Connect a wallet to see the contracts you registered.
+                  {t("registry.connectToSee")}
                 </p>
               )
             ) : (

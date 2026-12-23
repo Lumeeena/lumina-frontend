@@ -10,6 +10,7 @@ vi.mock("next/link", () => ({
 }));
 
 import RegistryContractInfo from "./RegistryContractInfo";
+import { setLocale } from "@/lib/i18n";
 import { ToastProvider } from "@/components/ui/Toast";
 import {
   EXPECTED_REGISTRY_VERSION,
@@ -23,7 +24,10 @@ const PASSPHRASES = {
   futurenet: "Test SDF Future Network ; October 2022",
 };
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  setLocale("en");
+});
 
 // ToastProvider renders its own live region with role="alert", so version
 // warnings are looked up inside the registry section.
@@ -150,6 +154,23 @@ describe("RegistryContractInfo", () => {
     expect(
       within(section()).getByRole("status"),
     ).toHaveTextContent("Registry writes are paused");
+  });
+
+  it("translates the heading, network labels and version warnings", async () => {
+    setLocale("de");
+    renderInfo({
+      passphrase: PASSPHRASES.testnet,
+      readVersion: () => Promise.resolve(EXPECTED_REGISTRY_VERSION + 1),
+    });
+
+    const region = screen.getByRole("region", { name: "Registry-Vertrag" });
+    expect(within(region).getByText("Netzwerk: Testnet")).toBeInTheDocument();
+    expect(
+      within(region).getByRole("link", { name: "Im Vertragsinspektor öffnen" }),
+    ).toBeInTheDocument();
+    expect(await within(region).findByRole("alert")).toHaveTextContent(
+      `Diese Registry hat Version ${EXPECTED_REGISTRY_VERSION + 1}, aber dieses Frontend erwartet Version ${EXPECTED_REGISTRY_VERSION}. Die Registrierung ist blockiert, bis sie übereinstimmen.`,
+    );
   });
 
   it("ignores a version read that settles after unmount", async () => {

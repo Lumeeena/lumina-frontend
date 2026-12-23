@@ -9,10 +9,6 @@ vi.mock("next/link", () => ({
   ),
 }));
 
-vi.mock("@/lib/i18n", () => ({
-  t: (key: string) => key,
-}));
-
 vi.mock("./RegistrySlashHistory", () => ({
   default: ({ contractId }: { contractId: string }) => (
     <div data-testid="slash-history">{contractId}</div>

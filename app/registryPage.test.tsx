@@ -19,6 +19,15 @@ const getActiveProfiles = vi.hoisted(() => vi.fn());
 const getSlashes = vi.hoisted(() => vi.fn());
 const getContractsByOwner = vi.hoisted(() => vi.fn());
 const nav = vi.hoisted(() => ({ query: "", replace: vi.fn() }));
+const cookieMap = new Map<string, string>();
+
+vi.mock("next/headers", () => ({
+  cookies: async () => ({
+    get: (name: string) =>
+      cookieMap.has(name) ? { name, value: cookieMap.get(name)! } : undefined,
+  }),
+  headers: async () => ({ get: () => null }),
+}));
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: nav.replace }),
@@ -120,6 +129,7 @@ const profile = (
 
 beforeEach(() => {
   vi.clearAllMocks();
+  cookieMap.clear();
   vi.stubGlobal(
     "IntersectionObserver",
     class {
@@ -179,6 +189,18 @@ describe("RegistryPage", () => {
     expect(screen.queryByTestId("registry-list")).toBeNull();
     expect(
       screen.getByRole("link", { name: "Open the Testnet Registry" }).getAttribute("href"),
+    ).toBe("/registry?network=testnet");
+  });
+
+  it("renders the page copy and unavailable notice in the request locale", async () => {
+    cookieMap.set("lumina-locale", "de");
+    render(await RegistryPage({ searchParams: Promise.resolve({ network: "mainnet" }) }));
+
+    expect(
+      screen.getByRole("heading", { name: "Die Registry ist auf Mainnet nicht bereitgestellt" }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("link", { name: "Testnet-Registry öffnen" }).getAttribute("href"),
     ).toBe("/registry?network=testnet");
   });
 

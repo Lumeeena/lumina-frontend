@@ -12,6 +12,7 @@
  */
 import { BadgeCheck, Coins, History } from 'lucide-react';
 import { formatStroops } from '@/lib/formatters';
+import { t } from '@/lib/i18n';
 
 function Badge({ icon, label, title }: { icon: React.ReactNode; label: string; title: string }) {
   return (
@@ -27,6 +28,7 @@ function Badge({ icon, label, title }: { icon: React.ReactNode; label: string; t
 
 /** Governance-attested status. Icon + text, distinct without colour alone. */
 export function VerifiedBadge() {
+  const attested = t("registryBadges.attested");
   return (
     <Badge
       // `role="img"` is explicit because an `<svg>` with a label but no role is
@@ -37,11 +39,11 @@ export function VerifiedBadge() {
         <BadgeCheck
           className="w-3 h-3 text-[var(--color-accent-text)]"
           role="img"
-          aria-label="Attested by registry governance"
+          aria-label={attested}
         />
       }
-      label="Verified"
-      title="Attested by registry governance"
+      label={t("registryBadges.verified")}
+      title={attested}
     />
   );
 }
@@ -53,8 +55,8 @@ export function StakeBadge({ stake }: { stake: bigint }) {
   return (
     <Badge
       icon={<Coins className="w-3 h-3" aria-hidden="true" />}
-      label={`Staked ${formatStroops(stake)} XLM`}
-      title="Current stake posted against this registration"
+      label={t("registryBadges.staked", { amount: formatStroops(stake) })}
+      title={t("registryBadges.stakeTitle")}
     />
   );
 }
@@ -65,8 +67,8 @@ export function LifetimeSlashedBadge({ slashedTotal }: { slashedTotal: bigint })
   return (
     <Badge
       icon={<History className="w-3 h-3" aria-hidden="true" />}
-      label={`Slashed ${formatStroops(slashedTotal)} XLM`}
-      title="Lifetime total slashed by registry governance"
+      label={t("registryBadges.slashed", { amount: formatStroops(slashedTotal) })}
+      title={t("registryBadges.slashedTitle")}
     />
   );
 }

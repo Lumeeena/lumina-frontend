@@ -3,7 +3,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 
 const getRegistryProfiles = vi.hoisted(() => vi.fn());
+const cookieMap = new Map<string, string>();
 
+vi.mock("next/headers", () => ({
+  cookies: async () => ({
+    get: (name: string) =>
+      cookieMap.has(name) ? { name, value: cookieMap.get(name)! } : undefined,
+  }),
+  headers: async () => ({ get: () => null }),
+}));
 vi.mock("@/app/registry/data", () => ({ getRegistryProfiles }));
 vi.mock("@/app/registry/actions", () => ({ refreshRegistry: vi.fn() }));
 
@@ -43,6 +51,7 @@ const profile = (name: string, categories: string[] = []) => ({
 });
 
 beforeEach(() => {
+  cookieMap.clear();
   getRegistryProfiles.mockReset().mockResolvedValue([profile("Alpha"), profile("Beta")]);
 });
 
@@ -79,5 +88,18 @@ describe("RegistryListing", () => {
     expect(screen.getByText(/temporarily unavailable/i)).toBeTruthy();
     // Offers a retry path.
     expect(screen.getByRole("button", { name: "Retry" })).toBeTruthy();
+  });
+
+  it("translates the filter labels, category names and empty state", async () => {
+    cookieMap.set("lumina-locale", "de");
+    getRegistryProfiles.mockResolvedValue([]);
+    render(await RegistryListing({ category: "Gaming" }));
+
+    expect(
+      screen.getByRole("navigation", { name: "Nach Kategorie filtern" }),
+    ).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Alle" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Spiele" })).toBeTruthy();
+    expect(screen.getByText("Keine aktiven Spiele-Verträge.")).toBeTruthy();
   });
 });

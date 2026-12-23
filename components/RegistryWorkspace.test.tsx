@@ -42,6 +42,7 @@ vi.mock("./WalletInfo", () => ({
   ),
 }));
 
+import { setLocale } from "@/lib/i18n";
 import RegistryWorkspace from "./RegistryWorkspace";
 
 const OWNER = "GOWNERAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
@@ -60,7 +61,10 @@ beforeEach(() => {
   checkNetworkMismatch.mockResolvedValue(null);
 });
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  setLocale("en");
+});
 
 const listing = <div data-testid="listing">Listing</div>;
 
@@ -106,5 +110,28 @@ describe("RegistryWorkspace", () => {
 
     expect(await screen.findByText("Freighter")).toBeTruthy();
     expect(connectWallet).not.toHaveBeenCalled();
+  });
+
+  it("translates labels, tabs and connect failures into the active locale", async () => {
+    setLocale("de");
+    connectWallet.mockRejectedValue(new Error("boom"));
+    render(<RegistryWorkspace listing={listing} />);
+
+    expect(
+      await screen.findByRole("heading", { name: "Vertrag registrieren" }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("tab", { name: "Meine Verträge" }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("tab", { name: "Kürzlich registriert" }),
+    ).toBeTruthy();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Wallet verbinden" }),
+    );
+
+    expect((await screen.findByRole("alert")).textContent).toContain(
+      "Verbindung mit Ihrem Wallet konnte nicht hergestellt werden.",
+    );
   });
 });

@@ -123,6 +123,7 @@ export interface MessageCatalogue {
   "copy.copiedAddress": string;
   "copy.copyHash": string;
   "copy.copiedHash": string;
+  "copy.manualHint": string;
 
   // ── Load more footer ──────────────────────────────────────────────────
   "loadMore.loadMore": string;
@@ -140,8 +141,12 @@ export interface MessageCatalogue {
 
   // ── Register contract form ────────────────────────────────────────────
   "register.contractId": string;
+  "register.contractIdPlaceholder": string;
   "register.projectName": string;
+  "register.namePlaceholder": string;
   "register.description": string;
+  "register.descriptionPlaceholder": string;
+  "register.noDescription": string;
   "register.categoriesLabel": string;
   "register.categoriesHint": string;
   "register.selectCategory": string;
@@ -289,6 +294,9 @@ export interface MessageCatalogue {
   "common.copy": string;
   "common.copied": string;
   "common.xlm": string;
+  "common.contractLabel": string;
+  "common.timeWithTimezone": string;
+  "common.timeAriaLabel": string;
 
   // ── Skip link ─────────────────────────────────────────────────────────
   "skipLink.skipToMain": string;
@@ -373,9 +381,17 @@ export interface MessageCatalogue {
 
   // ── Registry page ─────────────────────────────────────────────────────
   "registry.loading": string;
+  "registry.loadingState": string;
+  "registry.descriptionNetwork": string;
+  "registry.unavailableTitle": string;
+  "registry.unavailableBody": string;
+  "registry.openRegistry": string;
+  "registry.unknownNetworkPassphrase": string;
+  "registry.implicitNetwork": string;
   "registry.sessionRestoreFailed": string;
   "registry.networkMismatchTitle": string;
   "registry.networkMismatch": string;
+  "registry.networkMismatchHint": string;
   "registry.connectFailed": string;
   "registry.disconnectFailed": string;
   "registry.walletRetry": string;
@@ -404,6 +420,14 @@ export interface MessageCatalogue {
   "registry.noActiveContracts": string;
   "registry.noContractsYet": string;
   "registry.couldNotReach": string;
+  "registry.dataUnavailable": string;
+  "registry.contractInfoTitle": string;
+  "registry.networkLabel": string;
+  "registry.unknownNetwork": string;
+  "registry.openInspector": string;
+  "registry.versionMismatch": string;
+  "registry.versionMissing": string;
+  "registry.ledgers": string;
 
   // ── GraphQL page ──────────────────────────────────────────────────────
   "graphql.heading": string;
@@ -722,6 +746,13 @@ export interface MessageCatalogue {
   "registryEntryCard.retryHistory": string;
   "registryEntryCard.noSlashes": string;
   "registryEntryCard.ledger": string;
+  // ── registryBadges ──
+  "registryBadges.verified": string;
+  "registryBadges.attested": string;
+  "registryBadges.staked": string;
+  "registryBadges.stakeTitle": string;
+  "registryBadges.slashed": string;
+  "registryBadges.slashedTitle": string;
   // ── searchBar ──
   "searchBar.searchKindAccount": string;
   "searchBar.searchKindContract": string;

@@ -11,6 +11,7 @@ import {
   withNetwork,
   type NetworkId,
 } from "@/lib/network";
+import { getServerTranslator } from "@/lib/i18n/server";
 import RegistryWorkspace from "@/components/RegistryWorkspace";
 import RegistryListing from "@/components/RegistryListing";
 import RegistryContractInfo from "@/components/RegistryContractInfo";
@@ -33,9 +34,11 @@ function networkName(id: NetworkId): string {
 function UnavailableNotice({
   selected,
   deployedOn,
+  t,
 }: {
   selected: NetworkId;
   deployedOn: NetworkId | null;
+  t: Awaited<ReturnType<typeof getServerTranslator>>["t"];
 }) {
   const selectedName = networkName(selected);
   return (
@@ -47,26 +50,26 @@ function UnavailableNotice({
         id="registry-unavailable-heading"
         className="font-extrabold text-base mb-2 text-[var(--color-text-primary)]"
       >
-        The Registry is not deployed on {selectedName}
+        {t("registry.unavailableTitle", { network: selectedName })}
       </h2>
       {deployedOn ? (
         <>
           <p className="text-[var(--color-text-secondary)] mb-4 max-w-[70ch]">
-            The Registry is a single contract, and this deployment only serves
-            it on {networkName(deployedOn)}. There is nothing to list or
-            register on {selectedName}.
+            {t("registry.unavailableBody", {
+              deployedOn: networkName(deployedOn),
+              selected: selectedName,
+            })}
           </p>
           <Link
             href={withNetwork("/registry", deployedOn)}
             className="font-semibold text-[var(--color-accent-text)] hover:text-[var(--color-accent-text-hover)] hover:underline"
           >
-            Open the {networkName(deployedOn)} Registry
+            {t("registry.openRegistry", { network: networkName(deployedOn) })}
           </Link>
         </>
       ) : (
         <p className="text-[var(--color-text-secondary)] max-w-[70ch]">
-          This deployment&apos;s network passphrase does not match a network
-          Lumina knows, so the Registry has no network to read from.
+          {t("registry.unknownNetworkPassphrase")}
         </p>
       )}
     </section>
@@ -76,6 +79,7 @@ function UnavailableNotice({
 export default async function RegistryPage({
   searchParams,
 }: RegistryPageProps = {}) {
+  const { t } = await getServerTranslator();
   const params = searchParams ? await searchParams : {};
   const rawCategory = Array.isArray(params?.category)
     ? params.category[0]
@@ -90,11 +94,12 @@ export default async function RegistryPage({
     return (
       <div className="max-w-[1160px] mx-auto px-4 sm:px-7 py-12">
         <h1 className="font-extrabold text-3xl mb-2 text-[var(--color-text-primary)]">
-          Lumina Registry
+          {t("registry.heading")}
         </h1>
         <UnavailableNotice
           selected={view.selected}
           deployedOn={view.deployedOn}
+          t={t}
         />
       </div>
     );
@@ -110,18 +115,15 @@ export default async function RegistryPage({
   return (
     <div className="max-w-[1160px] mx-auto px-4 sm:px-7 py-12">
       <h1 className="font-extrabold text-3xl mb-2 text-[var(--color-text-primary)]">
-        Lumina Registry
+        {t("registry.heading")}
       </h1>
       <p className="text-[var(--color-text-secondary)] mb-8 max-w-[70ch]">
-        An on-chain Soroban manifest of contracts Lumina indexes. Register your
-        contract to opt into priority indexing — permissionless, on
-        Stellar/Soroban {served.toLowerCase()}.
+        {t("registry.descriptionNetwork", { network: served.toLowerCase() })}
       </p>
 
       {implicit && view.network !== DEFAULT_NETWORK && (
         <p className="mb-6 text-[13px] text-[var(--color-text-muted)] max-w-[70ch]">
-          The Registry is deployed on {served} only, so this page shows{" "}
-          {served}.
+          {t("registry.implicitNetwork", { network: served })}
         </p>
       )}
 

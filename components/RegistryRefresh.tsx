@@ -2,6 +2,7 @@
 
 import { useTransition } from "react";
 import { refreshRegistry } from "@/app/registry/actions";
+import { t } from "@/lib/i18n";
 
 export default function RegistryRefresh() {
   const [pending, startTransition] = useTransition();
@@ -12,7 +13,7 @@ export default function RegistryRefresh() {
       onClick={() => startTransition(refreshRegistry)}
       className="mt-2 font-bold underline"
     >
-      {pending ? "Retrying…" : "Retry"}
+      {pending ? t("error.retrying") : t("common.retry")}
     </button>
   );
 }

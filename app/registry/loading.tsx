@@ -1,12 +1,17 @@
+"use client";
+
+import { t } from "@/lib/i18n";
+
 /** Match the registry form and entry list while client data hydrates. */
 export default function RegistryLoading() {
+  const label = t("registry.loadingState");
   return (
     <div
       role="status"
-      aria-label="Loading registry"
+      aria-label={label}
       className="max-w-[1160px] mx-auto px-4 sm:px-7 py-12"
     >
-      <span className="sr-only">Loading registry</span>
+      <span className="sr-only">{label}</span>
       <div
         aria-hidden="true"
         className="h-9 w-64 rounded bg-[var(--color-bg-overlay)] animate-pulse motion-reduce:animate-none mb-3"

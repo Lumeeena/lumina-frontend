@@ -143,6 +143,7 @@ const es: MessageCatalogue = {
   "copy.copiedAddress": "Dirección copiada al portapapeles",
   "copy.copyHash": "Copiar hash de la transacción al portapapeles",
   "copy.copiedHash": "Hash de la transacción copiado al portapapeles",
+  "copy.manualHint": "Selecciona y copia la dirección manualmente.",
 
   // ── Load more footer ──────────────────────────────────────────────────
   "loadMore.loadMore": "Cargar más",
@@ -163,8 +164,12 @@ const es: MessageCatalogue = {
 
   // ── Register contract form ────────────────────────────────────────────
   "register.contractId": "ID del contrato",
+  "register.contractIdPlaceholder": "CABC...EJEMPLO",
   "register.projectName": "Nombre del proyecto",
+  "register.namePlaceholder": "Mi Protocolo",
   "register.description": "Descripción",
+  "register.descriptionPlaceholder": "Un protocolo DeFi en Stellar",
+  "register.noDescription": "No se proporcionó descripción.",
   "register.categoriesLabel": "Categorías",
   "register.categoriesHint": "(elige al menos una)",
   "register.selectCategory": "Selecciona al menos una categoría.",
@@ -330,6 +335,9 @@ const es: MessageCatalogue = {
   "common.copy": "Copiar",
   "common.copied": "¡Copiado!",
   "common.xlm": "XLM",
+  "common.contractLabel": "Contrato {contractId}",
+  "common.timeWithTimezone": "{time} (tu zona horaria local)",
+  "common.timeAriaLabel": "{relative}; {absolute} (tu zona horaria local)",
 
   // ── Skip link ─────────────────────────────────────────────────────────
   "skipLink.skipToMain": "Saltar al contenido principal",
@@ -421,10 +429,23 @@ const es: MessageCatalogue = {
 
   // ── Registry page ─────────────────────────────────────────────────────
   "registry.loading": "Cargando el registro…",
+  "registry.loadingState": "Cargando el registro",
+  "registry.descriptionNetwork":
+    "Un manifiesto Soroban en cadena de los contratos que indexa Lumina. Registra tu contrato para acceder a la indexación prioritaria: sin permisos, en la testnet de Stellar/Soroban {network}.",
+  "registry.unavailableTitle": "El registro no está desplegado en {network}",
+  "registry.unavailableBody":
+    "El registro es un único contrato, y este despliegue solo lo ofrece en {deployedOn}. No hay nada que listar ni registrar en {selected}.",
+  "registry.openRegistry": "Abrir el registro de {network}",
+  "registry.unknownNetworkPassphrase":
+    "La frase de red de este despliegue no coincide con ninguna red conocida por Lumina, por lo que el registro no tiene red desde la que leer.",
+  "registry.implicitNetwork":
+    "El registro solo está desplegado en {network}, por lo que esta página muestra {network}.",
   "registry.sessionRestoreFailed": "No se pudo restaurar tu sesión de billetera guardada.",
   "registry.networkMismatchTitle": "La red no coincide",
   "registry.networkMismatch":
     "Tu billetera está en {walletNetwork}, pero esta aplicación usa {appNetwork}. Cambia tu billetera a la testnet de Stellar antes de volver a intentarlo.",
+  "registry.networkMismatchHint":
+    "Cambia tu billetera a la testnet de Stellar antes de volver a intentarlo.",
   "registry.connectFailed": "No se pudo conectar con tu billetera.",
   "registry.disconnectFailed":
     "No se pudo desconectar tu billetera. Desconéctala desde la extensión y luego actualiza esta página.",
@@ -458,6 +479,16 @@ const es: MessageCatalogue = {
   "registry.noActiveContracts": "No hay contratos activos de {category}.",
   "registry.noContractsYet": "Todavía no hay contratos registrados.",
   "registry.couldNotReach": "No se pudo acceder al contrato del registro.",
+  "registry.dataUnavailable": "Los datos del registro no están disponibles temporalmente.",
+  "registry.contractInfoTitle": "Contrato del registro",
+  "registry.networkLabel": "Red: {network}",
+  "registry.unknownNetwork": "Red desconocida",
+  "registry.openInspector": "Abrir en el inspector de contratos",
+  "registry.versionMismatch":
+    "Este registro tiene la versión {onChain}, pero este frontend espera la versión {expected}. El registro está bloqueado hasta que coincidan.",
+  "registry.versionMissing":
+    "Este registro no informa una versión, por lo que puede no coincidir con este frontend (espera la versión {expected}).",
+  "registry.ledgers": "{count} ledgers",
 
   // ── GraphQL page ──────────────────────────────────────────────────────
   "graphql.heading": "Playground de GraphQL",
@@ -840,6 +871,14 @@ const es: MessageCatalogue = {
   "registryEntryCard.retryHistory": "Reintentar historial",
   "registryEntryCard.noSlashes": "No se han registrado penalizaciones.",
   "registryEntryCard.ledger": "ledger {ledger}",
+  // ── registryBadges ──
+  "registryBadges.verified": "Verificado",
+  "registryBadges.attested": "Avalado por la gobernanza del registro",
+  "registryBadges.staked": "Apostado {amount} XLM",
+  "registryBadges.stakeTitle": "Stake actual publicado para esta inscripción",
+  "registryBadges.slashed": "Penalizado {amount} XLM",
+  "registryBadges.slashedTitle":
+    "Total histórico penalizado por la gobernanza del registro",
   // ── searchBar ──
   "searchBar.searchKindAccount": "Cuenta",
   "searchBar.searchKindContract": "Contrato",
