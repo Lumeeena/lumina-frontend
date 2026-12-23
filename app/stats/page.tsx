@@ -9,6 +9,7 @@ import { formatOperationType } from "@/lib/formatters";
 import StatCard from "@/components/StatCard";
 import BackendUnavailable from "@/components/BackendUnavailable";
 import NetworkStatsDashboard from "@/components/NetworkStatsDashboard";
+import { getServerTranslator } from "@/lib/i18n/server";
 
 export function generateMetadata(): Metadata {
   return routeMetadata(STATS);
@@ -93,6 +94,7 @@ function opBreakdown(operations: Pick<Operation, "type">[]) {
 }
 
 export default async function StatsPage() {
+  const { t } = await getServerTranslator();
   const now = new Date();
   const dayAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000);
 
@@ -113,15 +115,15 @@ export default async function StatsPage() {
 
   return (
     <div className="max-w-[1160px] mx-auto px-4 sm:px-7 py-12">
-      <h1 className="font-extrabold text-3xl mb-2 text-[var(--color-text-primary)]">Network Stats</h1>
-      <p className="text-[var(--color-text-secondary)] mb-8">Indexer health and Stellar network throughput at a glance.</p>
+      <h1 className="font-extrabold text-3xl mb-2 text-[var(--color-text-primary)]">{t("stats.heading")}</h1>
+      <p className="text-[var(--color-text-secondary)] mb-8">{t("stats.description")}</p>
       {unavailable && <BackendUnavailable />}
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-9">
-        <StatCard title="Latest Ledger" value={latestLedger ? latestLedger.sequence.toLocaleString() : "—"} subtitle="Stellar Mainnet" />
-        <StatCard title="Ledger Transactions" value={latestLedger ? latestLedger.transactionCount.toLocaleString() : "—"} subtitle="Latest ledger" />
-        <StatCard title="Contracts Registered" value={contracts.count ?? "—"} subtitle="Via Lumina Registry" />
-        <StatCard title="Avg Ledger Time" value="~5s" subtitle="Protocol target, not a live average" />
+        <StatCard title={t("stats.latestLedger")} value={latestLedger ? latestLedger.sequence.toLocaleString() : "—"} subtitle={t("stats.stellarMainnet")} />
+        <StatCard title={t("stats.txsLastLedger")} value={latestLedger ? latestLedger.transactionCount.toLocaleString() : "—"} subtitle={t("stats.latestLedgerSubtitle")} />
+        <StatCard title={t("stats.contractsRegistered")} value={contracts.count ?? "—"} subtitle={t("stats.viaLumina")} />
+        <StatCard title={t("stats.avgLedgerTime")} value={t("stats.protocolTarget")} subtitle={t("stats.protocolTargetHint")} />
       </div>
 
       <div className="mb-12">
@@ -140,20 +142,19 @@ export default async function StatsPage() {
               transactions={txs}
             />
             <p className="text-xs text-[var(--color-text-muted)] mt-3">
-              Time-series charts will be driven by backend network stats rollups once available
-              (lumina-backend#380). The charts above reflect a small recent sample.
+              {t("stats.rollupNote")}
             </p>
           </div>
         )}
       </div>
 
-      <h2 className="font-extrabold text-base mb-3.5 text-[var(--color-text-primary)]">Operation Type Breakdown</h2>
+      <h2 className="font-extrabold text-base mb-3.5 text-[var(--color-text-primary)]">{t("stats.operationBreakdown")}</h2>
       <p className="text-xs text-[var(--color-text-muted)] mb-3">
-        Based on the most recent {indexed.length} indexed operations.
+        {t("stats.basedOnRecent", { count: indexed.length })}
       </p>
       <div className="border border-[var(--color-border-default)] rounded-xl p-5 flex flex-col gap-3.5">
         {breakdown.length === 0 ? (
-          <p className="text-sm text-[var(--color-text-muted)]">No operations indexed yet.</p>
+          <p className="text-sm text-[var(--color-text-muted)]">{t("stats.noOperationsYet")}</p>
         ) : (
           breakdown.map((op) => (
             <div key={op.label}>

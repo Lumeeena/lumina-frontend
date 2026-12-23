@@ -362,6 +362,7 @@ export interface MessageCatalogue {
   "stats.latestLedger": string;
   "stats.stellarMainnet": string;
   "stats.txsLastLedger": string;
+  "stats.latestLedgerSubtitle": string;
   "stats.successfulFailed": string;
   "stats.contractsRegistered": string;
   "stats.viaLumina": string;
@@ -370,6 +371,7 @@ export interface MessageCatalogue {
   "stats.protocolTargetHint": string;
   "stats.operationBreakdown": string;
   "stats.basedOnRecent": string;
+  "stats.rollupNote": string;
 
   // ── Registry page ─────────────────────────────────────────────────────
   "registry.loading": string;
@@ -722,6 +724,14 @@ export interface MessageCatalogue {
   "registryEntryCard.retryHistory": string;
   "registryEntryCard.noSlashes": string;
   "registryEntryCard.ledger": string;
+  // ── registryAttestations ──
+  "registryAttestations.attestations": string;
+  "registryAttestations.hideAttestations": string;
+  "registryAttestations.loading": string;
+  "registryAttestations.couldNotLoad": string;
+  "registryAttestations.retry": string;
+  "registryAttestations.noAttestations": string;
+  "registryAttestations.ledger": string;
   // ── searchBar ──
   "searchBar.searchKindAccount": string;
   "searchBar.searchKindContract": string;

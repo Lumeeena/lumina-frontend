@@ -407,7 +407,8 @@ const en: MessageCatalogue = {
     "Indexer health and Stellar network throughput at a glance.",
   "stats.latestLedger": "Latest Ledger",
   "stats.stellarMainnet": "Stellar Mainnet",
-  "stats.txsLastLedger": "Txs (last ledger)",
+  "stats.txsLastLedger": "Ledger Transactions",
+  "stats.latestLedgerSubtitle": "Latest ledger",
   "stats.successfulFailed": "Successful + failed",
   "stats.contractsRegistered": "Contracts Registered",
   "stats.viaLumina": "Via Lumina Registry",
@@ -416,6 +417,8 @@ const en: MessageCatalogue = {
   "stats.protocolTargetHint": "Protocol target, not a live average",
   "stats.operationBreakdown": "Operation Type Breakdown",
   "stats.basedOnRecent": "Based on the most recent {count} indexed operations.",
+  "stats.rollupNote":
+    "Time-series charts will be driven by backend network stats rollups once available (lumina-backend#380). The charts above reflect a small recent sample.",
 
   // ── Registry page ─────────────────────────────────────────────────────
   "registry.loading": "Loading registry\u2026",
@@ -827,6 +830,14 @@ const en: MessageCatalogue = {
   "registryEntryCard.retryHistory": "Retry history",
   "registryEntryCard.noSlashes": "No slashes recorded.",
   "registryEntryCard.ledger": "ledger {ledger}",
+  // ── registryAttestations ──
+  "registryAttestations.attestations": "Attestations",
+  "registryAttestations.hideAttestations": "Hide attestations",
+  "registryAttestations.loading": "Loading attestations…",
+  "registryAttestations.couldNotLoad": "Couldn't load attestations. Close and reopen to retry.",
+  "registryAttestations.retry": "Retry",
+  "registryAttestations.noAttestations": "No attestations recorded.",
+  "registryAttestations.ledger": "ledger {ledger}",
   // ── searchBar ──
   "searchBar.searchKindAccount": "Account",
   "searchBar.searchKindContract": "Contract",
