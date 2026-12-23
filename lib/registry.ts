@@ -54,6 +54,8 @@ export interface RegistryReputation {
 }
 
 export interface SlashRecord {
+  /** Permanent owner reply, absent for unanswered or older records. */
+  response?: string;
   amount: bigint;
   reason: string;
   slashedAt: number;
@@ -122,6 +124,7 @@ interface ReputationScVal {
 }
 
 interface SlashRecordScVal {
+  response?: string | null;
   amount: bigint;
   reason: string;
   slashed_at: number;
@@ -352,6 +355,8 @@ export interface RegistryReputation {
 
 /** One slash on record: what was taken, why, and at which ledger. */
 export interface SlashRecord {
+  /** Permanent owner reply, absent for unanswered or older records. */
+  response?: string;
   /** Slashed amount in the stake token's base units. */
   amount: bigint;
   reason: string;
@@ -666,6 +671,7 @@ export function toSlashRecord(s: SlashRecordScVal): SlashRecord {
     amount: s.amount,
     reason: s.reason,
     slashedAt: s.slashed_at,
+    ...(typeof s.response === "string" ? { response: s.response } : {}),
   };
 }
 

@@ -3,6 +3,20 @@ import type { MessageCatalogue } from "./types";
 // Spanish (es). Written from the English catalogue; a fluent reviewer should
 // check wording in context before this is relied on for production users.
 const es: MessageCatalogue = {
+  "slashResponse.label": "Respuesta del propietario",
+  "slashResponse.notice": "Esta respuesta pública y permanente no revierte la penalización. Solo se puede enviar una respuesta.",
+  "slashResponse.acknowledge": "Entiendo que esta respuesta no se puede editar ni eliminar.",
+  "slashResponse.submit": "Publicar respuesta",
+  "slashResponse.saved": "Respuesta del propietario registrada",
+  "slashResponse.invalid": "Introduce una respuesta no vacía de hasta 2048 bytes UTF-8.",
+  "slashResponse.failed": "No se pudo enviar la respuesta. Tu borrador se conserva.",
+  "slashResponse.walletChanged": "La cartera conectada ha cambiado. Vuelve a conectar la cartera del propietario.",
+  "slashResponse.limit": "{used} / {max} bytes UTF-8 (límite del formulario)",
+  "slashResponse.fee": "Comisión de red estimada: {fee} XLM",
+  "slashResponse.building": "Preparando transacción…",
+  "slashResponse.signing": "Confirma en tu cartera…",
+  "slashResponse.confirming": "Esperando confirmación de la red…",
+
   // ── Route errors ──────────────────────────────────────────────────────
   "error.failedToLoadRoute": "No se pudo cargar {route}",
   "error.routeRecoveryHint":

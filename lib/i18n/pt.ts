@@ -3,6 +3,20 @@ import type { MessageCatalogue } from "./types";
 // Portuguese (pt, Brazilian usage). Written from the English catalogue; a
 // fluent reviewer should check wording in context before production use.
 const pt: MessageCatalogue = {
+  "slashResponse.label": "Resposta do proprietário",
+  "slashResponse.notice": "Esta resposta pública e permanente não reverte a penalização. Só pode ser enviada uma resposta.",
+  "slashResponse.acknowledge": "Compreendo que esta resposta não pode ser editada nem removida.",
+  "slashResponse.submit": "Publicar resposta",
+  "slashResponse.saved": "Resposta do proprietário registada",
+  "slashResponse.invalid": "Introduza uma resposta não vazia com até 2048 bytes UTF-8.",
+  "slashResponse.failed": "Não foi possível enviar a resposta. O seu rascunho foi preservado.",
+  "slashResponse.walletChanged": "A carteira ligada mudou. Volte a ligar a carteira do proprietário.",
+  "slashResponse.limit": "{used} / {max} bytes UTF-8 (limite do formulário)",
+  "slashResponse.fee": "Taxa de rede estimada: {fee} XLM",
+  "slashResponse.building": "A preparar a transação…",
+  "slashResponse.signing": "Confirme na sua carteira…",
+  "slashResponse.confirming": "A aguardar confirmação da rede…",
+
   // ── Route errors ──────────────────────────────────────────────────────
   "error.failedToLoadRoute": "Falha ao carregar {route}",
   "error.routeRecoveryHint":

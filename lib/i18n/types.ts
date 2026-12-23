@@ -1,5 +1,19 @@
 /** The shape every locale catalogue must match. */
 export interface MessageCatalogue {
+  "slashResponse.label": string;
+  "slashResponse.notice": string;
+  "slashResponse.acknowledge": string;
+  "slashResponse.submit": string;
+  "slashResponse.saved": string;
+  "slashResponse.invalid": string;
+  "slashResponse.failed": string;
+  "slashResponse.walletChanged": string;
+  "slashResponse.limit": string;
+  "slashResponse.fee": string;
+  "slashResponse.building": string;
+  "slashResponse.signing": string;
+  "slashResponse.confirming": string;
+
   // ── Route errors ──────────────────────────────────────────────────────
   "error.failedToLoadRoute": string;
   "error.routeRecoveryHint": string;

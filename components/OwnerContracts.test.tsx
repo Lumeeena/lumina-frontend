@@ -8,7 +8,7 @@ import {
   within,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import type { RegistryEntry } from "@/lib/registry";
+import { getSlashes, type RegistryEntry, type SlashRecord } from "@/lib/registry";
 import { parseRegistryEvents } from "@/lib/registryHistory";
 import type { ContractEvent } from "@/lib/types";
 import { ContractCallError, WalletRejectedError } from "@/lib/sorobanTx";
@@ -17,6 +17,11 @@ import OwnerContracts from "./OwnerContracts";
 // The error branch renders `BackendUnavailable`, which reads the app router.
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh: vi.fn(), replace: vi.fn(), push: vi.fn() }),
+}));
+
+vi.mock("@/lib/registry", async (original) => ({
+  ...await original<typeof import("@/lib/registry")>(),
+  getSlashes: vi.fn(async () => []),
 }));
 
 const OWNER = "GOWNERAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
@@ -77,9 +82,29 @@ function renderDashboard(
   );
 }
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.mocked(getSlashes).mockReset().mockResolvedValue([]); });
 
 describe("OwnerContracts", () => {
+  it("keeps slash replies behind successful history loading and permits retry", async () => {
+    let release!: (records: SlashRecord[]) => void;
+    vi.mocked(getSlashes).mockReturnValueOnce(new Promise((resolve) => { release = resolve; }));
+    renderDashboard();
+    await userEvent.click(await screen.findByRole("button", { name: /history \(0\)/i }));
+    expect(screen.getByText(/loading slash history/i)).toBeInTheDocument();
+    expect(screen.queryByRole("textbox", { name: "Owner response" })).not.toBeInTheDocument();
+    release([{ amount: BigInt(1), reason: "Outage", slashedAt: 10 }]);
+    expect(await screen.findByRole("textbox", { name: "Owner response" })).toBeInTheDocument();
+  });
+  it("shows empty and failed slash histories without a response form", async () => {
+    vi.mocked(getSlashes).mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce([]);
+    renderDashboard();
+    await userEvent.click(await screen.findByRole("button", { name: /history \(0\)/i }));
+    await screen.findByText(/could not load slash history/i);
+    expect(screen.queryByRole("textbox", { name: "Owner response" })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: /retry slash history/i }));
+    expect(await screen.findByText(/no slashes/i)).toBeInTheDocument();
+  });
+
   it("preserves the stake amount and retries a rejected signature without calling stake again", async () => {
     const retry = vi.fn(async () => ({ hash: "HASH" }));
     const stake = vi.fn(async () => {

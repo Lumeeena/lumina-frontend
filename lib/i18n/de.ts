@@ -1,6 +1,20 @@
 import type { MessageCatalogue } from "./types";
 
 const de: MessageCatalogue = {
+  "slashResponse.label": "Antwort des Eigentümers",
+  "slashResponse.notice": "Diese öffentliche, dauerhafte Antwort macht die Kürzung nicht rückgängig. Es kann nur eine Antwort eingereicht werden.",
+  "slashResponse.acknowledge": "Ich verstehe, dass diese Antwort nicht bearbeitet oder entfernt werden kann.",
+  "slashResponse.submit": "Antwort veröffentlichen",
+  "slashResponse.saved": "Antwort des Eigentümers gespeichert",
+  "slashResponse.invalid": "Geben Sie eine nicht leere Antwort mit höchstens 2048 UTF-8-Bytes ein.",
+  "slashResponse.failed": "Die Antwort konnte nicht gesendet werden. Ihr Entwurf bleibt erhalten.",
+  "slashResponse.walletChanged": "Die verbundene Wallet hat sich geändert. Verbinden Sie die Wallet des Eigentümers erneut.",
+  "slashResponse.limit": "{used} / {max} UTF-8-Bytes (Formularlimit)",
+  "slashResponse.fee": "Geschätzte Netzwerkgebühr: {fee} XLM",
+  "slashResponse.building": "Transaktion wird vorbereitet…",
+  "slashResponse.signing": "In Ihrer Wallet bestätigen…",
+  "slashResponse.confirming": "Netzwerkbestätigung wird abgewartet…",
+
   // ── Route errors ──────────────────────────────────────────────────────
   "error.failedToLoadRoute": "Fehler beim Laden von {route}",
   "error.routeRecoveryHint":

@@ -1,6 +1,20 @@
 import type { MessageCatalogue } from "./types";
 
 const en: MessageCatalogue = {
+  "slashResponse.label": "Owner response",
+  "slashResponse.notice": "This public, permanent reply does not reverse the slash. Only one response can be submitted.",
+  "slashResponse.acknowledge": "I understand that this response cannot be edited or removed.",
+  "slashResponse.submit": "Publish response",
+  "slashResponse.saved": "Owner response recorded",
+  "slashResponse.invalid": "Enter a non-empty response of at most 2048 UTF-8 bytes.",
+  "slashResponse.failed": "Response could not be submitted. Your draft is preserved.",
+  "slashResponse.walletChanged": "The connected wallet changed. Reconnect the owner wallet.",
+  "slashResponse.limit": "{used} / {max} UTF-8 bytes (form limit)",
+  "slashResponse.fee": "Estimated network fee: {fee} XLM",
+  "slashResponse.building": "Preparing transaction…",
+  "slashResponse.signing": "Confirm in your wallet…",
+  "slashResponse.confirming": "Waiting for network confirmation…",
+
   // ── Route errors ──────────────────────────────────────────────────────
   "error.failedToLoadRoute": "Failed to load {route}",
   "error.routeRecoveryHint":
