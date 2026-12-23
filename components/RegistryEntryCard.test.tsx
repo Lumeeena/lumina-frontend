@@ -72,8 +72,20 @@ describe("RegistryEntryCard", () => {
     expect(screen.getByText("Oracle")).toBeInTheDocument();
   });
 
+  it("renders tags and marks the active tag", () => {
+    render(
+      <RegistryEntryCard
+        profile={makeProfile({ tags: ["dex", "amm"] })}
+        activeTag="dex"
+      />,
+    );
+
+    expect(screen.getByRole("link", { name: "#dex" })).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("link", { name: "#amm" })).toHaveAttribute("href", "/registry?tag=amm");
+  });
+
   it("shows no category list when categories are empty", () => {
-    render(<RegistryEntryCard profile={makeProfile({ categories: [] })} />);
+    render(<RegistryEntryCard profile={makeProfile({ categories: [], tags: [] })} />);
 
     expect(screen.queryByRole("list")).not.toBeInTheDocument();
   });

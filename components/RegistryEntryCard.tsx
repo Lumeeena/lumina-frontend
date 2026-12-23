@@ -16,9 +16,10 @@ import { t } from '@/lib/i18n';
 
 export interface RegistryEntryCardProps {
   profile: RegistryProfile;
+  activeTag?: string | null;
 }
 
-export default function RegistryEntryCard({ profile }: RegistryEntryCardProps) {
+export default function RegistryEntryCard({ profile, activeTag = null }: RegistryEntryCardProps) {
   const { reputation } = profile;
 
   return (
@@ -46,6 +47,24 @@ export default function RegistryEntryCard({ profile }: RegistryEntryCardProps) {
               {CATEGORY_LABELS[category]}
             </li>
           ))}
+        </ul>
+      )}
+      {profile.tags && profile.tags.length > 0 && (
+        <ul className="flex flex-wrap gap-1.5 mt-2 list-none p-0 m-0" aria-label={t("registryEntryCard.tags")}>
+          {profile.tags.map((tag) => {
+            const selected = activeTag === tag;
+            return (
+              <li key={tag}>
+                <a
+                  href={`/registry?tag=${encodeURIComponent(tag)}`}
+                  aria-current={selected ? "true" : undefined}
+                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full border transition-colors ${selected ? "bg-[var(--color-accent-surface)] border-[var(--color-accent-fill)] text-[var(--color-accent-text)]" : "border-[var(--color-border-default)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"}`}
+                >
+                  #{tag}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       )}
       <div className="flex items-center gap-1.5 mt-2 flex-wrap">

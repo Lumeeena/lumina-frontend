@@ -2,6 +2,7 @@ import { unstable_cache } from "next/cache";
 import {
   getActiveProfiles,
   withCategories,
+  withTags,
   REGISTRY_CONTRACT_ID,
   SOROBAN_RPC_URL,
   NETWORK_PASSPHRASE,
@@ -11,17 +12,19 @@ export const REGISTRY_CACHE_TAG = "registry-profiles";
 
 // Shared public reads are independent of the connected wallet and URL filter.
 const readProfiles = unstable_cache(
-  async () =>
-    (await withCategories(await getActiveProfiles())).map((profile) => ({
+  async () => {
+    const profiles = await withTags(await withCategories(await getActiveProfiles()));
+    return profiles.map((profile) => ({
       ...profile,
       reputation: {
         ...profile.reputation,
         stake: profile.reputation.stake.toString(),
         slashedTotal: profile.reputation.slashedTotal.toString(),
       },
-    })),
+    }));
+  },
   [
-    "registry-profiles-v1",
+    "registry-profiles-v2",
     REGISTRY_CONTRACT_ID,
     SOROBAN_RPC_URL,
     NETWORK_PASSPHRASE,

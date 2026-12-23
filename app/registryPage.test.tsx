@@ -76,10 +76,13 @@ vi.mock("next/cache", () => ({
 vi.mock("@/app/registry/actions", () => ({ refreshRegistry: vi.fn() }));
 
 async function renderRegistry() {
-  const raw = new URLSearchParams(nav.query).get("category");
-  const { isCategory } = await import("@/lib/registry");
+  const params = new URLSearchParams(nav.query);
+  const rawCategory = params.get("category");
+  const rawTag = params.get("tag");
+  const { isCategory, normalizeTag } = await import("@/lib/registry");
   const listing = await RegistryListing({
-    category: isCategory(raw) ? raw : null,
+    category: isCategory(rawCategory) ? rawCategory : null,
+    tag: normalizeTag(rawTag),
   });
   return render(<RegistryWorkspace listing={listing} />);
 }

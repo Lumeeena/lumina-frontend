@@ -50,7 +50,7 @@ afterEach(cleanup);
 
 describe("RegistryListing", () => {
   it("renders all profiles when no category is selected", async () => {
-    render(await RegistryListing({ category: null }));
+    render(await RegistryListing({ category: null, tag: null }));
 
     expect(screen.getByTestId("registry-list")).toBeTruthy();
     expect(screen.getByText("Alpha")).toBeTruthy();
@@ -58,22 +58,45 @@ describe("RegistryListing", () => {
   });
 
   it("renders category filter links including 'All'", async () => {
-    render(await RegistryListing({ category: null }));
+    render(await RegistryListing({ category: null, tag: null }));
 
     expect(screen.getByRole("link", { name: "All" })).toBeTruthy();
   });
 
   it("shows an empty message when the filtered category has no entries", async () => {
     getRegistryProfiles.mockResolvedValue([profile("Alpha", ["DeFi"])]);
-    render(await RegistryListing({ category: "Gaming" }));
+    render(await RegistryListing({ category: "Gaming", tag: null }));
 
     expect(screen.queryByTestId("registry-list")).toBeNull();
     expect(screen.getByText(/no active/i)).toBeTruthy();
   });
 
+  it("shows and filters by tags when entries expose tags", async () => {
+    getRegistryProfiles.mockResolvedValue([
+      { ...profile("Alpha", ["DeFi"]), tags: ["dex", "amm"] },
+      { ...profile("Beta", ["DeFi"]), tags: ["lending"] },
+    ]);
+    render(await RegistryListing({ category: null, tag: "dex" }));
+
+    expect(screen.getByRole("navigation", { name: "Filter by tag" })).toBeTruthy();
+    expect(screen.getByText("Alpha")).toBeTruthy();
+    expect(screen.queryByText("Beta")).toBeNull();
+    expect(screen.getByRole("link", { name: "#dex" }).getAttribute("href")).toBe("/registry?tag=dex");
+  });
+
+  it("shows an empty message when the selected tag has no matches", async () => {
+    getRegistryProfiles.mockResolvedValue([
+      { ...profile("Alpha", ["DeFi"]), tags: ["dex"] },
+    ]);
+    render(await RegistryListing({ category: null, tag: "oracle" }));
+
+    expect(screen.queryByTestId("registry-list")).toBeNull();
+    expect(screen.getByText(/no active contracts tagged/i)).toBeTruthy();
+  });
+
   it("shows an error state when the data fetch fails", async () => {
     getRegistryProfiles.mockRejectedValue(new Error("network error"));
-    render(await RegistryListing({ category: null }));
+    render(await RegistryListing({ category: null, tag: null }));
 
     expect(screen.getByRole("alert")).toBeTruthy();
     expect(screen.getByText(/temporarily unavailable/i)).toBeTruthy();

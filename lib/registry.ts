@@ -44,6 +44,8 @@ export interface RegistryEntry {
   registeredAt: number;
   /** Absent until read; empty for registrations that predate the taxonomy. */
   categories?: Category[];
+  /** Free-form tags stored on-chain; absent when the registry does not expose them. */
+  tags?: string[];
 }
 
 export interface RegistryReputation {
@@ -97,6 +99,25 @@ export function isCategory(
   value: string | null | undefined,
 ): value is Category {
   return CATEGORIES.some((c) => c === value);
+}
+
+export function normalizeTag(value: string | null | undefined): string | null {
+  if (typeof value !== "string") return null;
+  const tag = value.trim().toLowerCase();
+  return tag.length > 0 ? tag : null;
+}
+
+export function normalizeTags(values: unknown): string[] {
+  if (!Array.isArray(values)) return [];
+  const seen = new Set<string>();
+  const tags: string[] = [];
+  for (const value of values) {
+    const tag = normalizeTag(typeof value === "string" ? value : String(value ?? ""));
+    if (!tag || seen.has(tag)) continue;
+    seen.add(tag);
+    tags.push(tag);
+  }
+  return tags;
 }
 
 /** A unit-variant `#[contracttype]` enum crosses the wire as `ScVec[Symbol]`. */
@@ -282,6 +303,33 @@ export async function getActiveContractsByCategory(
   );
 }
 
+async function readStringList(
+  method: string,
+  contractId: string,
+  registryContractId: string,
+  rpcUrl: string,
+  readAccount: string,
+  networkPassphrase: string,
+): Promise<string[] | null> {
+  try {
+    const retval = await simulate(
+      method,
+      [nativeToScVal(contractId, { type: "address" })],
+      registryContractId,
+      rpcUrl,
+      readAccount,
+      networkPassphrase,
+    );
+    const raw = scValToNative(retval);
+    if (!Array.isArray(raw)) return [];
+    return raw.map((value) =>
+      typeof value === "string" ? value : String(value ?? ""),
+    );
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Attach each entry's categories via `get_categories`. Categories are
  * decoration, so a failed read leaves the entries as they were rather than
@@ -326,6 +374,35 @@ export async function withCategories<T extends RegistryEntry>(
   } catch {
     return entries;
   }
+}
+
+/**
+ * Attach free-form tags when the deployed registry exposes them.
+ * Missing support or read failures leave entries unchanged.
+ */
+export async function withTags<T extends RegistryEntry>(
+  entries: T[],
+  registryContractId: string = REGISTRY_CONTRACT_ID,
+  rpcUrl: string = SOROBAN_RPC_URL,
+  readAccount: string = DEFAULT_READ_ACCOUNT,
+  networkPassphrase: string = NETWORK_PASSPHRASE,
+): Promise<T[]> {
+  if (entries.length === 0) return entries;
+  return Promise.all(
+    entries.map(async (entry) => {
+      if (entry.tags) return entry;
+      const raw = await readStringList(
+        "get_tags",
+        entry.contractId,
+        registryContractId,
+        rpcUrl,
+        readAccount,
+        networkPassphrase,
+      );
+      if (raw === null) return entry;
+      return { ...entry, tags: normalizeTags(raw) };
+    }),
+  );
 }
 
 /** What an owner has staked on a registration and when it can come out. */
