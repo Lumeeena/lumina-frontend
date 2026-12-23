@@ -25,6 +25,7 @@ export type RegistryEventType =
   | "deactivated"
   | "metadata-updated"
   | "ownership-transferred"
+  | "renewed"
   | "unknown";
 
 /**
@@ -52,6 +53,7 @@ const TOPIC_TO_TYPE: Record<string, RegistryEventType> = {
   contract_deactivated: "deactivated",
   metadata_updated: "metadata-updated",
   ownership_transferred: "ownership-transferred",
+  contract_renewed: "renewed",
 };
 
 /**
@@ -156,6 +158,7 @@ const REGISTRY_EVENT_LABEL_KEYS: Record<
   deactivated: "registryEvent.deactivated",
   "metadata-updated": "registryEvent.metadataUpdated",
   "ownership-transferred": "registryEvent.ownershipTransferred",
+  renewed: "registryEvent.renewed",
   unknown: "registryEvent.unknown",
 };
 

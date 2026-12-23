@@ -207,11 +207,7 @@ describe("OwnerContracts", () => {
     );
 
     await waitFor(() =>
-      expect(deregister).toHaveBeenCalledWith(
-        C1,
-        OWNER,
-        expect.any(Function),
-      ),
+      expect(deregister).toHaveBeenCalledWith(C1, OWNER, expect.any(Function)),
     );
     expect(confirm).toHaveBeenCalled();
     expect(screen.queryByText("My Protocol")).toBeNull();
@@ -508,5 +504,68 @@ describe("OwnerContracts", () => {
     await waitFor(() =>
       expect(withdraw).toHaveBeenCalledWith(C1, OWNER, expect.any(Function)),
     );
+  });
+
+  it("shows a renew action for registrations about to expire and calls renew", async () => {
+    const renew = vi.fn(async () => ({ hash: "RENEW_HASH" }));
+    renderDashboard({
+      loadContracts: async () => [entry({ registeredAt: 500 })],
+      loadStake: async () => ({
+        stake: BigInt(0),
+        withdrawLockedUntil: 0,
+        currentLedger: 5_000_000,
+      }),
+      renew,
+    });
+
+    await screen.findByText("My Protocol");
+    expect(await screen.findByText(/expiring soon/i)).toBeTruthy();
+    const button = await screen.findByRole("button", { name: /^renew$/i });
+    await userEvent.click(button);
+
+    await waitFor(() =>
+      expect(renew).toHaveBeenCalledWith(C1, OWNER, expect.any(Function)),
+    );
+  });
+
+  it("does not offer renew for a registration that is not near expiry", async () => {
+    renderDashboard({
+      loadContracts: async () => [entry({ registeredAt: 500 })],
+      loadStake: async () => ({
+        stake: BigInt(0),
+        withdrawLockedUntil: 0,
+        currentLedger: 100,
+      }),
+    });
+
+    await screen.findByText("My Protocol");
+    expect(screen.queryByRole("button", { name: /^renew$/i })).toBeNull();
+  });
+
+  it("retries a rejected renewal signature without calling renew again", async () => {
+    const retry = vi.fn(async () => ({ hash: "RENEW_HASH" }));
+    const renew = vi.fn(async () => {
+      throw new WalletRejectedError(retry);
+    });
+    const user = userEvent.setup();
+    renderDashboard({
+      loadContracts: async () => [entry({ registeredAt: 500 })],
+      loadStake: async () => ({
+        stake: BigInt(0),
+        withdrawLockedUntil: 0,
+        currentLedger: 5_000_000,
+      }),
+      renew,
+    });
+
+    await screen.findByRole("button", { name: /^renew$/i });
+    await user.click(screen.getByRole("button", { name: /^renew$/i }));
+    const retryButton = await screen.findByRole("button", {
+      name: /retry signature/i,
+    });
+    await user.click(retryButton);
+
+    expect(renew).toHaveBeenCalledTimes(1);
+    expect(retry).toHaveBeenCalledTimes(1);
   });
 });

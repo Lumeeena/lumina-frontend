@@ -188,6 +188,16 @@ const en: MessageCatalogue = {
     "Permanently remove {name} from the registry? This cannot be undone.",
   "owner.deregistrationFailed": "Deregistration failed.",
   "owner.pendingDeregister": "Deregister {contract}",
+  "owner.renew": "Renew",
+  "owner.renewing": "Renewing\u2026",
+  "owner.pendingRenew": "Renew {contract}",
+  "owner.expiryLabel": "Registration expiry",
+  "owner.expiresInLedgers": "Expires in {ledgers} ledgers (~{days} days)",
+  "owner.expiringSoon": "Expiring soon",
+  "owner.expired": "Expired",
+  "owner.expiredLedgersAgo": "Expired {ledgers} ledgers ago",
+  "owner.daysShort": "~{days} days",
+  "owner.renewalFailed": "Renewal failed. Please try again.",
   "owner.preparing": "Preparing\u2026",
   "owner.approveInWallet": "Approve in wallet\u2026",
   "owner.active": "Active",
@@ -231,6 +241,7 @@ const en: MessageCatalogue = {
   "registryEvent.deactivated": "Deactivated",
   "registryEvent.metadataUpdated": "Metadata updated",
   "registryEvent.ownershipTransferred": "Ownership transferred",
+  "registryEvent.renewed": "Renewed",
   "registryEvent.unknown": "Registry event",
   "registry.configTitle": "Registry configuration",
   "registry.admin": "Admin",
@@ -419,12 +430,16 @@ const en: MessageCatalogue = {
 
   // ── Registry page ─────────────────────────────────────────────────────
   "registry.loading": "Loading registry\u2026",
-  "registry.sessionRestoreFailed": "Your saved wallet session could not be restored.",
+  "registry.sessionRestoreFailed":
+    "Your saved wallet session could not be restored.",
   "registry.networkMismatchTitle": "Network Mismatch",
-  "registry.networkMismatch": "Your wallet is on {walletNetwork}, but this app uses {appNetwork}. Switch your wallet to the Stellar testnet before trying again.",
+  "registry.networkMismatch":
+    "Your wallet is on {walletNetwork}, but this app uses {appNetwork}. Switch your wallet to the Stellar testnet before trying again.",
   "registry.connectFailed": "Could not connect to your wallet.",
-  "registry.disconnectFailed": "Could not disconnect your wallet. Disconnect in the wallet extension, then refresh this page.",
-  "registry.walletRetry": "{error} Open your wallet and choose Connect Wallet to try again.",
+  "registry.disconnectFailed":
+    "Could not disconnect your wallet. Disconnect in the wallet extension, then refresh this page.",
+  "registry.walletRetry":
+    "{error} Open your wallet and choose Connect Wallet to try again.",
   "registry.category.DeFi": "DeFi",
   "registry.category.Nft": "NFT",
   "registry.category.Gaming": "Gaming",
@@ -518,7 +533,8 @@ const en: MessageCatalogue = {
   "footer.copyVersion": "Copy version for bug reports",
 
   // ── SearchBar ─────────────────────────────────────────────────────────
-  "searchBar.placeholder": "Search an account, transaction, contract or memo\u2026",
+  "searchBar.placeholder":
+    "Search an account, transaction, contract or memo\u2026",
 
   // ── Developer portal ──────────────────────────────────────────────────
   "devPortal.heading": "Lumina Developer Portal",
@@ -770,9 +786,11 @@ const en: MessageCatalogue = {
 
   // ── accountActivity ──
   "accountActivity.liveActivity": "Live Activity",
-  "accountActivity.waitingForActivity": "Waiting for new activity on this account\u2026",
+  "accountActivity.waitingForActivity":
+    "Waiting for new activity on this account\u2026",
   "accountActivity.latestActivity": "Latest account activity",
-  "accountActivity.viewTransactionLabel": "View {type} transaction {hash} on Stellar Expert (opens in a new tab)",
+  "accountActivity.viewTransactionLabel":
+    "View {type} transaction {hash} on Stellar Expert (opens in a new tab)",
   // ── trustline ──
   "trustline.removed": "Removed",
   "trustline.set": "Set",
@@ -780,7 +798,8 @@ const en: MessageCatalogue = {
   "trustline.couldNotLoadMore": "Could not load more trustline history.",
   "trustline.noChanges": "No trustline changes recorded for this account.",
   "trustline.showingRecent": "Showing {count} of recent trustline changes",
-  "trustline.allChanges": "All {count} trustline {count, plural, one {change} other {changes}}",
+  "trustline.allChanges":
+    "All {count} trustline {count, plural, one {change} other {changes}}",
   "trustline.limit": "Limit",
   "trustline.onStellarExpert": "on stellar.expert (opens in new tab)",
   "trustline.endOfHistory": "End of trustline history",
@@ -789,10 +808,13 @@ const en: MessageCatalogue = {
   "portfolio.selectAsset": "Select asset to view",
   "portfolio.couldNotLoad": "Could not load activity data.",
   "portfolio.noActivity": "No activity in the last 30 days",
-  "portfolio.noActivityDescription": "Transfer volume for {asset} will appear here once this account sends or receives a payment.",
+  "portfolio.noActivityDescription":
+    "Transfer volume for {asset} will appear here once this account sends or receives a payment.",
   "portfolio.transferVolume": "{asset} transfer volume",
-  "portfolio.transferVolumeDescription": "Daily transfer volume for {asset} over the last 30 days, measured in {asset}.",
-  "portfolio.caption": "Transfer volume (sent + received) per day \u00b7 last 30 days \u00b7 daily buckets",
+  "portfolio.transferVolumeDescription":
+    "Daily transfer volume for {asset} over the last 30 days, measured in {asset}.",
+  "portfolio.caption":
+    "Transfer volume (sent + received) per day \u00b7 last 30 days \u00b7 daily buckets",
   "portfolio.showLess": "Show less",
   "portfolio.showMore": "+{count} more",
   "portfolio.loadingVolume": "Loading transfer volume",
@@ -809,13 +831,15 @@ const en: MessageCatalogue = {
   "watchAlertSettings.any": "Any",
   "watchAlertSettings.asset": "Asset",
   "watchAlertSettings.noFilter": "No filter — every operation alerts.",
-  "watchAlertSettings.filtersActive": "{count} {count, plural, one {filter} other {filters}} active.",
+  "watchAlertSettings.filtersActive":
+    "{count} {count, plural, one {filter} other {filters}} active.",
   "watchAlertSettings.resetDefault": "Reset to default",
   // ── registrySlashHistory ──
   "registrySlashHistory.slashHistory": "Slash history",
   "registrySlashHistory.hideSlashHistory": "Hide slash history",
   "registrySlashHistory.loadingSlashHistory": "Loading slash history…",
-  "registrySlashHistory.couldNotReadHistory": "Couldn't read the slash history. Close and reopen to retry.",
+  "registrySlashHistory.couldNotReadHistory":
+    "Couldn't read the slash history. Close and reopen to retry.",
   "registrySlashHistory.noSlashes": "No slashes recorded.",
   "registrySlashHistory.ledger": "ledger {ledger}",
   // ── registryEntryCard ──
@@ -823,7 +847,8 @@ const en: MessageCatalogue = {
   "registryEntryCard.hideSlashHistory": "Hide slash history",
   "registryEntryCard.slashHistory": "Slash history",
   "registryEntryCard.loadingSlashHistory": "Loading slash history…",
-  "registryEntryCard.couldNotReadHistory": "Couldn't read the slash history. Check your connection, then try again.",
+  "registryEntryCard.couldNotReadHistory":
+    "Couldn't read the slash history. Check your connection, then try again.",
   "registryEntryCard.retryHistory": "Retry history",
   "registryEntryCard.noSlashes": "No slashes recorded.",
   "registryEntryCard.ledger": "ledger {ledger}",
@@ -836,12 +861,17 @@ const en: MessageCatalogue = {
   // ── breadcrumbs ──
   "breadcrumbs.ariaLabel": "Breadcrumb",
   // ── pushOptIn ──
-  "pushOptIn.unsupported": "This browser cannot deliver notifications for watched activity. The in-app alerts still work.",
-  "pushOptIn.denied": "Notifications are blocked for this site. Re-enable them in your browser's site settings to get alerts while this tab is in the background. The in-app alerts are unaffected.",
-  "pushOptIn.subscribed": "Browser notifications are on. You will be notified when a watched address is active and this tab is in the background.",
+  "pushOptIn.unsupported":
+    "This browser cannot deliver notifications for watched activity. The in-app alerts still work.",
+  "pushOptIn.denied":
+    "Notifications are blocked for this site. Re-enable them in your browser's site settings to get alerts while this tab is in the background. The in-app alerts are unaffected.",
+  "pushOptIn.subscribed":
+    "Browser notifications are on. You will be notified when a watched address is active and this tab is in the background.",
   "pushOptIn.turnOff": "Turn off",
-  "pushOptIn.description": "Get a browser notification when a watched address is active and this tab is in the background.",
-  "pushOptIn.noVapidKey": "Browser notifications need a VAPID public key. Set NEXT_PUBLIC_VAPID_PUBLIC_KEY to enable them — the in-app alerts work without it.",
+  "pushOptIn.description":
+    "Get a browser notification when a watched address is active and this tab is in the background.",
+  "pushOptIn.noVapidKey":
+    "Browser notifications need a VAPID public key. Set NEXT_PUBLIC_VAPID_PUBLIC_KEY to enable them — the in-app alerts work without it.",
   "pushOptIn.enable": "Enable notifications",
   "pushOptIn.enabling": "Enabling…",
   // ── navbar ──
@@ -854,15 +884,19 @@ const en: MessageCatalogue = {
   "networkStats.mostRecent": "Most recent",
   "networkStats.noOperationData": "No operation data available",
   "networkStats.noTransactionData": "No transaction data available",
-  "networkStats.operationsCaption": "Based on the most recent indexed operations",
-  "networkStats.operationsDescription": "Hourly operation volume from recent indexed data",
+  "networkStats.operationsCaption":
+    "Based on the most recent indexed operations",
+  "networkStats.operationsDescription":
+    "Hourly operation volume from recent indexed data",
   "networkStats.operationsOverTime": "Operations Over Time",
   "networkStats.operationsUnit": " ops",
   "networkStats.sampledOperations": "Sampled Operations",
   "networkStats.sampledTransactions": "Sampled Transactions",
   "networkStats.successRate": "Success Rate",
-  "networkStats.transactionsCaption": "Based on the most recent indexed transactions",
-  "networkStats.transactionsDescription": "Hourly transaction volume from recent indexed data",
+  "networkStats.transactionsCaption":
+    "Based on the most recent indexed transactions",
+  "networkStats.transactionsDescription":
+    "Hourly transaction volume from recent indexed data",
   "networkStats.transactionsOverTime": "Transactions Over Time",
   "networkStats.transactionsUnit": " txs",
   // ── onTour ──
@@ -876,7 +910,8 @@ const en: MessageCatalogue = {
   // ── search ──
   "search.explorerLink": "the explorer",
   "search.helpTextAfterLink": " takes you straight there.",
-  "search.helpTextBeforeLink": "Looking for an account or contract? Paste its full address — ",
+  "search.helpTextBeforeLink":
+    "Looking for an account or contract? Paste its full address — ",
   // ── transactionFilters ──
   "transactionFilters.applyPreset": "Apply preset {name}",
   "transactionFilters.clearFilters": "Clear filters ({count})",

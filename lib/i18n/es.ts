@@ -11,7 +11,8 @@ const es: MessageCatalogue = {
   "error.errorDigest": "Resumen del error: {digest}",
 
   // ── Backend unavailable ───────────────────────────────────────────────
-  "error.backendUnavailableTitle": "Los datos de Lumina no están disponibles temporalmente",
+  "error.backendUnavailableTitle":
+    "Los datos de Lumina no están disponibles temporalmente",
   "error.backendUnavailableBody":
     "No pudimos conectar con el indexador. Revisa tu conexión o inténtalo de nuevo en un momento; tu solicitud no se ha perdido.",
   "error.retry": "Reintentar",
@@ -43,7 +44,8 @@ const es: MessageCatalogue = {
     "Las actualizaciones en vivo no están disponibles. El feed se actualiza cada 30 segundos, así que los datos pueden tener hasta 30 segundos de antigüedad.",
   "connection.explainUnsupported":
     "Este navegador no puede recibir actualizaciones en vivo. El feed se actualiza cada 30 segundos, así que los datos pueden tener hasta 30 segundos de antigüedad.",
-  "connection.reasonUnsupported": "las actualizaciones en vivo no son compatibles aquí",
+  "connection.reasonUnsupported":
+    "las actualizaciones en vivo no son compatibles aquí",
   "connection.reasonUnreachable": "servidor inaccesible",
   "connection.reasonRefused": "el servidor rechazó la conexión",
   "connection.whatDoesMean": "¿Qué significa {label}?",
@@ -51,7 +53,8 @@ const es: MessageCatalogue = {
   // ── Transaction explorer ──────────────────────────────────────────────
   "explorer.couldNotLoad": "No se pudieron cargar más transacciones.",
   "explorer.noTransactionsYet": "Todavía no hay transacciones indexadas.",
-  "explorer.noMatchingFilters": "Ninguna transacción coincide con estos filtros.",
+  "explorer.noMatchingFilters":
+    "Ninguna transacción coincide con estos filtros.",
   "explorer.filteredCount": "{filtered} de {total} cargadas",
   "explorer.loadedCount": "{count} cargadas",
   "explorer.loading": "Cargando…",
@@ -81,7 +84,8 @@ const es: MessageCatalogue = {
 
   // ── Account transactions ──────────────────────────────────────────────
   "accountTxs.noTransactions": "Todavía no hay transacciones.",
-  "accountTxs.showingRecent": "Mostrando las {count} transacciones más recientes",
+  "accountTxs.showingRecent":
+    "Mostrando las {count} transacciones más recientes",
   "accountTxs.allTransactions": "Todas las {count} transacciones",
   "accountTxs.couldNotLoad": "No se pudieron cargar más transacciones.",
   "accountTxs.endOfResults": "Fin de los resultados",
@@ -190,6 +194,17 @@ const es: MessageCatalogue = {
     "¿Eliminar permanentemente {name} del registro? Esta acción no se puede deshacer.",
   "owner.deregistrationFailed": "No se pudo anular el registro.",
   "owner.pendingDeregister": "Anular registro de {contract}",
+  "owner.renew": "Renovar",
+  "owner.renewing": "Renovando\u2026",
+  "owner.pendingRenew": "Renovar {contract}",
+  "owner.expiryLabel": "Vencimiento del registro",
+  "owner.expiresInLedgers": "Vence en {ledgers} ledgers (~{days} d\u00edas)",
+  "owner.expiringSoon": "Vence pronto",
+  "owner.expired": "Vencido",
+  "owner.expiredLedgersAgo": "Venci\u00f3 hace {ledgers} ledgers",
+  "owner.daysShort": "~{days} d\u00edas",
+  "owner.renewalFailed":
+    "La renovaci\u00f3n fall\u00f3. Int\u00e9ntalo de nuevo.",
   "owner.preparing": "Preparando…",
   "owner.approveInWallet": "Aprobar en la billetera…",
   "owner.active": "Activo",
@@ -212,11 +227,13 @@ const es: MessageCatalogue = {
   "owner.deactivationFailed": "La desactivación falló.",
   "owner.hideHistory": "Ocultar historial",
   "owner.historyCount": "Historial ({count})",
-  "owner.noRegistryEvents": "Todavía no hay eventos de registro indexados para este contrato.",
+  "owner.noRegistryEvents":
+    "Todavía no hay eventos de registro indexados para este contrato.",
   "owner.slashHistory": "Historial de penalizaciones",
   "owner.lifetimeSlashed": "Total penalizado: {amount} XLM",
   "owner.loadingSlashHistory": "Cargando el historial de penalizaciones…",
-  "owner.couldNotLoadSlashHistory": "No se pudo cargar el historial de penalizaciones.",
+  "owner.couldNotLoadSlashHistory":
+    "No se pudo cargar el historial de penalizaciones.",
   "owner.noSlashes": "No se han registrado penalizaciones.",
   "owner.withdrawBlockerActive":
     "Desactiva primero este registro; el stake solo se puede retirar cuando esté desactivado.",
@@ -233,6 +250,7 @@ const es: MessageCatalogue = {
   "registryEvent.deactivated": "Desactivado",
   "registryEvent.metadataUpdated": "Metadatos actualizados",
   "registryEvent.ownershipTransferred": "Propiedad transferida",
+  "registryEvent.renewed": "Renovado",
   "registryEvent.unknown": "Evento de registro",
   "registry.configTitle": "Configuración del registro",
   "registry.admin": "Administrador",
@@ -388,7 +406,8 @@ const es: MessageCatalogue = {
   "transaction.statusFailed": "Fallida",
   "transaction.detailsHeading": "Detalles",
   "transaction.sourceAccount": "Cuenta de origen",
-  "transaction.viewSourceAtLedger": "Ver cuenta de origen en el ledger {ledger}",
+  "transaction.viewSourceAtLedger":
+    "Ver cuenta de origen en el ledger {ledger}",
   "transaction.memoType": "Tipo de memo",
   "transaction.memoTypeNone": "ninguno",
   "transaction.memo": "Memo",
@@ -417,11 +436,13 @@ const es: MessageCatalogue = {
   "stats.protocolTarget": "~5 s",
   "stats.protocolTargetHint": "Objetivo del protocolo, no un promedio en vivo",
   "stats.operationBreakdown": "Desglose por tipo de operación",
-  "stats.basedOnRecent": "Basado en las {count} operaciones indexadas más recientes.",
+  "stats.basedOnRecent":
+    "Basado en las {count} operaciones indexadas más recientes.",
 
   // ── Registry page ─────────────────────────────────────────────────────
   "registry.loading": "Cargando el registro…",
-  "registry.sessionRestoreFailed": "No se pudo restaurar tu sesión de billetera guardada.",
+  "registry.sessionRestoreFailed":
+    "No se pudo restaurar tu sesión de billetera guardada.",
   "registry.networkMismatchTitle": "La red no coincide",
   "registry.networkMismatch":
     "Tu billetera está en {walletNetwork}, pero esta aplicación usa {appNetwork}. Cambia tu billetera a la testnet de Stellar antes de volver a intentarlo.",
@@ -447,7 +468,8 @@ const es: MessageCatalogue = {
   "registry.connectPrompt":
     "Conecta una billetera para registrar y gestionar contratos.",
   "registry.walletLocked": "Tu billetera está bloqueada",
-  "registry.unlockHint": "Desbloquea la extensión de tu billetera e inténtalo de nuevo.",
+  "registry.unlockHint":
+    "Desbloquea la extensión de tu billetera e inténtalo de nuevo.",
   "registry.myContracts": "Mis contratos",
   "registry.recentlyRegistered": "Registrados recientemente",
   "registry.all": "Todos",
@@ -469,7 +491,8 @@ const es: MessageCatalogue = {
   "graphql.running": "Ejecutando…",
   "graphql.runQuery": "Ejecutar consulta",
   "graphql.response": "Respuesta",
-  "graphql.clickToRun": "Haz clic en «Ejecutar consulta» para ver la respuesta.",
+  "graphql.clickToRun":
+    "Haz clic en «Ejecutar consulta» para ver la respuesta.",
 
   // ── Explorer page ─────────────────────────────────────────────────────
   "explorer.heading": "Explorador",
@@ -579,7 +602,8 @@ const es: MessageCatalogue = {
   "guide.step2.response":
     "La respuesta incluye un objeto pageInfo con los campos hasNextPage y cursor:",
   "guide.step2.nextTitle": "Cómo obtener la página siguiente:",
-  "guide.step2.nextBefore": "Para obtener la página siguiente de resultados, pasa el",
+  "guide.step2.nextBefore":
+    "Para obtener la página siguiente de resultados, pasa el",
   "guide.step2.nextAfter": "de la respuesta anterior en la siguiente consulta:",
   "guide.step3.title": "Gestiona los errores con cuidado",
   "guide.step3.before":
@@ -610,7 +634,8 @@ const es: MessageCatalogue = {
   "guide.next.tryPlayground.label": "Prueba el playground:",
   "guide.next.tryPlayground.link": "Ejecuta consultas en vivo",
   "guide.next.readDocs.label": "Lee la documentación:",
-  "guide.next.readDocs.link": "Profundiza en la paginación y en la gestión de errores",
+  "guide.next.readDocs.link":
+    "Profundiza en la paginación y en la gestión de errores",
   "guide.next.generateCode.label": "Genera código:",
   "guide.next.generateCode.text":
     "Usa el playground para escribir una consulta y luego genera código listo para producción en JavaScript o Python",
@@ -775,7 +800,8 @@ const es: MessageCatalogue = {
 
   // ── accountActivity ──
   "accountActivity.liveActivity": "Actividad en vivo",
-  "accountActivity.waitingForActivity": "Esperando nueva actividad en esta cuenta…",
+  "accountActivity.waitingForActivity":
+    "Esperando nueva actividad en esta cuenta…",
   "accountActivity.latestActivity": "Última actividad de la cuenta",
   "accountActivity.viewTransactionLabel":
     "Ver la transacción de tipo {type} {hash} en Stellar Expert (se abre en una pestaña nueva)",
@@ -783,13 +809,16 @@ const es: MessageCatalogue = {
   "trustline.removed": "Eliminada",
   "trustline.set": "Establecida",
   "trustline.unknown": "Desconocida",
-  "trustline.couldNotLoadMore": "No se pudo cargar más historial de trustlines.",
-  "trustline.noChanges": "No hay cambios de trustline registrados para esta cuenta.",
+  "trustline.couldNotLoadMore":
+    "No se pudo cargar más historial de trustlines.",
+  "trustline.noChanges":
+    "No hay cambios de trustline registrados para esta cuenta.",
   "trustline.showingRecent": "Mostrando {count} cambios de trustline recientes",
   "trustline.allChanges":
     "Los {count} {count, plural, one {cambio de trustline} other {cambios de trustline}}",
   "trustline.limit": "Límite",
-  "trustline.onStellarExpert": "en stellar.expert (se abre en una pestaña nueva)",
+  "trustline.onStellarExpert":
+    "en stellar.expert (se abre en una pestaña nueva)",
   "trustline.endOfHistory": "Fin del historial de trustlines",
   // ── portfolio ──
   "portfolio.heading": "Actividad de la cartera",
@@ -818,14 +847,17 @@ const es: MessageCatalogue = {
   "watchAlertSettings.minimumAmount": "Cantidad mínima",
   "watchAlertSettings.any": "Cualquiera",
   "watchAlertSettings.asset": "Activo",
-  "watchAlertSettings.noFilter": "Sin filtro: cada operación genera una alerta.",
+  "watchAlertSettings.noFilter":
+    "Sin filtro: cada operación genera una alerta.",
   "watchAlertSettings.filtersActive":
     "{count} {count, plural, one {filtro activo} other {filtros activos}}.",
   "watchAlertSettings.resetDefault": "Restablecer valores por defecto",
   // ── registrySlashHistory ──
   "registrySlashHistory.slashHistory": "Historial de penalizaciones",
-  "registrySlashHistory.hideSlashHistory": "Ocultar historial de penalizaciones",
-  "registrySlashHistory.loadingSlashHistory": "Cargando historial de penalizaciones…",
+  "registrySlashHistory.hideSlashHistory":
+    "Ocultar historial de penalizaciones",
+  "registrySlashHistory.loadingSlashHistory":
+    "Cargando historial de penalizaciones…",
   "registrySlashHistory.couldNotReadHistory":
     "No se pudo leer el historial de penalizaciones. Ciérralo y vuelve a abrirlo para reintentarlo.",
   "registrySlashHistory.noSlashes": "No se han registrado penalizaciones.",
@@ -834,7 +866,8 @@ const es: MessageCatalogue = {
   "registryEntryCard.categories": "Categorías",
   "registryEntryCard.hideSlashHistory": "Ocultar historial de penalizaciones",
   "registryEntryCard.slashHistory": "Historial de penalizaciones",
-  "registryEntryCard.loadingSlashHistory": "Cargando historial de penalizaciones…",
+  "registryEntryCard.loadingSlashHistory":
+    "Cargando historial de penalizaciones…",
   "registryEntryCard.couldNotReadHistory":
     "No se pudo leer el historial de penalizaciones. Revisa tu conexión y vuelve a intentarlo.",
   "registryEntryCard.retryHistory": "Reintentar historial",
@@ -872,7 +905,8 @@ const es: MessageCatalogue = {
   "networkStats.mostRecent": "Más reciente",
   "networkStats.noOperationData": "No hay datos de operaciones disponibles",
   "networkStats.noTransactionData": "No hay datos de transacciones disponibles",
-  "networkStats.operationsCaption": "Basado en las operaciones indexadas más recientes",
+  "networkStats.operationsCaption":
+    "Basado en las operaciones indexadas más recientes",
   "networkStats.operationsDescription":
     "Volumen de operaciones por hora a partir de datos indexados recientes",
   "networkStats.operationsOverTime": "Operaciones a lo largo del tiempo",
@@ -880,7 +914,8 @@ const es: MessageCatalogue = {
   "networkStats.sampledOperations": "Operaciones de muestra",
   "networkStats.sampledTransactions": "Transacciones de muestra",
   "networkStats.successRate": "Tasa de éxito",
-  "networkStats.transactionsCaption": "Basado en las transacciones indexadas más recientes",
+  "networkStats.transactionsCaption":
+    "Basado en las transacciones indexadas más recientes",
   "networkStats.transactionsDescription":
     "Volumen de transacciones por hora a partir de datos indexados recientes",
   "networkStats.transactionsOverTime": "Transacciones a lo largo del tiempo",
@@ -896,7 +931,8 @@ const es: MessageCatalogue = {
   // ── search ──
   "search.explorerLink": "el explorador",
   "search.helpTextAfterLink": " te lleva directamente allí.",
-  "search.helpTextBeforeLink": "¿Buscas una cuenta o un contrato? Pega su dirección completa — ",
+  "search.helpTextBeforeLink":
+    "¿Buscas una cuenta o un contrato? Pega su dirección completa — ",
   // ── transactionFilters ──
   "transactionFilters.applyPreset": "Aplicar preajuste {name}",
   "transactionFilters.clearFilters": "Borrar filtros ({count})",
@@ -932,7 +968,8 @@ const es: MessageCatalogue = {
   "watchList.heading": "Direcciones seguidas",
   "watchList.importFailed":
     "{error} Revisa el formato del archivo y selecciona una lista de seguimiento válida para intentarlo de nuevo.",
-  "watchList.importFailedFallback": "No se pudo importar la lista de seguimiento.",
+  "watchList.importFailedFallback":
+    "No se pudo importar la lista de seguimiento.",
   "watchList.importFileLabel": "Importar archivo de lista de seguimiento",
   "watchList.importList": "Importar lista",
   "watchList.importPrompt":
