@@ -480,6 +480,67 @@ export async function getSlashes(
 }
 
 /**
+ * Thrown when the deployed registry predates a view this frontend wants to
+ * call. Soroban reports a call to an export the Wasm does not have as
+ * `Error(WasmVm, MissingValue)`, which is not the same thing as a failed read.
+ */
+export class RegistryFeatureUnavailableError extends Error {
+  name = "RegistryFeatureUnavailableError";
+}
+
+const MISSING_EXPORT = /Error\(WasmVm, MissingValue\)/;
+
+/**
+ * Registries already known to lack `get_contract_profile`, so a page of cards
+ * makes one failing call per registry rather than one per card.
+ */
+const registriesWithoutProfiles = new Set<string>();
+
+/**
+ * The registration that replaces `contractId`, or `null` when the owner has
+ * not pointed it at one.
+ *
+ * Owners set this with `set_superseded_by`; the contract surfaces it as
+ * `superseded_by` on `get_contract_profile`. Registries deployed before that
+ * view existed throw {@link RegistryFeatureUnavailableError}; any other
+ * failure (network, RPC, unknown contract) is rethrown as-is.
+ */
+export async function getSupersededBy(
+  contractId: string,
+  registryContractId: string = REGISTRY_CONTRACT_ID,
+  rpcUrl: string = SOROBAN_RPC_URL,
+  readAccount: string = DEFAULT_READ_ACCOUNT,
+  networkPassphrase: string = NETWORK_PASSPHRASE,
+): Promise<string | null> {
+  const unavailable = () =>
+    new RegistryFeatureUnavailableError(
+      "This registry does not expose get_contract_profile, so it cannot report replacements.",
+    );
+  if (registriesWithoutProfiles.has(registryContractId)) throw unavailable();
+
+  let retval: xdr.ScVal;
+  try {
+    retval = await simulate(
+      "get_contract_profile",
+      [nativeToScVal(contractId, { type: "address" })],
+      registryContractId,
+      rpcUrl,
+      readAccount,
+      networkPassphrase,
+    );
+  } catch (error) {
+    if (error instanceof Error && MISSING_EXPORT.test(error.message)) {
+      registriesWithoutProfiles.add(registryContractId);
+      throw unavailable();
+    }
+    throw error;
+  }
+
+  const profile = scValToNative(retval) as { superseded_by?: string | null };
+  return profile.superseded_by ?? null;
+}
+
+/**
  * The registry build this frontend is written against: the first one whose
  * `register_contract` takes the categories vector. Bump it together with the
  * contract when its interface changes, so `get_version()` and this constant

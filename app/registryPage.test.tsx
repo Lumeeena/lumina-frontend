@@ -43,6 +43,8 @@ vi.mock("@/lib/registry", async () => {
     getActiveProfiles,
     getContractsByOwner,
     getSlashes,
+    // Each entry card checks whether it has been replaced; keep that off the network.
+    getSupersededBy: vi.fn().mockResolvedValue(null),
     getRegistryVersion: vi.fn().mockResolvedValue(2),
     // Categories arrive attached to the profiles in production; here the
     // profiles are built already carrying them.

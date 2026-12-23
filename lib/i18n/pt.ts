@@ -837,6 +837,14 @@ const pt: MessageCatalogue = {
   "registryEntryCard.retryHistory": "Tentar novamente o histórico",
   "registryEntryCard.noSlashes": "Nenhuma penalidade registrada.",
   "registryEntryCard.ledger": "ledger {ledger}",
+  // ── registrySupersededNotice ──
+  "registrySupersededNotice.checking": "Procurando um substituto…",
+  "registrySupersededNotice.current": "Nenhum substituto registrado.",
+  "registrySupersededNotice.superseded": "Substituído",
+  "registrySupersededNotice.replacedBy": "substituído por",
+  "registrySupersededNotice.unavailable": "Este registro ainda não guarda substitutos.",
+  "registrySupersededNotice.couldNotRead": "Não foi possível verificar se esta entrada foi substituída.",
+  "registrySupersededNotice.retry": "Tentar novamente",
   // ── searchBar ──
   "searchBar.searchKindAccount": "Conta",
   "searchBar.searchKindContract": "Contrato",

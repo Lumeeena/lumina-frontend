@@ -36,6 +36,8 @@ import {
   getContractsByOwner,
   getReputation,
   getSlashes,
+  getSupersededBy,
+  RegistryFeatureUnavailableError,
 } from "./registry";
 
 const CONTRACT = StrKey.encodeContract(Keypair.random().rawPublicKey());
@@ -318,6 +320,62 @@ describe("getSlashes", () => {
     simulateTransaction.mockResolvedValue(simResult(xdr.ScVal.scvVec([])));
 
     await expect(getSlashes(CONTRACT)).resolves.toEqual([]);
+  });
+});
+
+/** `get_contract_profile`'s `ContractProfile`, as the current registry returns it. */
+function contractProfileStruct(supersededBy: xdr.ScVal): xdr.ScVal {
+  return struct([
+    ["entry", entryStruct()],
+    ["metadata_uri", xdr.ScVal.scvVoid()],
+    ["registered_at_ts", nativeToScVal(1_700_000_000, { type: "u64" })],
+    ["reputation", reputationStruct()],
+    ["superseded_by", supersededBy],
+  ]);
+}
+
+describe("getSupersededBy", () => {
+  const REPLACEMENT = StrKey.encodeContract(Keypair.random().rawPublicKey());
+
+  it("returns the replacement the owner pointed the entry at", async () => {
+    simulateTransaction.mockResolvedValue(
+      simResult(contractProfileStruct(new Address(REPLACEMENT).toScVal())),
+    );
+
+    await expect(getSupersededBy(CONTRACT)).resolves.toBe(REPLACEMENT);
+    expect(simulateTransaction).toHaveBeenCalledTimes(1);
+  });
+
+  it("returns null when no replacement is set", async () => {
+    simulateTransaction.mockResolvedValue(
+      simResult(contractProfileStruct(xdr.ScVal.scvVoid())),
+    );
+
+    await expect(getSupersededBy(CONTRACT)).resolves.toBeNull();
+  });
+
+  it("rethrows an ordinary failed read", async () => {
+    simulateTransaction.mockResolvedValue({ error: "HostError: Error(Contract, #2)" });
+
+    await expect(getSupersededBy(CONTRACT)).rejects.toThrow(
+      "Registry simulation failed",
+    );
+  });
+
+  it("reports a registry without get_contract_profile once, then stops asking it", async () => {
+    // A separate registry ID: the "no profiles" verdict is remembered per registry.
+    const legacyRegistry = StrKey.encodeContract(Keypair.random().rawPublicKey());
+    simulateTransaction.mockResolvedValue({
+      error: "HostError: Error(WasmVm, MissingValue)",
+    });
+
+    await expect(getSupersededBy(CONTRACT, legacyRegistry)).rejects.toBeInstanceOf(
+      RegistryFeatureUnavailableError,
+    );
+    await expect(getSupersededBy(CONTRACT, legacyRegistry)).rejects.toBeInstanceOf(
+      RegistryFeatureUnavailableError,
+    );
+    expect(simulateTransaction).toHaveBeenCalledTimes(1);
   });
 });
 
