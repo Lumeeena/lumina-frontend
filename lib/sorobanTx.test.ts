@@ -199,4 +199,25 @@ describe('submitContractCall', () => {
 
     expect(wait).toHaveBeenCalledWith(1234);
   });
+
+  it('turns a registry contract error from simulation into a readable message', async () => {
+    const prepare = vi.fn(async () => {
+      throw new Error('HostError: Error(Contract, #6)');
+    });
+    const error = await submit(driver({ prepare })).catch(e => e);
+
+    expect(error).toBeInstanceOf(ContractCallError);
+    expect(error.phase).toBe('building');
+    expect(error.message).toBe(
+      "Only the registered owner can do this. Switch to the owner's wallet. (registry error #6)",
+    );
+  });
+
+  it('keeps simulation errors that carry no contract code unchanged', async () => {
+    const prepare = vi.fn(async () => {
+      throw new Error('Account not found: GOWNER');
+    });
+
+    await expect(submit(driver({ prepare }))).rejects.toThrow('Account not found: GOWNER');
+  });
 });

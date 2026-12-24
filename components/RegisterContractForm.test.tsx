@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import type { TxPhase } from "@/lib/sorobanTx";
+import { submitContractCall, type TxPhase } from "@/lib/sorobanTx";
 import RegisterContractForm, {
   type RegistrationInput,
 } from "./RegisterContractForm";
@@ -220,5 +220,35 @@ describe("RegisterContractForm", () => {
     expect((button as HTMLButtonElement).disabled).toBe(true);
     await userEvent.click(button);
     expect(register).toHaveBeenCalledTimes(1);
+  });
+
+  it("explains a registry contract error instead of showing the raw code", async () => {
+    const register = vi.fn(async (_input: RegistrationInput, owner: string) => {
+      await submitContractCall({
+        driver: {
+          prepare: async () => {
+            throw new Error("HostError: Error(Contract, #3)");
+          },
+          send: async () => "HASH",
+          status: async () => "SUCCESS",
+        },
+        call: { contractId: "CREGISTRY", method: "register_contract", args: [] },
+        sign: async () => ({ signedTxXdr: "SIGNED" }),
+        walletAddress: owner,
+        networkPassphrase: "Test SDF Network ; September 2015",
+        wait: async () => {},
+      });
+    });
+    render(<RegisterContractForm walletAddress={OWNER} register={register} />);
+
+    await fillForm();
+    await userEvent.click(
+      screen.getByRole("button", { name: /register contract/i }),
+    );
+
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent).toContain("This contract is already registered.");
+    expect(alert.textContent).toContain("registry error #3");
+    expect(alert.textContent).not.toContain("Error(Contract");
   });
 });

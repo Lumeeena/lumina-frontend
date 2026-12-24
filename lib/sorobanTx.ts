@@ -16,6 +16,7 @@
 import { Contract, TransactionBuilder, type xdr } from '@stellar/stellar-sdk/base';
 import { Api, Server } from '@stellar/stellar-sdk/rpc';
 import { t } from '@/lib/i18n';
+import { describeRegistryError } from '@/lib/registryErrors';
 
 /** Where a submission has got to. Rendered directly as button labels. */
 export type TxPhase =
@@ -132,7 +133,8 @@ export async function submitContractCall({
   try {
     prepared = await driver.prepare(call);
   } catch (err) {
-    throw new ContractCallError(messageOf(err, t('soroban.couldNotPrepare')), 'building');
+    const message = messageOf(err, t('soroban.couldNotPrepare'));
+    throw new ContractCallError(describeRegistryError(message) ?? message, 'building');
   }
 
   // Report the estimated fee before the signing prompt so the user can see
