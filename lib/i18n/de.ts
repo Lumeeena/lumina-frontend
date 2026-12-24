@@ -414,7 +414,8 @@ const de: MessageCatalogue = {
     "Indexer-Gesundheit und Stellar-Netzwerk-Durchsatz auf einen Blick.",
   "stats.latestLedger": "Neuester Ledger",
   "stats.stellarMainnet": "Stellar Mainnet",
-  "stats.txsLastLedger": "Txs (letzter Ledger)",
+  "stats.txsLastLedger": "Ledger-Transaktionen",
+  "stats.latestLedgerSubtitle": "Neuester Ledger",
   "stats.successfulFailed": "Erfolgreich + fehlgeschlagen",
   "stats.contractsRegistered": "Registrierte Verträge",
   "stats.viaLumina": "Über Lumina Registry",
@@ -424,6 +425,8 @@ const de: MessageCatalogue = {
   "stats.operationBreakdown": "Aufschlüsselung nach Operationstyp",
   "stats.basedOnRecent":
     "Basierend auf den {count} neuesten indexierten Operationen.",
+  "stats.rollupNote":
+    "Zeitreihencharts werden durch Backend-Netzwerkstatistik-Rollups bereitgestellt, sobald diese verfügbar sind (lumina-backend#380). Die obigen Charts zeigen eine kleine aktuelle Stichprobe.",
 
   // ── Registry page ─────────────────────────────────────────────────────
   "registry.loading": "Registry wird geladen\u2026",
@@ -841,14 +844,14 @@ const de: MessageCatalogue = {
   "registryEntryCard.retryHistory": "Verlauf erneut versuchen",
   "registryEntryCard.noSlashes": "Keine Slashes aufgezeichnet.",
   "registryEntryCard.ledger": "Ledger {ledger}",
-  // ── registrySupersededNotice ──
-  "registrySupersededNotice.checking": "Suche nach einem Nachfolger…",
-  "registrySupersededNotice.current": "Kein Nachfolger eingetragen.",
-  "registrySupersededNotice.superseded": "Ersetzt",
-  "registrySupersededNotice.replacedBy": "ersetzt durch",
-  "registrySupersededNotice.unavailable": "Diese Registry erfasst noch keine Nachfolger.",
-  "registrySupersededNotice.couldNotRead": "Es konnte nicht geprüft werden, ob dieser Eintrag ersetzt wurde.",
-  "registrySupersededNotice.retry": "Erneut versuchen",
+  // ── registryAttestations ──
+  "registryAttestations.attestations": "Attestierungen",
+  "registryAttestations.hideAttestations": "Attestierungen verbergen",
+  "registryAttestations.loading": "Attestierungen werden geladen…",
+  "registryAttestations.couldNotLoad": "Attestierungen konnten nicht geladen werden. Schließen und erneut öffnen zum Wiederholen.",
+  "registryAttestations.retry": "Wiederholen",
+  "registryAttestations.noAttestations": "Keine Attestierungen aufgezeichnet.",
+  "registryAttestations.ledger": "Ledger {ledger}",
   // ── searchBar ──
   "searchBar.searchKindAccount": "Konto",
   "searchBar.searchKindContract": "Vertrag",

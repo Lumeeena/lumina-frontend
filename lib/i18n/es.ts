@@ -409,7 +409,8 @@ const es: MessageCatalogue = {
     "Estado del indexador y rendimiento de la red Stellar de un vistazo.",
   "stats.latestLedger": "Último ledger",
   "stats.stellarMainnet": "Stellar Mainnet",
-  "stats.txsLastLedger": "Tx (último ledger)",
+  "stats.txsLastLedger": "Transacciones del ledger",
+  "stats.latestLedgerSubtitle": "Último ledger",
   "stats.successfulFailed": "Exitosas + fallidas",
   "stats.contractsRegistered": "Contratos registrados",
   "stats.viaLumina": "Mediante el registro de Lumina",
@@ -418,6 +419,8 @@ const es: MessageCatalogue = {
   "stats.protocolTargetHint": "Objetivo del protocolo, no un promedio en vivo",
   "stats.operationBreakdown": "Desglose por tipo de operación",
   "stats.basedOnRecent": "Basado en las {count} operaciones indexadas más recientes.",
+  "stats.rollupNote":
+    "Los gráficos de series temporales serán impulsados por los rollups de estadísticas de red del backend una vez disponibles (lumina-backend#380). Los gráficos anteriores reflejan una pequeña muestra reciente.",
 
   // ── Registry page ─────────────────────────────────────────────────────
   "registry.loading": "Cargando el registro…",
@@ -841,14 +844,14 @@ const es: MessageCatalogue = {
   "registryEntryCard.retryHistory": "Reintentar historial",
   "registryEntryCard.noSlashes": "No se han registrado penalizaciones.",
   "registryEntryCard.ledger": "ledger {ledger}",
-  // ── registrySupersededNotice ──
-  "registrySupersededNotice.checking": "Buscando un reemplazo…",
-  "registrySupersededNotice.current": "No hay reemplazo registrado.",
-  "registrySupersededNotice.superseded": "Reemplazado",
-  "registrySupersededNotice.replacedBy": "reemplazado por",
-  "registrySupersededNotice.unavailable": "Este registro aún no guarda reemplazos.",
-  "registrySupersededNotice.couldNotRead": "No se pudo comprobar si esta entrada fue reemplazada.",
-  "registrySupersededNotice.retry": "Reintentar",
+  // ── registryAttestations ──
+  "registryAttestations.attestations": "Atestaciones",
+  "registryAttestations.hideAttestations": "Ocultar atestaciones",
+  "registryAttestations.loading": "Cargando atestaciones…",
+  "registryAttestations.couldNotLoad": "No se pudieron cargar las atestaciones. Cierra y vuelve a abrir para reintentar.",
+  "registryAttestations.retry": "Reintentar",
+  "registryAttestations.noAttestations": "No hay atestaciones registradas.",
+  "registryAttestations.ledger": "ledger {ledger}",
   // ── searchBar ──
   "searchBar.searchKindAccount": "Cuenta",
   "searchBar.searchKindContract": "Contrato",

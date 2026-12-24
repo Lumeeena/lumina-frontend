@@ -5,12 +5,11 @@
  * `get_active_profiles`, one call for the whole list rather than a reputation
  * read per row). The slash *history* — reasons and ledgers — is a separate
  * per-contract read, so it is fetched the first time the section is expanded
- * rather than for every row up front. Whether the entry has been superseded is
- * read on mount, so a replaced entry never looks current.
+ * rather than for every row up front. Attestations follow the same pattern.
  */
 import type { RegistryProfile } from '@/lib/registry';
 import RegistrySlashHistory from './RegistrySlashHistory';
-import RegistrySupersededNotice from './RegistrySupersededNotice';
+import RegistryAttestations from './RegistryAttestations';
 import { CATEGORY_LABELS } from '@/lib/registry';
 import { LifetimeSlashedBadge, StakeBadge, VerifiedBadge } from './RegistryBadges';
 import ContractLink from './ContractLink';
@@ -77,6 +76,7 @@ export default function RegistryEntryCard({ profile, activeTag = null }: Registr
       </div>
 
       <RegistrySlashHistory contractId={profile.contractId} />
+      <RegistryAttestations contractId={profile.contractId} />
     </div>
   );
 }

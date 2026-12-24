@@ -693,7 +693,56 @@ export async function isRegistryPaused(
   return Boolean(scValToNative(retval));
 }
 
-/** Thrown when the deployed registry is not the build this frontend targets. */
+/** One third-party attestation on a registration. */
+export interface Attestation {
+  /** Address of the account that made the attestation. */
+  attester: string;
+  /** Short free-text label describing the basis of the claim (e.g. "audited"). */
+  label: string;
+  /** Ledger at which the attestation was recorded. */
+  createdAt: number;
+}
+
+interface AttestationScVal {
+  attester: string;
+  label: string;
+  created_at: number;
+}
+
+function toAttestation(a: AttestationScVal): Attestation {
+  return {
+    attester: a.attester,
+    label: a.label,
+    createdAt: a.created_at,
+  };
+}
+
+/**
+ * Every third-party attestation on a registration, oldest first.
+ *
+ * Returns an empty array for a contract that has no attestations. Throws if
+ * the RPC call itself fails — the caller should surface the error rather than
+ * silently treating it as an empty list.
+ */
+export async function getAttestations(
+  contractId: string,
+  registryContractId: string = REGISTRY_CONTRACT_ID,
+  rpcUrl: string = SOROBAN_RPC_URL,
+  readAccount: string = DEFAULT_READ_ACCOUNT,
+  networkPassphrase: string = NETWORK_PASSPHRASE,
+): Promise<Attestation[]> {
+  const retval = await simulate(
+    "get_attestations",
+    [nativeToScVal(contractId, { type: "address" })],
+    registryContractId,
+    rpcUrl,
+    readAccount,
+    networkPassphrase,
+  );
+  return (scValToNative(retval) as AttestationScVal[]).map(toAttestation);
+}
+
+
 export class RegistryVersionError extends Error {
   name = "RegistryVersionError";
 }
