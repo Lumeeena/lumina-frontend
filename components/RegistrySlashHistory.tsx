@@ -65,7 +65,7 @@ export default function RegistrySlashHistory({
               {slashes?.map((slash, i) => (
                 <li
                   key={`${slash.slashedAt}-${i}`}
-                  className="flex items-baseline justify-between gap-3"
+                  className="flex flex-wrap items-baseline justify-between gap-3"
                 >
                   <span className="text-xs text-[var(--color-text-primary)] min-w-0">
                     <span className="mono">
@@ -79,6 +79,12 @@ export default function RegistrySlashHistory({
                   <span className="mono text-[11px] text-[var(--color-text-muted)] shrink-0">
                     {t("registrySlashHistory.ledger", { ledger: slash.slashedAt.toLocaleString() })}
                   </span>
+                  {slash.response !== undefined && (
+                    <div className="basis-full min-w-0 text-xs">
+                      <strong>{t("slashResponse.saved")}</strong>
+                      <p className="whitespace-pre-wrap break-words">{slash.response}</p>
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>

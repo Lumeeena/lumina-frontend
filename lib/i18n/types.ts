@@ -1,5 +1,19 @@
 /** The shape every locale catalogue must match. */
 export interface MessageCatalogue {
+  "slashResponse.label": string;
+  "slashResponse.notice": string;
+  "slashResponse.acknowledge": string;
+  "slashResponse.submit": string;
+  "slashResponse.saved": string;
+  "slashResponse.invalid": string;
+  "slashResponse.failed": string;
+  "slashResponse.walletChanged": string;
+  "slashResponse.limit": string;
+  "slashResponse.fee": string;
+  "slashResponse.building": string;
+  "slashResponse.signing": string;
+  "slashResponse.confirming": string;
+
   // ── Route errors ──────────────────────────────────────────────────────
   "error.failedToLoadRoute": string;
   "error.routeRecoveryHint": string;
@@ -362,6 +376,7 @@ export interface MessageCatalogue {
   "stats.latestLedger": string;
   "stats.stellarMainnet": string;
   "stats.txsLastLedger": string;
+  "stats.latestLedgerSubtitle": string;
   "stats.successfulFailed": string;
   "stats.contractsRegistered": string;
   "stats.viaLumina": string;
@@ -370,6 +385,7 @@ export interface MessageCatalogue {
   "stats.protocolTargetHint": string;
   "stats.operationBreakdown": string;
   "stats.basedOnRecent": string;
+  "stats.rollupNote": string;
 
   // ── Registry page ─────────────────────────────────────────────────────
   "registry.loading": string;
@@ -715,6 +731,7 @@ export interface MessageCatalogue {
   "registrySlashHistory.ledger": string;
   // ── registryEntryCard ──
   "registryEntryCard.categories": string;
+  "registryEntryCard.tags": string;
   "registryEntryCard.hideSlashHistory": string;
   "registryEntryCard.slashHistory": string;
   "registryEntryCard.loadingSlashHistory": string;
@@ -722,6 +739,14 @@ export interface MessageCatalogue {
   "registryEntryCard.retryHistory": string;
   "registryEntryCard.noSlashes": string;
   "registryEntryCard.ledger": string;
+  // ── registryAttestations ──
+  "registryAttestations.attestations": string;
+  "registryAttestations.hideAttestations": string;
+  "registryAttestations.loading": string;
+  "registryAttestations.couldNotLoad": string;
+  "registryAttestations.retry": string;
+  "registryAttestations.noAttestations": string;
+  "registryAttestations.ledger": string;
   // ── searchBar ──
   "searchBar.searchKindAccount": string;
   "searchBar.searchKindContract": string;

@@ -44,6 +44,8 @@ export interface RegistryEntry {
   registeredAt: number;
   /** Absent until read; empty for registrations that predate the taxonomy. */
   categories?: Category[];
+  /** Free-form tags stored on-chain; absent when the registry does not expose them. */
+  tags?: string[];
 }
 
 export interface RegistryReputation {
@@ -54,6 +56,8 @@ export interface RegistryReputation {
 }
 
 export interface SlashRecord {
+  /** Permanent owner reply, absent for unanswered or older records. */
+  response?: string;
   amount: bigint;
   reason: string;
   slashedAt: number;
@@ -99,6 +103,25 @@ export function isCategory(
   return CATEGORIES.some((c) => c === value);
 }
 
+export function normalizeTag(value: string | null | undefined): string | null {
+  if (typeof value !== "string") return null;
+  const tag = value.trim().toLowerCase();
+  return tag.length > 0 ? tag : null;
+}
+
+export function normalizeTags(values: unknown): string[] {
+  if (!Array.isArray(values)) return [];
+  const seen = new Set<string>();
+  const tags: string[] = [];
+  for (const value of values) {
+    const tag = normalizeTag(typeof value === "string" ? value : String(value ?? ""));
+    if (!tag || seen.has(tag)) continue;
+    seen.add(tag);
+    tags.push(tag);
+  }
+  return tags;
+}
+
 /** A unit-variant `#[contracttype]` enum crosses the wire as `ScVec[Symbol]`. */
 const categoryToScVal = (category: Category) =>
   xdr.ScVal.scvVec([xdr.ScVal.scvSymbol(category)]);
@@ -122,6 +145,7 @@ interface ReputationScVal {
 }
 
 interface SlashRecordScVal {
+  response?: string | null;
   amount: bigint;
   reason: string;
   slashed_at: number;
@@ -282,6 +306,33 @@ export async function getActiveContractsByCategory(
   );
 }
 
+async function readStringList(
+  method: string,
+  contractId: string,
+  registryContractId: string,
+  rpcUrl: string,
+  readAccount: string,
+  networkPassphrase: string,
+): Promise<string[] | null> {
+  try {
+    const retval = await simulate(
+      method,
+      [nativeToScVal(contractId, { type: "address" })],
+      registryContractId,
+      rpcUrl,
+      readAccount,
+      networkPassphrase,
+    );
+    const raw = scValToNative(retval);
+    if (!Array.isArray(raw)) return [];
+    return raw.map((value) =>
+      typeof value === "string" ? value : String(value ?? ""),
+    );
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Attach each entry's categories via `get_categories`. Categories are
  * decoration, so a failed read leaves the entries as they were rather than
@@ -328,6 +379,35 @@ export async function withCategories<T extends RegistryEntry>(
   }
 }
 
+/**
+ * Attach free-form tags when the deployed registry exposes them.
+ * Missing support or read failures leave entries unchanged.
+ */
+export async function withTags<T extends RegistryEntry>(
+  entries: T[],
+  registryContractId: string = REGISTRY_CONTRACT_ID,
+  rpcUrl: string = SOROBAN_RPC_URL,
+  readAccount: string = DEFAULT_READ_ACCOUNT,
+  networkPassphrase: string = NETWORK_PASSPHRASE,
+): Promise<T[]> {
+  if (entries.length === 0) return entries;
+  return Promise.all(
+    entries.map(async (entry) => {
+      if (entry.tags) return entry;
+      const raw = await readStringList(
+        "get_tags",
+        entry.contractId,
+        registryContractId,
+        rpcUrl,
+        readAccount,
+        networkPassphrase,
+      );
+      if (raw === null) return entry;
+      return { ...entry, tags: normalizeTags(raw) };
+    }),
+  );
+}
+
 /** What an owner has staked on a registration and when it can come out. */
 export interface StakeInfo {
   /** Staked balance in the stake token's base units. */
@@ -352,6 +432,8 @@ export interface RegistryReputation {
 
 /** One slash on record: what was taken, why, and at which ledger. */
 export interface SlashRecord {
+  /** Permanent owner reply, absent for unanswered or older records. */
+  response?: string;
   /** Slashed amount in the stake token's base units. */
   amount: bigint;
   reason: string;
@@ -480,6 +562,67 @@ export async function getSlashes(
 }
 
 /**
+ * Thrown when the deployed registry predates a view this frontend wants to
+ * call. Soroban reports a call to an export the Wasm does not have as
+ * `Error(WasmVm, MissingValue)`, which is not the same thing as a failed read.
+ */
+export class RegistryFeatureUnavailableError extends Error {
+  name = "RegistryFeatureUnavailableError";
+}
+
+const MISSING_EXPORT = /Error\(WasmVm, MissingValue\)/;
+
+/**
+ * Registries already known to lack `get_contract_profile`, so a page of cards
+ * makes one failing call per registry rather than one per card.
+ */
+const registriesWithoutProfiles = new Set<string>();
+
+/**
+ * The registration that replaces `contractId`, or `null` when the owner has
+ * not pointed it at one.
+ *
+ * Owners set this with `set_superseded_by`; the contract surfaces it as
+ * `superseded_by` on `get_contract_profile`. Registries deployed before that
+ * view existed throw {@link RegistryFeatureUnavailableError}; any other
+ * failure (network, RPC, unknown contract) is rethrown as-is.
+ */
+export async function getSupersededBy(
+  contractId: string,
+  registryContractId: string = REGISTRY_CONTRACT_ID,
+  rpcUrl: string = SOROBAN_RPC_URL,
+  readAccount: string = DEFAULT_READ_ACCOUNT,
+  networkPassphrase: string = NETWORK_PASSPHRASE,
+): Promise<string | null> {
+  const unavailable = () =>
+    new RegistryFeatureUnavailableError(
+      "This registry does not expose get_contract_profile, so it cannot report replacements.",
+    );
+  if (registriesWithoutProfiles.has(registryContractId)) throw unavailable();
+
+  let retval: xdr.ScVal;
+  try {
+    retval = await simulate(
+      "get_contract_profile",
+      [nativeToScVal(contractId, { type: "address" })],
+      registryContractId,
+      rpcUrl,
+      readAccount,
+      networkPassphrase,
+    );
+  } catch (error) {
+    if (error instanceof Error && MISSING_EXPORT.test(error.message)) {
+      registriesWithoutProfiles.add(registryContractId);
+      throw unavailable();
+    }
+    throw error;
+  }
+
+  const profile = scValToNative(retval) as { superseded_by?: string | null };
+  return profile.superseded_by ?? null;
+}
+
+/**
  * The registry build this frontend is written against: the first one whose
  * `register_contract` takes the categories vector. Bump it together with the
  * contract when its interface changes, so `get_version()` and this constant
@@ -555,7 +698,56 @@ export async function isRegistryPaused(
   return Boolean(scValToNative(retval));
 }
 
-/** Thrown when the deployed registry is not the build this frontend targets. */
+/** One third-party attestation on a registration. */
+export interface Attestation {
+  /** Address of the account that made the attestation. */
+  attester: string;
+  /** Short free-text label describing the basis of the claim (e.g. "audited"). */
+  label: string;
+  /** Ledger at which the attestation was recorded. */
+  createdAt: number;
+}
+
+interface AttestationScVal {
+  attester: string;
+  label: string;
+  created_at: number;
+}
+
+function toAttestation(a: AttestationScVal): Attestation {
+  return {
+    attester: a.attester,
+    label: a.label,
+    createdAt: a.created_at,
+  };
+}
+
+/**
+ * Every third-party attestation on a registration, oldest first.
+ *
+ * Returns an empty array for a contract that has no attestations. Throws if
+ * the RPC call itself fails — the caller should surface the error rather than
+ * silently treating it as an empty list.
+ */
+export async function getAttestations(
+  contractId: string,
+  registryContractId: string = REGISTRY_CONTRACT_ID,
+  rpcUrl: string = SOROBAN_RPC_URL,
+  readAccount: string = DEFAULT_READ_ACCOUNT,
+  networkPassphrase: string = NETWORK_PASSPHRASE,
+): Promise<Attestation[]> {
+  const retval = await simulate(
+    "get_attestations",
+    [nativeToScVal(contractId, { type: "address" })],
+    registryContractId,
+    rpcUrl,
+    readAccount,
+    networkPassphrase,
+  );
+  return (scValToNative(retval) as AttestationScVal[]).map(toAttestation);
+}
+
+
 export class RegistryVersionError extends Error {
   name = "RegistryVersionError";
 }
@@ -703,6 +895,7 @@ export function toSlashRecord(s: SlashRecordScVal): SlashRecord {
     amount: s.amount,
     reason: s.reason,
     slashedAt: s.slashed_at,
+    ...(typeof s.response === "string" ? { response: s.response } : {}),
   };
 }
 

@@ -43,6 +43,8 @@ vi.mock("@/lib/registry", async () => {
     getActiveProfiles,
     getContractsByOwner,
     getSlashes,
+    // Each entry card checks whether it has been replaced; keep that off the network.
+    getSupersededBy: vi.fn().mockResolvedValue(null),
     getRegistryVersion: vi.fn().mockResolvedValue(2),
     // Categories arrive attached to the profiles in production; here the
     // profiles are built already carrying them.
@@ -76,10 +78,13 @@ vi.mock("next/cache", () => ({
 vi.mock("@/app/registry/actions", () => ({ refreshRegistry: vi.fn() }));
 
 async function renderRegistry() {
-  const raw = new URLSearchParams(nav.query).get("category");
-  const { isCategory } = await import("@/lib/registry");
+  const params = new URLSearchParams(nav.query);
+  const rawCategory = params.get("category");
+  const rawTag = params.get("tag");
+  const { isCategory, normalizeTag } = await import("@/lib/registry");
   const listing = await RegistryListing({
-    category: isCategory(raw) ? raw : null,
+    category: isCategory(rawCategory) ? rawCategory : null,
+    tag: normalizeTag(rawTag),
   });
   return render(<RegistryWorkspace listing={listing} />);
 }

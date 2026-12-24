@@ -1,6 +1,20 @@
 import type { MessageCatalogue } from "./types";
 
 const de: MessageCatalogue = {
+  "slashResponse.label": "Antwort des Eigentümers",
+  "slashResponse.notice": "Diese öffentliche, dauerhafte Antwort macht die Kürzung nicht rückgängig. Es kann nur eine Antwort eingereicht werden.",
+  "slashResponse.acknowledge": "Ich verstehe, dass diese Antwort nicht bearbeitet oder entfernt werden kann.",
+  "slashResponse.submit": "Antwort veröffentlichen",
+  "slashResponse.saved": "Antwort des Eigentümers gespeichert",
+  "slashResponse.invalid": "Geben Sie eine nicht leere Antwort mit höchstens 2048 UTF-8-Bytes ein.",
+  "slashResponse.failed": "Die Antwort konnte nicht gesendet werden. Ihr Entwurf bleibt erhalten.",
+  "slashResponse.walletChanged": "Die verbundene Wallet hat sich geändert. Verbinden Sie die Wallet des Eigentümers erneut.",
+  "slashResponse.limit": "{used} / {max} UTF-8-Bytes (Formularlimit)",
+  "slashResponse.fee": "Geschätzte Netzwerkgebühr: {fee} XLM",
+  "slashResponse.building": "Transaktion wird vorbereitet…",
+  "slashResponse.signing": "In Ihrer Wallet bestätigen…",
+  "slashResponse.confirming": "Netzwerkbestätigung wird abgewartet…",
+
   // ── Route errors ──────────────────────────────────────────────────────
   "error.failedToLoadRoute": "Fehler beim Laden von {route}",
   "error.routeRecoveryHint":
@@ -427,7 +441,8 @@ const de: MessageCatalogue = {
     "Indexer-Gesundheit und Stellar-Netzwerk-Durchsatz auf einen Blick.",
   "stats.latestLedger": "Neuester Ledger",
   "stats.stellarMainnet": "Stellar Mainnet",
-  "stats.txsLastLedger": "Txs (letzter Ledger)",
+  "stats.txsLastLedger": "Ledger-Transaktionen",
+  "stats.latestLedgerSubtitle": "Neuester Ledger",
   "stats.successfulFailed": "Erfolgreich + fehlgeschlagen",
   "stats.contractsRegistered": "Registrierte Verträge",
   "stats.viaLumina": "Über Lumina Registry",
@@ -437,6 +452,8 @@ const de: MessageCatalogue = {
   "stats.operationBreakdown": "Aufschlüsselung nach Operationstyp",
   "stats.basedOnRecent":
     "Basierend auf den {count} neuesten indexierten Operationen.",
+  "stats.rollupNote":
+    "Zeitreihencharts werden durch Backend-Netzwerkstatistik-Rollups bereitgestellt, sobald diese verfügbar sind (lumina-backend#380). Die obigen Charts zeigen eine kleine aktuelle Stichprobe.",
 
   // ── Registry page ─────────────────────────────────────────────────────
   "registry.loading": "Registry wird geladen\u2026",
@@ -862,6 +879,7 @@ const de: MessageCatalogue = {
   "registrySlashHistory.ledger": "Ledger {ledger}",
   // ── registryEntryCard ──
   "registryEntryCard.categories": "Kategorien",
+  "registryEntryCard.tags": "Tags",
   "registryEntryCard.hideSlashHistory": "Slash-Verlauf ausblenden",
   "registryEntryCard.slashHistory": "Slash-Verlauf",
   "registryEntryCard.loadingSlashHistory": "Slash-Verlauf wird geladen…",
@@ -870,6 +888,14 @@ const de: MessageCatalogue = {
   "registryEntryCard.retryHistory": "Verlauf erneut versuchen",
   "registryEntryCard.noSlashes": "Keine Slashes aufgezeichnet.",
   "registryEntryCard.ledger": "Ledger {ledger}",
+  // ── registryAttestations ──
+  "registryAttestations.attestations": "Attestierungen",
+  "registryAttestations.hideAttestations": "Attestierungen verbergen",
+  "registryAttestations.loading": "Attestierungen werden geladen…",
+  "registryAttestations.couldNotLoad": "Attestierungen konnten nicht geladen werden. Schließen und erneut öffnen zum Wiederholen.",
+  "registryAttestations.retry": "Wiederholen",
+  "registryAttestations.noAttestations": "Keine Attestierungen aufgezeichnet.",
+  "registryAttestations.ledger": "Ledger {ledger}",
   // ── searchBar ──
   "searchBar.searchKindAccount": "Konto",
   "searchBar.searchKindContract": "Vertrag",

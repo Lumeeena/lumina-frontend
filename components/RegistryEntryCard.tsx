@@ -5,10 +5,11 @@
  * `get_active_profiles`, one call for the whole list rather than a reputation
  * read per row). The slash *history* — reasons and ledgers — is a separate
  * per-contract read, so it is fetched the first time the section is expanded
- * rather than for every row up front.
+ * rather than for every row up front. Attestations follow the same pattern.
  */
 import type { RegistryProfile } from '@/lib/registry';
 import RegistrySlashHistory from './RegistrySlashHistory';
+import RegistryAttestations from './RegistryAttestations';
 import { CATEGORY_LABELS } from '@/lib/registry';
 import { LifetimeSlashedBadge, StakeBadge, VerifiedBadge } from './RegistryBadges';
 import ContractLink from './ContractLink';
@@ -16,9 +17,10 @@ import { t } from '@/lib/i18n';
 
 export interface RegistryEntryCardProps {
   profile: RegistryProfile;
+  activeTag?: string | null;
 }
 
-export default function RegistryEntryCard({ profile }: RegistryEntryCardProps) {
+export default function RegistryEntryCard({ profile, activeTag = null }: RegistryEntryCardProps) {
   const { reputation } = profile;
 
   return (
@@ -36,6 +38,7 @@ export default function RegistryEntryCard({ profile }: RegistryEntryCardProps) {
       <p className="text-xs text-[var(--color-text-secondary)] m-0">
         {profile.description}
       </p>
+      <RegistrySupersededNotice contractId={profile.contractId} />
       {profile.categories && profile.categories.length > 0 && (
         <ul className="flex flex-wrap gap-1.5 mt-2 list-none p-0 m-0" aria-label={t("registryEntryCard.categories")}>
           {profile.categories.map(category => (
@@ -48,6 +51,24 @@ export default function RegistryEntryCard({ profile }: RegistryEntryCardProps) {
           ))}
         </ul>
       )}
+      {profile.tags && profile.tags.length > 0 && (
+        <ul className="flex flex-wrap gap-1.5 mt-2 list-none p-0 m-0" aria-label={t("registryEntryCard.tags")}>
+          {profile.tags.map((tag) => {
+            const selected = activeTag === tag;
+            return (
+              <li key={tag}>
+                <a
+                  href={`/registry?tag=${encodeURIComponent(tag)}`}
+                  aria-current={selected ? "true" : undefined}
+                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full border transition-colors ${selected ? "bg-[var(--color-accent-surface)] border-[var(--color-accent-fill)] text-[var(--color-accent-text)]" : "border-[var(--color-border-default)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"}`}
+                >
+                  #{tag}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      )}
       <div className="flex items-center gap-1.5 mt-2 flex-wrap">
         {reputation.verified && <VerifiedBadge />}
         <StakeBadge stake={reputation.stake} />
@@ -55,6 +76,7 @@ export default function RegistryEntryCard({ profile }: RegistryEntryCardProps) {
       </div>
 
       <RegistrySlashHistory contractId={profile.contractId} />
+      <RegistryAttestations contractId={profile.contractId} />
     </div>
   );
 }

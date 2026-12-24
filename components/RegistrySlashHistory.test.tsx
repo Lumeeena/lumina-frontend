@@ -28,6 +28,15 @@ function renderHistory() {
 }
 
 describe("RegistrySlashHistory", () => {
+  it("shows a recorded owner reply as plain text alongside the slash", async () => {
+    getSlashes.mockResolvedValue([{ amount: BigInt(1), reason: "Outage", slashedAt: 7, response: "Fixed <script>" }]);
+    const { user, toggle } = renderHistory();
+    await user.click(toggle());
+    expect(await screen.findByText("Fixed <script>")).toBeInTheDocument();
+    expect(screen.getByText("Owner response recorded")).toBeInTheDocument();
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+  });
+
   it("starts collapsed and does not read history until opened", () => {
     const { toggle } = renderHistory();
 

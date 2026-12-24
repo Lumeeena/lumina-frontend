@@ -3,6 +3,20 @@ import type { MessageCatalogue } from "./types";
 // Portuguese (pt, Brazilian usage). Written from the English catalogue; a
 // fluent reviewer should check wording in context before production use.
 const pt: MessageCatalogue = {
+  "slashResponse.label": "Resposta do proprietário",
+  "slashResponse.notice": "Esta resposta pública e permanente não reverte a penalização. Só pode ser enviada uma resposta.",
+  "slashResponse.acknowledge": "Compreendo que esta resposta não pode ser editada nem removida.",
+  "slashResponse.submit": "Publicar resposta",
+  "slashResponse.saved": "Resposta do proprietário registada",
+  "slashResponse.invalid": "Introduza uma resposta não vazia com até 2048 bytes UTF-8.",
+  "slashResponse.failed": "Não foi possível enviar a resposta. O seu rascunho foi preservado.",
+  "slashResponse.walletChanged": "A carteira ligada mudou. Volte a ligar a carteira do proprietário.",
+  "slashResponse.limit": "{used} / {max} bytes UTF-8 (limite do formulário)",
+  "slashResponse.fee": "Taxa de rede estimada: {fee} XLM",
+  "slashResponse.building": "A preparar a transação…",
+  "slashResponse.signing": "Confirme na sua carteira…",
+  "slashResponse.confirming": "A aguardar confirmação da rede…",
+
   // ── Route errors ──────────────────────────────────────────────────────
   "error.failedToLoadRoute": "Falha ao carregar {route}",
   "error.routeRecoveryHint":
@@ -425,7 +439,8 @@ const pt: MessageCatalogue = {
     "Saúde do indexador e throughput da rede Stellar de relance.",
   "stats.latestLedger": "Último ledger",
   "stats.stellarMainnet": "Stellar Mainnet",
-  "stats.txsLastLedger": "Tx (último ledger)",
+  "stats.txsLastLedger": "Transações do ledger",
+  "stats.latestLedgerSubtitle": "Último ledger",
   "stats.successfulFailed": "Bem-sucedidas + falhas",
   "stats.contractsRegistered": "Contratos registrados",
   "stats.viaLumina": "Pelo registro da Lumina",
@@ -433,8 +448,9 @@ const pt: MessageCatalogue = {
   "stats.protocolTarget": "~5 s",
   "stats.protocolTargetHint": "Meta do protocolo, não uma média ao vivo",
   "stats.operationBreakdown": "Distribuição por tipo de operação",
-  "stats.basedOnRecent":
-    "Com base nas {count} operações indexadas mais recentes.",
+  "stats.basedOnRecent": "Com base nas {count} operações indexadas mais recentes.",
+  "stats.rollupNote":
+    "Os gráficos de séries temporais serão alimentados por rollups de estatísticas de rede do backend assim que disponíveis (lumina-backend#380). Os gráficos acima refletem uma pequena amostra recente.",
 
   // ── Registry page ─────────────────────────────────────────────────────
   "registry.loading": "Carregando o registro…",
@@ -858,6 +874,7 @@ const pt: MessageCatalogue = {
   "registrySlashHistory.ledger": "ledger {ledger}",
   // ── registryEntryCard ──
   "registryEntryCard.categories": "Categorias",
+  "registryEntryCard.tags": "Tags",
   "registryEntryCard.hideSlashHistory": "Ocultar histórico de penalidades",
   "registryEntryCard.slashHistory": "Histórico de penalidades",
   "registryEntryCard.loadingSlashHistory":
@@ -867,6 +884,14 @@ const pt: MessageCatalogue = {
   "registryEntryCard.retryHistory": "Tentar novamente o histórico",
   "registryEntryCard.noSlashes": "Nenhuma penalidade registrada.",
   "registryEntryCard.ledger": "ledger {ledger}",
+  // ── registryAttestations ──
+  "registryAttestations.attestations": "Atestações",
+  "registryAttestations.hideAttestations": "Ocultar atestações",
+  "registryAttestations.loading": "Carregando atestações…",
+  "registryAttestations.couldNotLoad": "Não foi possível carregar as atestações. Feche e reabra para tentar novamente.",
+  "registryAttestations.retry": "Tentar novamente",
+  "registryAttestations.noAttestations": "Nenhuma atestação registrada.",
+  "registryAttestations.ledger": "ledger {ledger}",
   // ── searchBar ──
   "searchBar.searchKindAccount": "Conta",
   "searchBar.searchKindContract": "Contrato",

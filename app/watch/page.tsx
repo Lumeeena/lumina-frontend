@@ -5,6 +5,7 @@ import WatchedAddressList from "@/components/WatchedAddressList";
 import WatchFeed from "@/components/WatchFeed";
 import PushOptIn from "@/components/PushOptIn";
 import DigestOptIn from "@/components/DigestOptIn";
+import { getServerTranslator } from "@/lib/i18n/server";
 
 export function generateMetadata(): Metadata {
   return routeMetadata(WATCHES);
@@ -18,7 +19,8 @@ export function generateMetadata(): Metadata {
  * nothing here worth server-rendering — an anonymous request has no watches, and
  * rendering the empty state for it would be a flash before the real one.
  */
-export default function WatchPage() {
+export default async function WatchPage() {
+  const { t } = await getServerTranslator();
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-7 py-10">
       <header className="mb-9">
@@ -40,12 +42,10 @@ export default function WatchPage() {
           id="push-heading"
           className="font-extrabold text-base text-[var(--color-text-primary)] mb-1"
         >
-          Background notifications
+          {t("watch.backgroundNotifications")}
         </h2>
         <p className="mb-4 text-[13px] text-[var(--color-text-secondary)]">
-          In-app alerts work everywhere in Lumina. This is the separate opt-in
-          for an operating-system notification when the tab is not in front of
-          you.
+          {t("watch.notificationDescription")}
         </p>
         <PushOptIn />
       </section>

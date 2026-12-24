@@ -1,6 +1,20 @@
 import type { MessageCatalogue } from "./types";
 
 const en: MessageCatalogue = {
+  "slashResponse.label": "Owner response",
+  "slashResponse.notice": "This public, permanent reply does not reverse the slash. Only one response can be submitted.",
+  "slashResponse.acknowledge": "I understand that this response cannot be edited or removed.",
+  "slashResponse.submit": "Publish response",
+  "slashResponse.saved": "Owner response recorded",
+  "slashResponse.invalid": "Enter a non-empty response of at most 2048 UTF-8 bytes.",
+  "slashResponse.failed": "Response could not be submitted. Your draft is preserved.",
+  "slashResponse.walletChanged": "The connected wallet changed. Reconnect the owner wallet.",
+  "slashResponse.limit": "{used} / {max} UTF-8 bytes (form limit)",
+  "slashResponse.fee": "Estimated network fee: {fee} XLM",
+  "slashResponse.building": "Preparing transaction…",
+  "slashResponse.signing": "Confirm in your wallet…",
+  "slashResponse.confirming": "Waiting for network confirmation…",
+
   // ── Route errors ──────────────────────────────────────────────────────
   "error.failedToLoadRoute": "Failed to load {route}",
   "error.routeRecoveryHint":
@@ -418,7 +432,8 @@ const en: MessageCatalogue = {
     "Indexer health and Stellar network throughput at a glance.",
   "stats.latestLedger": "Latest Ledger",
   "stats.stellarMainnet": "Stellar Mainnet",
-  "stats.txsLastLedger": "Txs (last ledger)",
+  "stats.txsLastLedger": "Ledger Transactions",
+  "stats.latestLedgerSubtitle": "Latest ledger",
   "stats.successfulFailed": "Successful + failed",
   "stats.contractsRegistered": "Contracts Registered",
   "stats.viaLumina": "Via Lumina Registry",
@@ -427,6 +442,8 @@ const en: MessageCatalogue = {
   "stats.protocolTargetHint": "Protocol target, not a live average",
   "stats.operationBreakdown": "Operation Type Breakdown",
   "stats.basedOnRecent": "Based on the most recent {count} indexed operations.",
+  "stats.rollupNote":
+    "Time-series charts will be driven by backend network stats rollups once available (lumina-backend#380). The charts above reflect a small recent sample.",
 
   // ── Registry page ─────────────────────────────────────────────────────
   "registry.loading": "Loading registry\u2026",
@@ -844,6 +861,7 @@ const en: MessageCatalogue = {
   "registrySlashHistory.ledger": "ledger {ledger}",
   // ── registryEntryCard ──
   "registryEntryCard.categories": "Categories",
+  "registryEntryCard.tags": "Tags",
   "registryEntryCard.hideSlashHistory": "Hide slash history",
   "registryEntryCard.slashHistory": "Slash history",
   "registryEntryCard.loadingSlashHistory": "Loading slash history…",
@@ -852,6 +870,14 @@ const en: MessageCatalogue = {
   "registryEntryCard.retryHistory": "Retry history",
   "registryEntryCard.noSlashes": "No slashes recorded.",
   "registryEntryCard.ledger": "ledger {ledger}",
+  // ── registryAttestations ──
+  "registryAttestations.attestations": "Attestations",
+  "registryAttestations.hideAttestations": "Hide attestations",
+  "registryAttestations.loading": "Loading attestations…",
+  "registryAttestations.couldNotLoad": "Couldn't load attestations. Close and reopen to retry.",
+  "registryAttestations.retry": "Retry",
+  "registryAttestations.noAttestations": "No attestations recorded.",
+  "registryAttestations.ledger": "ledger {ledger}",
   // ── searchBar ──
   "searchBar.searchKindAccount": "Account",
   "searchBar.searchKindContract": "Contract",
