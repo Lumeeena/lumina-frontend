@@ -127,6 +127,7 @@ function slashStruct(
     amount: bigint;
     reason: string;
     slashed_at: number;
+    response: string;
   }> = {},
 ): xdr.ScVal {
   return struct([
@@ -135,6 +136,12 @@ function slashStruct(
       nativeToScVal(overrides.amount ?? BigInt(10_000_000), { type: "i128" }),
     ],
     ["reason", xdr.ScVal.scvString(overrides.reason ?? "Stale event schema")],
+    [
+      "response",
+      overrides.response === undefined
+        ? xdr.ScVal.scvVoid()
+        : xdr.ScVal.scvString(overrides.response),
+    ],
     [
       "slashed_at",
       nativeToScVal(overrides.slashed_at ?? 9_000, { type: "u32" }),
@@ -282,6 +289,18 @@ describe("getReputation", () => {
 });
 
 describe("getSlashes", () => {
+  it("decodes the permanent owner response without treating unanswered records as replies", async () => {
+    simulateTransaction.mockResolvedValue(
+      simResult(xdr.ScVal.scvVec([
+        slashStruct({ response: "We corrected the problem." }),
+        slashStruct(),
+      ])),
+    );
+    const records = await getSlashes(CONTRACT);
+    expect(records[0].response).toBe("We corrected the problem.");
+    expect(records[1].response).toBeUndefined();
+  });
+
   it("returns every slash with its reason and ledger, oldest first", async () => {
     simulateTransaction.mockResolvedValue(
       simResult(

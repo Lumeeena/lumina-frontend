@@ -1,5 +1,7 @@
 "use client";
 
+import SlashResponseForm from "@/components/SlashResponseForm";
+
 import {
   AccountDetailDocument as ACCOUNT_QUERY,
   OwnerContractEventsDocument as EVENTS_QUERY,
@@ -1006,7 +1008,7 @@ export default function OwnerContracts({
                         {slashes[entry.contractId].map((slash, i) => (
                           <li
                             key={`${slash.slashedAt}-${i}`}
-                            className="flex items-baseline justify-between gap-3"
+                            className="flex flex-wrap items-baseline justify-between gap-3"
                           >
                             <span className="text-xs text-[var(--color-text-primary)] min-w-0">
                               <span className="mono">
@@ -1021,6 +1023,24 @@ export default function OwnerContracts({
                               {t("owner.ledgerPrefix")}{" "}
                               {slash.slashedAt.toLocaleString(getLocale())}
                             </span>
+                            <SlashResponseForm
+                              key={`${walletAddress}:${entry.contractId}:${i}`}
+                              owner={entry.owner}
+                              walletAddress={walletAddress}
+                              contractId={entry.contractId}
+                              slashIndex={i}
+                              response={slash.response}
+                              onConfirmed={(response) =>
+                                setSlashes((previous) => ({
+                                  ...previous,
+                                  [entry.contractId]: previous[entry.contractId].map(
+                                    (record, index) =>
+                                      index === i ? { ...record, response } : record,
+                                  ),
+                                }))
+                              }
+                              disabled={pendingId !== null}
+                            />
                           </li>
                         ))}
                       </ul>
