@@ -44,6 +44,8 @@ export interface RegistryEntry {
   registeredAt: number;
   /** Absent until read; empty for registrations that predate the taxonomy. */
   categories?: Category[];
+  /** Free-form tags stored on-chain; absent when the registry does not expose them. */
+  tags?: string[];
 }
 
 export interface RegistryReputation {
@@ -97,6 +99,25 @@ export function isCategory(
   value: string | null | undefined,
 ): value is Category {
   return CATEGORIES.some((c) => c === value);
+}
+
+export function normalizeTag(value: string | null | undefined): string | null {
+  if (typeof value !== "string") return null;
+  const tag = value.trim().toLowerCase();
+  return tag.length > 0 ? tag : null;
+}
+
+export function normalizeTags(values: unknown): string[] {
+  if (!Array.isArray(values)) return [];
+  const seen = new Set<string>();
+  const tags: string[] = [];
+  for (const value of values) {
+    const tag = normalizeTag(typeof value === "string" ? value : String(value ?? ""));
+    if (!tag || seen.has(tag)) continue;
+    seen.add(tag);
+    tags.push(tag);
+  }
+  return tags;
 }
 
 /** A unit-variant `#[contracttype]` enum crosses the wire as `ScVec[Symbol]`. */
@@ -282,6 +303,33 @@ export async function getActiveContractsByCategory(
   );
 }
 
+async function readStringList(
+  method: string,
+  contractId: string,
+  registryContractId: string,
+  rpcUrl: string,
+  readAccount: string,
+  networkPassphrase: string,
+): Promise<string[] | null> {
+  try {
+    const retval = await simulate(
+      method,
+      [nativeToScVal(contractId, { type: "address" })],
+      registryContractId,
+      rpcUrl,
+      readAccount,
+      networkPassphrase,
+    );
+    const raw = scValToNative(retval);
+    if (!Array.isArray(raw)) return [];
+    return raw.map((value) =>
+      typeof value === "string" ? value : String(value ?? ""),
+    );
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Attach each entry's categories via `get_categories`. Categories are
  * decoration, so a failed read leaves the entries as they were rather than
@@ -326,6 +374,35 @@ export async function withCategories<T extends RegistryEntry>(
   } catch {
     return entries;
   }
+}
+
+/**
+ * Attach free-form tags when the deployed registry exposes them.
+ * Missing support or read failures leave entries unchanged.
+ */
+export async function withTags<T extends RegistryEntry>(
+  entries: T[],
+  registryContractId: string = REGISTRY_CONTRACT_ID,
+  rpcUrl: string = SOROBAN_RPC_URL,
+  readAccount: string = DEFAULT_READ_ACCOUNT,
+  networkPassphrase: string = NETWORK_PASSPHRASE,
+): Promise<T[]> {
+  if (entries.length === 0) return entries;
+  return Promise.all(
+    entries.map(async (entry) => {
+      if (entry.tags) return entry;
+      const raw = await readStringList(
+        "get_tags",
+        entry.contractId,
+        registryContractId,
+        rpcUrl,
+        readAccount,
+        networkPassphrase,
+      );
+      if (raw === null) return entry;
+      return { ...entry, tags: normalizeTags(raw) };
+    }),
+  );
 }
 
 /** What an owner has staked on a registration and when it can come out. */
@@ -477,6 +554,67 @@ export async function getSlashes(
     networkPassphrase,
   );
   return (scValToNative(retval) as SlashRecordScVal[]).map(toSlashRecord);
+}
+
+/**
+ * Thrown when the deployed registry predates a view this frontend wants to
+ * call. Soroban reports a call to an export the Wasm does not have as
+ * `Error(WasmVm, MissingValue)`, which is not the same thing as a failed read.
+ */
+export class RegistryFeatureUnavailableError extends Error {
+  name = "RegistryFeatureUnavailableError";
+}
+
+const MISSING_EXPORT = /Error\(WasmVm, MissingValue\)/;
+
+/**
+ * Registries already known to lack `get_contract_profile`, so a page of cards
+ * makes one failing call per registry rather than one per card.
+ */
+const registriesWithoutProfiles = new Set<string>();
+
+/**
+ * The registration that replaces `contractId`, or `null` when the owner has
+ * not pointed it at one.
+ *
+ * Owners set this with `set_superseded_by`; the contract surfaces it as
+ * `superseded_by` on `get_contract_profile`. Registries deployed before that
+ * view existed throw {@link RegistryFeatureUnavailableError}; any other
+ * failure (network, RPC, unknown contract) is rethrown as-is.
+ */
+export async function getSupersededBy(
+  contractId: string,
+  registryContractId: string = REGISTRY_CONTRACT_ID,
+  rpcUrl: string = SOROBAN_RPC_URL,
+  readAccount: string = DEFAULT_READ_ACCOUNT,
+  networkPassphrase: string = NETWORK_PASSPHRASE,
+): Promise<string | null> {
+  const unavailable = () =>
+    new RegistryFeatureUnavailableError(
+      "This registry does not expose get_contract_profile, so it cannot report replacements.",
+    );
+  if (registriesWithoutProfiles.has(registryContractId)) throw unavailable();
+
+  let retval: xdr.ScVal;
+  try {
+    retval = await simulate(
+      "get_contract_profile",
+      [nativeToScVal(contractId, { type: "address" })],
+      registryContractId,
+      rpcUrl,
+      readAccount,
+      networkPassphrase,
+    );
+  } catch (error) {
+    if (error instanceof Error && MISSING_EXPORT.test(error.message)) {
+      registriesWithoutProfiles.add(registryContractId);
+      throw unavailable();
+    }
+    throw error;
+  }
+
+  const profile = scValToNative(retval) as { superseded_by?: string | null };
+  return profile.superseded_by ?? null;
 }
 
 /**
