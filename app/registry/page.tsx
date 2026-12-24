@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { routeMetadata } from "@/lib/metadata";
 import { REGISTRY } from "@/lib/routes";
-import { isCategory, NETWORK_PASSPHRASE } from "@/lib/registry";
+import { isCategory, NETWORK_PASSPHRASE, normalizeTag } from "@/lib/registry";
 import {
   DEFAULT_NETWORK,
   NETWORKS,
@@ -80,11 +80,13 @@ export default async function RegistryPage({
   const rawCategory = Array.isArray(params?.category)
     ? params.category[0]
     : params?.category;
+  const rawTag = Array.isArray(params?.tag) ? params.tag[0] : params?.tag;
   const rawNetwork = Array.isArray(params?.network)
     ? params.network[0]
     : params?.network;
   const view = registryView(rawNetwork, NETWORK_PASSPHRASE);
   const category = isCategory(rawCategory) ? rawCategory : null;
+  const tag = normalizeTag(rawTag);
 
   if (view.kind === "unavailable") {
     return (
@@ -100,7 +102,7 @@ export default async function RegistryPage({
     );
   }
 
-  const listing = await RegistryListing({ category });
+  const listing = await RegistryListing({ category, tag });
   const served = networkName(view.network);
   // With no network named, the page shows the deployment's own network even
   // though the switcher reads Mainnet. Saying so keeps the two from disagreeing

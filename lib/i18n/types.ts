@@ -715,6 +715,7 @@ export interface MessageCatalogue {
   "registrySlashHistory.ledger": string;
   // ── registryEntryCard ──
   "registryEntryCard.categories": string;
+  "registryEntryCard.tags": string;
   "registryEntryCard.hideSlashHistory": string;
   "registryEntryCard.slashHistory": string;
   "registryEntryCard.loadingSlashHistory": string;

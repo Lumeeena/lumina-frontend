@@ -832,6 +832,7 @@ const es: MessageCatalogue = {
   "registrySlashHistory.ledger": "ledger {ledger}",
   // ── registryEntryCard ──
   "registryEntryCard.categories": "Categorías",
+  "registryEntryCard.tags": "Etiquetas",
   "registryEntryCard.hideSlashHistory": "Ocultar historial de penalizaciones",
   "registryEntryCard.slashHistory": "Historial de penalizaciones",
   "registryEntryCard.loadingSlashHistory": "Cargando historial de penalizaciones…",
