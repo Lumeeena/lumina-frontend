@@ -204,8 +204,20 @@ const de: MessageCatalogue = {
   "owner.deregistering": "Registrierung wird entfernt\u2026",
   "owner.deregisterConfirm":
     "{name} dauerhaft aus der Registrierung entfernen? Dies kann nicht rückgängig gemacht werden.",
-  "owner.deregistrationFailed": "Die Registrierung konnte nicht entfernt werden.",
+  "owner.deregistrationFailed":
+    "Die Registrierung konnte nicht entfernt werden.",
   "owner.pendingDeregister": "Registrierung {contract} entfernen",
+  "owner.renew": "Verl\u00e4ngern",
+  "owner.renewing": "Wird verl\u00e4ngert\u2026",
+  "owner.pendingRenew": "{contract} verl\u00e4ngern",
+  "owner.expiryLabel": "Ablauf der Registrierung",
+  "owner.expiresInLedgers": "L\u00e4uft in {ledgers} Ledgern ab (~{days} Tage)",
+  "owner.expiringSoon": "L\u00e4uft bald ab",
+  "owner.expired": "Abgelaufen",
+  "owner.expiredLedgersAgo": "Vor {ledgers} Ledgern abgelaufen",
+  "owner.daysShort": "~{days} Tage",
+  "owner.renewalFailed":
+    "Verl\u00e4ngerung fehlgeschlagen. Bitte versuche es erneut.",
   "owner.preparing": "Vorbereiten\u2026",
   "owner.approveInWallet": "Im Wallet genehmigen\u2026",
   "owner.active": "Aktiv",
@@ -252,6 +264,7 @@ const de: MessageCatalogue = {
   "registryEvent.deactivated": "Deaktiviert",
   "registryEvent.metadataUpdated": "Metadaten aktualisiert",
   "registryEvent.ownershipTransferred": "Eigentum übertragen",
+  "registryEvent.renewed": "Verl\u00e4ngert",
   "registryEvent.unknown": "Registry-Ereignis",
   "registry.configTitle": "Registry-Konfiguration",
   "registry.admin": "Administrator",
@@ -444,12 +457,17 @@ const de: MessageCatalogue = {
 
   // ── Registry page ─────────────────────────────────────────────────────
   "registry.loading": "Registry wird geladen\u2026",
-  "registry.sessionRestoreFailed": "Ihre gespeicherte Wallet-Sitzung konnte nicht wiederhergestellt werden.",
+  "registry.sessionRestoreFailed":
+    "Ihre gespeicherte Wallet-Sitzung konnte nicht wiederhergestellt werden.",
   "registry.networkMismatchTitle": "Falsches Netzwerk",
-  "registry.networkMismatch": "Ihr Wallet verwendet {walletNetwork}, diese App jedoch {appNetwork}. Wechseln Sie in Ihrem Wallet zum Stellar-Testnetz und versuchen Sie es erneut.",
-  "registry.connectFailed": "Verbindung mit Ihrem Wallet konnte nicht hergestellt werden.",
-  "registry.disconnectFailed": "Ihr Wallet konnte nicht getrennt werden. Trennen Sie die Verbindung in der Wallet-Erweiterung und laden Sie diese Seite neu.",
-  "registry.walletRetry": "{error} \u00d6ffnen Sie Ihr Wallet und w\u00e4hlen Sie \u201eWallet verbinden\u201c, um es erneut zu versuchen.",
+  "registry.networkMismatch":
+    "Ihr Wallet verwendet {walletNetwork}, diese App jedoch {appNetwork}. Wechseln Sie in Ihrem Wallet zum Stellar-Testnetz und versuchen Sie es erneut.",
+  "registry.connectFailed":
+    "Verbindung mit Ihrem Wallet konnte nicht hergestellt werden.",
+  "registry.disconnectFailed":
+    "Ihr Wallet konnte nicht getrennt werden. Trennen Sie die Verbindung in der Wallet-Erweiterung und laden Sie diese Seite neu.",
+  "registry.walletRetry":
+    "{error} \u00d6ffnen Sie Ihr Wallet und w\u00e4hlen Sie \u201eWallet verbinden\u201c, um es erneut zu versuchen.",
   "registry.category.DeFi": "DeFi",
   "registry.category.Nft": "NFT",
   "registry.category.Gaming": "Spiele",
@@ -800,17 +818,22 @@ const de: MessageCatalogue = {
 
   // ── accountActivity ──
   "accountActivity.liveActivity": "Live-Aktivität",
-  "accountActivity.waitingForActivity": "Warten auf neue Aktivität auf diesem Konto\u2026",
+  "accountActivity.waitingForActivity":
+    "Warten auf neue Aktivität auf diesem Konto\u2026",
   "accountActivity.latestActivity": "Neueste Kontoaktivität",
-  "accountActivity.viewTransactionLabel": "{type}-Transaktion {hash} auf Stellar Expert anzeigen (öffnet in einem neuen Tab)",
+  "accountActivity.viewTransactionLabel":
+    "{type}-Transaktion {hash} auf Stellar Expert anzeigen (öffnet in einem neuen Tab)",
   // ── trustline ──
   "trustline.removed": "Entfernt",
   "trustline.set": "Gesetzt",
   "trustline.unknown": "Unbekannt",
-  "trustline.couldNotLoadMore": "Weitere Trustline-Historie konnte nicht geladen werden.",
-  "trustline.noChanges": "Keine Trustline-Änderungen für dieses Konto aufgezeichnet.",
+  "trustline.couldNotLoadMore":
+    "Weitere Trustline-Historie konnte nicht geladen werden.",
+  "trustline.noChanges":
+    "Keine Trustline-Änderungen für dieses Konto aufgezeichnet.",
   "trustline.showingRecent": "Zeige {count} der letzten Trustline-Änderungen",
-  "trustline.allChanges": "Alle {count} Trustline-{count, plural, one {Änderung} other {Änderungen}}",
+  "trustline.allChanges":
+    "Alle {count} Trustline-{count, plural, one {Änderung} other {Änderungen}}",
   "trustline.limit": "Limit",
   "trustline.onStellarExpert": "auf stellar.expert (öffnet in neuem Tab)",
   "trustline.endOfHistory": "Ende der Trustline-Historie",
@@ -819,10 +842,13 @@ const de: MessageCatalogue = {
   "portfolio.selectAsset": "Asset zum Anzeigen auswählen",
   "portfolio.couldNotLoad": "Aktivitätsdaten konnten nicht geladen werden.",
   "portfolio.noActivity": "Keine Aktivität in den letzten 30 Tagen",
-  "portfolio.noActivityDescription": "Transfervolumen für {asset} erscheint hier, sobald dieses Konto eine Zahlung sendet oder empfängt.",
+  "portfolio.noActivityDescription":
+    "Transfervolumen für {asset} erscheint hier, sobald dieses Konto eine Zahlung sendet oder empfängt.",
   "portfolio.transferVolume": "{asset} Transfervolumen",
-  "portfolio.transferVolumeDescription": "Tägliches Transfervolumen für {asset} über die letzten 30 Tage, gemessen in {asset}.",
-  "portfolio.caption": "Transfervolumen (gesendet + empfangen) pro Tag \u00b7 letzte 30 Tage \u00b7 tägliche Buckets",
+  "portfolio.transferVolumeDescription":
+    "Tägliches Transfervolumen für {asset} über die letzten 30 Tage, gemessen in {asset}.",
+  "portfolio.caption":
+    "Transfervolumen (gesendet + empfangen) pro Tag \u00b7 letzte 30 Tage \u00b7 tägliche Buckets",
   "portfolio.showLess": "Weniger anzeigen",
   "portfolio.showMore": "+{count} weitere",
   "portfolio.loadingVolume": "Transfervolumen wird geladen",
@@ -838,14 +864,17 @@ const de: MessageCatalogue = {
   "watchAlertSettings.minimumAmount": "Mindestbetrag",
   "watchAlertSettings.any": "Beliebig",
   "watchAlertSettings.asset": "Asset",
-  "watchAlertSettings.noFilter": "Kein Filter — jede Operation löst eine Benachrichtigung aus.",
-  "watchAlertSettings.filtersActive": "{count} {count, plural, one {Filter} other {Filter}} aktiv.",
+  "watchAlertSettings.noFilter":
+    "Kein Filter — jede Operation löst eine Benachrichtigung aus.",
+  "watchAlertSettings.filtersActive":
+    "{count} {count, plural, one {Filter} other {Filter}} aktiv.",
   "watchAlertSettings.resetDefault": "Auf Standard zurücksetzen",
   // ── registrySlashHistory ──
   "registrySlashHistory.slashHistory": "Slash-Verlauf",
   "registrySlashHistory.hideSlashHistory": "Slash-Verlauf ausblenden",
   "registrySlashHistory.loadingSlashHistory": "Slash-Verlauf wird geladen…",
-  "registrySlashHistory.couldNotReadHistory": "Slash-Verlauf konnte nicht gelesen werden. Schließen und erneut öffnen, um es zu wiederholen.",
+  "registrySlashHistory.couldNotReadHistory":
+    "Slash-Verlauf konnte nicht gelesen werden. Schließen und erneut öffnen, um es zu wiederholen.",
   "registrySlashHistory.noSlashes": "Keine Slashes aufgezeichnet.",
   "registrySlashHistory.ledger": "Ledger {ledger}",
   // ── registryEntryCard ──
@@ -854,7 +883,8 @@ const de: MessageCatalogue = {
   "registryEntryCard.hideSlashHistory": "Slash-Verlauf ausblenden",
   "registryEntryCard.slashHistory": "Slash-Verlauf",
   "registryEntryCard.loadingSlashHistory": "Slash-Verlauf wird geladen…",
-  "registryEntryCard.couldNotReadHistory": "Slash-Verlauf konnte nicht gelesen werden. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+  "registryEntryCard.couldNotReadHistory":
+    "Slash-Verlauf konnte nicht gelesen werden. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   "registryEntryCard.retryHistory": "Verlauf erneut versuchen",
   "registryEntryCard.noSlashes": "Keine Slashes aufgezeichnet.",
   "registryEntryCard.ledger": "Ledger {ledger}",
@@ -875,12 +905,17 @@ const de: MessageCatalogue = {
   // ── breadcrumbs ──
   "breadcrumbs.ariaLabel": "Breadcrumb",
   // ── pushOptIn ──
-  "pushOptIn.unsupported": "Dieser Browser kann keine Benachrichtigungen für beobachtete Aktivitäten übermitteln. Die In-App-Benachrichtigungen funktionieren weiterhin.",
-  "pushOptIn.denied": "Benachrichtigungen sind für diese Website blockiert. Aktivieren Sie sie in den Website-Einstellungen Ihres Browsers erneut, um Benachrichtigungen zu erhalten, während dieser Tab im Hintergrund ist. Die In-App-Benachrichtigungen sind nicht betroffen.",
-  "pushOptIn.subscribed": "Browser-Benachrichtigungen sind aktiviert. Sie werden benachrichtigt, wenn eine beobachtete Adresse aktiv ist und dieser Tab im Hintergrund ist.",
+  "pushOptIn.unsupported":
+    "Dieser Browser kann keine Benachrichtigungen für beobachtete Aktivitäten übermitteln. Die In-App-Benachrichtigungen funktionieren weiterhin.",
+  "pushOptIn.denied":
+    "Benachrichtigungen sind für diese Website blockiert. Aktivieren Sie sie in den Website-Einstellungen Ihres Browsers erneut, um Benachrichtigungen zu erhalten, während dieser Tab im Hintergrund ist. Die In-App-Benachrichtigungen sind nicht betroffen.",
+  "pushOptIn.subscribed":
+    "Browser-Benachrichtigungen sind aktiviert. Sie werden benachrichtigt, wenn eine beobachtete Adresse aktiv ist und dieser Tab im Hintergrund ist.",
   "pushOptIn.turnOff": "Ausschalten",
-  "pushOptIn.description": "Erhalten Sie eine Browser-Benachrichtigung, wenn eine beobachtete Adresse aktiv ist und dieser Tab im Hintergrund ist.",
-  "pushOptIn.noVapidKey": "Browser-Benachrichtigungen benötigen einen öffentlichen VAPID-Schlüssel. Setzen Sie NEXT_PUBLIC_VAPID_PUBLIC_KEY, um sie zu aktivieren — die In-App-Benachrichtigungen funktionieren ohne ihn.",
+  "pushOptIn.description":
+    "Erhalten Sie eine Browser-Benachrichtigung, wenn eine beobachtete Adresse aktiv ist und dieser Tab im Hintergrund ist.",
+  "pushOptIn.noVapidKey":
+    "Browser-Benachrichtigungen benötigen einen öffentlichen VAPID-Schlüssel. Setzen Sie NEXT_PUBLIC_VAPID_PUBLIC_KEY, um sie zu aktivieren — die In-App-Benachrichtigungen funktionieren ohne ihn.",
   "pushOptIn.enable": "Benachrichtigungen aktivieren",
   "pushOptIn.enabling": "Wird aktiviert\u2026",
   // ── navbar ──
@@ -893,15 +928,19 @@ const de: MessageCatalogue = {
   "networkStats.mostRecent": "Neueste",
   "networkStats.noOperationData": "Keine Operationsdaten verfügbar",
   "networkStats.noTransactionData": "Keine Transaktionsdaten verfügbar",
-  "networkStats.operationsCaption": "Basierend auf den neuesten indizierten Operationen",
-  "networkStats.operationsDescription": "Stündliches Operationsvolumen aus aktuellen indizierten Daten",
+  "networkStats.operationsCaption":
+    "Basierend auf den neuesten indizierten Operationen",
+  "networkStats.operationsDescription":
+    "Stündliches Operationsvolumen aus aktuellen indizierten Daten",
   "networkStats.operationsOverTime": "Operationen im Zeitverlauf",
   "networkStats.operationsUnit": " Ops",
   "networkStats.sampledOperations": "Stichprobenartige Operationen",
   "networkStats.sampledTransactions": "Stichprobenartige Transaktionen",
   "networkStats.successRate": "Erfolgsquote",
-  "networkStats.transactionsCaption": "Basierend auf den neuesten indizierten Transaktionen",
-  "networkStats.transactionsDescription": "Stündliches Transaktionsvolumen aus aktuellen indizierten Daten",
+  "networkStats.transactionsCaption":
+    "Basierend auf den neuesten indizierten Transaktionen",
+  "networkStats.transactionsDescription":
+    "Stündliches Transaktionsvolumen aus aktuellen indizierten Daten",
   "networkStats.transactionsOverTime": "Transaktionen im Zeitverlauf",
   "networkStats.transactionsUnit": " Tx",
   // ── onTour ──
@@ -915,7 +954,8 @@ const de: MessageCatalogue = {
   // ── search ──
   "search.explorerLink": "dem Explorer",
   "search.helpTextAfterLink": " führt Sie direkt dorthin.",
-  "search.helpTextBeforeLink": "Suchen Sie ein Konto oder einen Vertrag? Fügen Sie die vollständige Adresse ein – ",
+  "search.helpTextBeforeLink":
+    "Suchen Sie ein Konto oder einen Vertrag? Fügen Sie die vollständige Adresse ein – ",
   // ── transactionFilters ──
   "transactionFilters.applyPreset": "Voreinstellung {name} anwenden",
   "transactionFilters.clearFilters": "Filter zurücksetzen ({count})",

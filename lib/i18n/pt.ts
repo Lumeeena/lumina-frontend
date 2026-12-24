@@ -25,7 +25,8 @@ const pt: MessageCatalogue = {
   "error.errorDigest": "Resumo do erro: {digest}",
 
   // ── Backend unavailable ───────────────────────────────────────────────
-  "error.backendUnavailableTitle": "Os dados da Lumina estão temporariamente indisponíveis",
+  "error.backendUnavailableTitle":
+    "Os dados da Lumina estão temporariamente indisponíveis",
   "error.backendUnavailableBody":
     "Não conseguimos acessar o indexador. Verifique sua conexão ou tente novamente em instantes; sua solicitação não foi perdida.",
   "error.retry": "Tentar novamente",
@@ -65,7 +66,8 @@ const pt: MessageCatalogue = {
   // ── Transaction explorer ──────────────────────────────────────────────
   "explorer.couldNotLoad": "Não foi possível carregar mais transações.",
   "explorer.noTransactionsYet": "Ainda não há transações indexadas.",
-  "explorer.noMatchingFilters": "Nenhuma transação corresponde a estes filtros.",
+  "explorer.noMatchingFilters":
+    "Nenhuma transação corresponde a estes filtros.",
   "explorer.filteredCount": "{filtered} de {total} carregadas",
   "explorer.loadedCount": "{count} carregadas",
   "explorer.loading": "Carregando…",
@@ -135,7 +137,8 @@ const pt: MessageCatalogue = {
   // ── Assets ────────────────────────────────────────────────────────────
   "assets.noAssetsYet":
     "Ainda não há ativos indexados. Assim que o indexador encontrar um saldo ou uma transferência de um ativo, ele aparecerá aqui.",
-  "assets.searchPlaceholder": "Pesquise os ativos carregados por código ou emissor",
+  "assets.searchPlaceholder":
+    "Pesquise os ativos carregados por código ou emissor",
   "assets.orderBy": "Ordenar por",
   "assets.holders": "Detentores",
   "assets.volume": "Volume",
@@ -204,6 +207,16 @@ const pt: MessageCatalogue = {
     "Remover permanentemente {name} do registro? Esta ação não pode ser desfeita.",
   "owner.deregistrationFailed": "Falha ao cancelar o registro.",
   "owner.pendingDeregister": "Cancelar registro de {contract}",
+  "owner.renew": "Renovar",
+  "owner.renewing": "Renovando\u2026",
+  "owner.pendingRenew": "Renovar {contract}",
+  "owner.expiryLabel": "Vencimento do registro",
+  "owner.expiresInLedgers": "Expira em {ledgers} ledgers (~{days} dias)",
+  "owner.expiringSoon": "Expira em breve",
+  "owner.expired": "Expirado",
+  "owner.expiredLedgersAgo": "Expirou h\u00e1 {ledgers} ledgers",
+  "owner.daysShort": "~{days} dias",
+  "owner.renewalFailed": "Falha ao renovar. Tente novamente.",
   "owner.preparing": "Preparando…",
   "owner.approveInWallet": "Aprovar na carteira…",
   "owner.active": "Ativo",
@@ -226,11 +239,13 @@ const pt: MessageCatalogue = {
   "owner.deactivationFailed": "A desativação falhou.",
   "owner.hideHistory": "Ocultar histórico",
   "owner.historyCount": "Histórico ({count})",
-  "owner.noRegistryEvents": "Ainda não há eventos de registro indexados para este contrato.",
+  "owner.noRegistryEvents":
+    "Ainda não há eventos de registro indexados para este contrato.",
   "owner.slashHistory": "Histórico de penalidades",
   "owner.lifetimeSlashed": "Total penalizado: {amount} XLM",
   "owner.loadingSlashHistory": "Carregando o histórico de penalidades…",
-  "owner.couldNotLoadSlashHistory": "Não foi possível carregar o histórico de penalidades.",
+  "owner.couldNotLoadSlashHistory":
+    "Não foi possível carregar o histórico de penalidades.",
   "owner.noSlashes": "Nenhuma penalidade registrada.",
   "owner.withdrawBlockerActive":
     "Desative este registro primeiro; o stake só pode ser retirado depois que ele estiver desativado.",
@@ -247,6 +262,7 @@ const pt: MessageCatalogue = {
   "registryEvent.deactivated": "Desativado",
   "registryEvent.metadataUpdated": "Metadados atualizados",
   "registryEvent.ownershipTransferred": "Propriedade transferida",
+  "registryEvent.renewed": "Renovado",
   "registryEvent.unknown": "Evento de registro",
   "registry.configTitle": "Configuração do registro",
   "registry.admin": "Administrador",
@@ -438,7 +454,8 @@ const pt: MessageCatalogue = {
 
   // ── Registry page ─────────────────────────────────────────────────────
   "registry.loading": "Carregando o registro…",
-  "registry.sessionRestoreFailed": "Não foi possível restaurar sua sessão de carteira salva.",
+  "registry.sessionRestoreFailed":
+    "Não foi possível restaurar sua sessão de carteira salva.",
   "registry.networkMismatchTitle": "Rede incompatível",
   "registry.networkMismatch":
     "Sua carteira está em {walletNetwork}, mas este aplicativo usa {appNetwork}. Mude sua carteira para a testnet da Stellar antes de tentar novamente.",
@@ -461,14 +478,17 @@ const pt: MessageCatalogue = {
     "Um manifesto Soroban on-chain dos contratos que a Lumina indexa. Registre seu contrato para entrar na indexação prioritária: sem permissão, na testnet da Stellar/Soroban.",
   "registry.registerContract": "Registrar um contrato",
   "registry.connecting": "Conectando…",
-  "registry.connectPrompt": "Conecte uma carteira para registrar e gerenciar contratos.",
+  "registry.connectPrompt":
+    "Conecte uma carteira para registrar e gerenciar contratos.",
   "registry.walletLocked": "Sua carteira está bloqueada",
-  "registry.unlockHint": "Desbloqueie a extensão da sua carteira e tente novamente.",
+  "registry.unlockHint":
+    "Desbloqueie a extensão da sua carteira e tente novamente.",
   "registry.myContracts": "Meus contratos",
   "registry.recentlyRegistered": "Registrados recentemente",
   "registry.all": "Todos",
   "registry.filterByCategory": "Filtrar por categoria",
-  "registry.connectToSee": "Conecte uma carteira para ver os contratos que você registrou.",
+  "registry.connectToSee":
+    "Conecte uma carteira para ver os contratos que você registrou.",
   "registry.loadingEntries": "Carregando entradas do registro…",
   "registry.noActiveContracts": "Nenhum contrato ativo de {category}.",
   "registry.noContractsYet": "Nenhum contrato registrado ainda.",
@@ -490,7 +510,8 @@ const pt: MessageCatalogue = {
   "explorer.heading": "Explorer",
   "explorer.description":
     "Pesquise qualquer conta Stellar ou navegue pelas transações recentes em tempo real.",
-  "explorer.searchPlaceholder": "Pesquise uma conta, transação, contrato ou memo…",
+  "explorer.searchPlaceholder":
+    "Pesquise uma conta, transação, contrato ou memo…",
   "explorer.recentTransactions": "Transações recentes",
 
   // ── Events page ───────────────────────────────────────────────────────
@@ -569,7 +590,8 @@ const pt: MessageCatalogue = {
   "devPortal.quickStart.after":
     "para aprender o básico. Você estará consultando a blockchain da Stellar em minutos.",
   "devPortal.step1.action": "Faça uma requisição",
-  "devPortal.step1.rest": "usando nosso playground ou a linguagem de sua preferência",
+  "devPortal.step1.rest":
+    "usando nosso playground ou a linguagem de sua preferência",
   "devPortal.step2.action": "Gere o código",
   "devPortal.step2.rest": "em JavaScript ou Python para o seu aplicativo",
   "devPortal.step3.action": "Acompanhe o uso",
@@ -593,7 +615,8 @@ const pt: MessageCatalogue = {
   "guide.step2.response":
     "A resposta inclui um objeto pageInfo com os campos hasNextPage e cursor:",
   "guide.step2.nextTitle": "Como buscar a próxima página:",
-  "guide.step2.nextBefore": "Para obter a próxima página de resultados, passe o",
+  "guide.step2.nextBefore":
+    "Para obter a próxima página de resultados, passe o",
   "guide.step2.nextAfter": "da resposta anterior na próxima consulta:",
   "guide.step3.title": "Trate os erros com cuidado",
   "guide.step3.before":
@@ -789,7 +812,8 @@ const pt: MessageCatalogue = {
 
   // ── accountActivity ──
   "accountActivity.liveActivity": "Atividade ao vivo",
-  "accountActivity.waitingForActivity": "Aguardando nova atividade nesta conta…",
+  "accountActivity.waitingForActivity":
+    "Aguardando nova atividade nesta conta…",
   "accountActivity.latestActivity": "Atividade mais recente da conta",
   "accountActivity.viewTransactionLabel":
     "Ver a transação do tipo {type} {hash} no Stellar Expert (abre em uma nova aba)",
@@ -797,9 +821,12 @@ const pt: MessageCatalogue = {
   "trustline.removed": "Removida",
   "trustline.set": "Definida",
   "trustline.unknown": "Desconhecida",
-  "trustline.couldNotLoadMore": "Não foi possível carregar mais histórico de trustlines.",
-  "trustline.noChanges": "Nenhuma alteração de trustline registrada para esta conta.",
-  "trustline.showingRecent": "Mostrando {count} alterações de trustline recentes",
+  "trustline.couldNotLoadMore":
+    "Não foi possível carregar mais histórico de trustlines.",
+  "trustline.noChanges":
+    "Nenhuma alteração de trustline registrada para esta conta.",
+  "trustline.showingRecent":
+    "Mostrando {count} alterações de trustline recentes",
   "trustline.allChanges":
     "Todas as {count} {count, plural, one {alteração de trustline} other {alterações de trustline}}",
   "trustline.limit": "Limite",
@@ -839,7 +866,8 @@ const pt: MessageCatalogue = {
   // ── registrySlashHistory ──
   "registrySlashHistory.slashHistory": "Histórico de penalidades",
   "registrySlashHistory.hideSlashHistory": "Ocultar histórico de penalidades",
-  "registrySlashHistory.loadingSlashHistory": "Carregando histórico de penalidades…",
+  "registrySlashHistory.loadingSlashHistory":
+    "Carregando histórico de penalidades…",
   "registrySlashHistory.couldNotReadHistory":
     "Não foi possível ler o histórico de penalidades. Feche e reabra para tentar novamente.",
   "registrySlashHistory.noSlashes": "Nenhuma penalidade registrada.",
@@ -849,7 +877,8 @@ const pt: MessageCatalogue = {
   "registryEntryCard.tags": "Tags",
   "registryEntryCard.hideSlashHistory": "Ocultar histórico de penalidades",
   "registryEntryCard.slashHistory": "Histórico de penalidades",
-  "registryEntryCard.loadingSlashHistory": "Carregando histórico de penalidades…",
+  "registryEntryCard.loadingSlashHistory":
+    "Carregando histórico de penalidades…",
   "registryEntryCard.couldNotReadHistory":
     "Não foi possível ler o histórico de penalidades. Verifique sua conexão e tente novamente.",
   "registryEntryCard.retryHistory": "Tentar novamente o histórico",
@@ -895,7 +924,8 @@ const pt: MessageCatalogue = {
   "networkStats.mostRecent": "Mais recente",
   "networkStats.noOperationData": "Não há dados de operações disponíveis",
   "networkStats.noTransactionData": "Não há dados de transações disponíveis",
-  "networkStats.operationsCaption": "Com base nas operações indexadas mais recentes",
+  "networkStats.operationsCaption":
+    "Com base nas operações indexadas mais recentes",
   "networkStats.operationsDescription":
     "Volume de operações por hora a partir de dados indexados recentes",
   "networkStats.operationsOverTime": "Operações ao longo do tempo",
@@ -903,7 +933,8 @@ const pt: MessageCatalogue = {
   "networkStats.sampledOperations": "Operações de amostra",
   "networkStats.sampledTransactions": "Transações de amostra",
   "networkStats.successRate": "Taxa de sucesso",
-  "networkStats.transactionsCaption": "Com base nas transações indexadas mais recentes",
+  "networkStats.transactionsCaption":
+    "Com base nas transações indexadas mais recentes",
   "networkStats.transactionsDescription":
     "Volume de transações por hora a partir de dados indexados recentes",
   "networkStats.transactionsOverTime": "Transações ao longo do tempo",
@@ -919,7 +950,8 @@ const pt: MessageCatalogue = {
   // ── search ──
   "search.explorerLink": "o Explorer",
   "search.helpTextAfterLink": " leva você direto até ele.",
-  "search.helpTextBeforeLink": "Procurando uma conta ou um contrato? Cole o endereço completo — ",
+  "search.helpTextBeforeLink":
+    "Procurando uma conta ou um contrato? Cole o endereço completo — ",
   // ── transactionFilters ──
   "transactionFilters.applyPreset": "Aplicar predefinição {name}",
   "transactionFilters.clearFilters": "Limpar filtros ({count})",
@@ -955,7 +987,8 @@ const pt: MessageCatalogue = {
   "watchList.heading": "Endereços acompanhados",
   "watchList.importFailed":
     "{error} Verifique o formato do arquivo e selecione uma lista de acompanhamento válida para tentar novamente.",
-  "watchList.importFailedFallback": "Falha ao importar a lista de acompanhamento.",
+  "watchList.importFailedFallback":
+    "Falha ao importar a lista de acompanhamento.",
   "watchList.importFileLabel": "Importar arquivo da lista de acompanhamento",
   "watchList.importList": "Importar lista",
   "watchList.importPrompt":

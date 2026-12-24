@@ -21,10 +21,13 @@ import { useCallback, useEffect, useState } from "react";
 import { nativeToScVal, type xdr } from "@stellar/stellar-sdk/base";
 import {
   getContractsByOwner,
+  getExpiryInfo,
   getSlashes,
   getStakeInfo,
+  initialExpiryLedger,
   NETWORK_PASSPHRASE,
   REGISTRY_CONTRACT_ID,
+  REGISTRY_EXPIRY_LEDGERS,
   type RegistryEntry,
   type RegistryReputation,
   type SlashRecord,
@@ -116,6 +119,11 @@ export interface OwnerContractsProps {
     onFeeEstimated?: (fee: string) => void,
   ) => Promise<{ hash: string } | void>;
   deregister?: (
+    contractId: string,
+    owner: string,
+    onFeeEstimated?: (fee: string) => void,
+  ) => Promise<{ hash: string } | void>;
+  renew?: (
     contractId: string,
     owner: string,
     onFeeEstimated?: (fee: string) => void,
@@ -270,6 +278,26 @@ const defaultDeregister = (
       ),
   );
 
+const defaultRenew = (
+  contractId: string,
+  owner: string,
+  onFeeEstimated?: (fee: string) => void,
+) =>
+  trackTransaction(
+    t("owner.pendingRenew", { contract: truncateAddress(contractId, 5) }),
+    (report) =>
+      callRegistry(
+        owner,
+        "renew",
+        [
+          nativeToScVal(owner, { type: "address" }),
+          nativeToScVal(contractId, { type: "address" }),
+        ],
+        onFeeEstimated,
+        report,
+      ),
+  );
+
 /**
  * The unmet good-standing conditions for `withdraw_stake`, worked out up front
  * so the owner is told why it is blocked instead of meeting the contract's
@@ -311,6 +339,7 @@ export default function OwnerContracts({
   stake = defaultStake,
   withdraw = defaultWithdraw,
   deregister = defaultDeregister,
+  renew = defaultRenew,
   loadBalance = defaultLoadBalance,
   onChanged,
 }: OwnerContractsProps) {
@@ -335,11 +364,14 @@ export default function OwnerContracts({
   const [pendingId, setPendingId] = useState<string | null>(null);
   const [pendingPhase, setPendingPhase] = useState<TxPhase>("idle");
   const [pendingAction, setPendingAction] = useState<
-    "deactivate" | "stake" | "withdraw" | "deregister"
+    "deactivate" | "stake" | "withdraw" | "deregister" | "renew"
   >("deactivate");
   const [stakeInfo, setStakeInfo] = useState<Record<string, StakeInfo>>({});
   const [stakeInput, setStakeInput] = useState<Record<string, string>>({});
   const [rowError, setRowError] = useState<Record<string, string>>({});
+  const [renewedExpiry, setRenewedExpiry] = useState<Record<string, number>>(
+    {},
+  );
   const [pendingTxHash, setPendingTxHash] = useState<string | null>(null);
   const [estimatedFee, setEstimatedFee] = useState<string | null>(null);
   const [rejected, setRejected] = useState<
@@ -649,12 +681,89 @@ export default function OwnerContracts({
     }
   }
 
+  async function handleRenew(
+    entry: RegistryEntry,
+    retrySignature?: () => Promise<{ hash: string }>,
+  ) {
+    setPendingId(entry.contractId);
+    setPendingAction("renew");
+    setPendingPhase("building");
+    setEstimatedFee(null);
+    setRowError((prev) => {
+      const next = { ...prev };
+      delete next[entry.contractId];
+      return next;
+    });
+
+    try {
+      const result = await (retrySignature
+        ? retrySignature()
+        : renew(entry.contractId, walletAddress, setEstimatedFee));
+      setRejected((prev) => {
+        const next = { ...prev };
+        delete next[entry.contractId];
+        return next;
+      });
+      if (result?.hash) {
+        setPendingTxHash(result.hash);
+        rememberTransaction(result.hash);
+      }
+      const currentLedger = stakeInfo[entry.contractId]?.currentLedger ?? 0;
+      const entryHistory = historyFor(history, entry.contractId);
+      const renewed = entryHistory.find((e) => e.type === "renewed");
+      const renewedFromEvent = Array.isArray(renewed?.detail?.tuple)
+        ? Number(renewed.detail.tuple[2])
+        : undefined;
+      const baseExpiry =
+        renewedExpiry[entry.contractId] ??
+        (Number.isFinite(renewedFromEvent)
+          ? (renewedFromEvent as number)
+          : initialExpiryLedger(entry.registeredAt));
+      const nextExpiry =
+        currentLedger > 0
+          ? baseExpiry <= currentLedger
+            ? currentLedger + REGISTRY_EXPIRY_LEDGERS
+            : baseExpiry + REGISTRY_EXPIRY_LEDGERS
+          : baseExpiry + REGISTRY_EXPIRY_LEDGERS;
+      setRenewedExpiry((prev) => ({ ...prev, [entry.contractId]: nextExpiry }));
+      onChanged?.();
+      refreshHistory();
+      refreshStake(entry.contractId);
+    } catch (err) {
+      if (err instanceof WalletRejectedError) {
+        setRejected((prev) => ({
+          ...prev,
+          [entry.contractId]: {
+            owner: walletAddress,
+            retry: () => handleRenew(entry, err.retry),
+          },
+        }));
+        return;
+      }
+      setRejected((prev) => {
+        const next = { ...prev };
+        delete next[entry.contractId];
+        return next;
+      });
+      const message =
+        err instanceof ContractCallError
+          ? err.message
+          : err instanceof Error
+            ? err.message
+            : t("owner.renewalFailed");
+      setRowError((prev) => ({ ...prev, [entry.contractId]: message }));
+      if (pendingTxHash) {
+        rememberTransaction(pendingTxHash);
+      }
+    } finally {
+      setPendingId(null);
+      setPendingPhase("idle");
+      setPendingTxHash(null);
+    }
+  }
+
   async function handleDeregister(entry: RegistryEntry) {
-    if (
-      !window.confirm(
-        t("owner.deregisterConfirm", { name: entry.name }),
-      )
-    ) {
+    if (!window.confirm(t("owner.deregisterConfirm", { name: entry.name }))) {
       return;
     }
 
@@ -725,10 +834,26 @@ export default function OwnerContracts({
         const isOpen = expanded === entry.contractId;
         const info = stakeInfo[entry.contractId];
         const blockers = withdrawBlockers(entry, info);
+        const renewed = entryHistory.find((e) => e.type === "renewed");
+        const renewedFromEvent = Array.isArray(renewed?.detail?.tuple)
+          ? Number(renewed.detail.tuple[2])
+          : undefined;
+        const expiresAtLedger =
+          renewedExpiry[entry.contractId] ??
+          (Number.isFinite(renewedFromEvent)
+            ? (renewedFromEvent as number)
+            : initialExpiryLedger(entry.registeredAt));
+        const expiry = info
+          ? getExpiryInfo(expiresAtLedger, info.currentLedger)
+          : null;
         // The query is owner-scoped, but that is not what keeps these controls
         // from another wallet's entry: the entry itself has to name the
         // connected wallet, or the controls are not rendered at all.
         const isOwner = entry.owner === walletAddress;
+        const canRenew =
+          isOwner &&
+          !!expiry &&
+          (expiry.status === "expiring-soon" || expiry.status === "expired");
 
         return (
           <div
@@ -757,32 +882,82 @@ export default function OwnerContracts({
                 <p className="text-xs text-[var(--color-text-secondary)] mt-1.5">
                   {entry.description}
                 </p>
+                {expiry && (
+                  <div className="mt-2 text-[11px]">
+                    <span className="text-[var(--color-text-muted)]">
+                      {t("owner.expiryLabel")}:{" "}
+                    </span>
+                    {expiry.status === "expired" ? (
+                      <span className="font-semibold text-[var(--color-error-text)]">
+                        {t("owner.expired")} ·{" "}
+                        {t("owner.expiredLedgersAgo", {
+                          ledgers: Math.abs(
+                            expiry.ledgersRemaining,
+                          ).toLocaleString(getLocale()),
+                        })}
+                      </span>
+                    ) : expiry.status === "expiring-soon" ? (
+                      <span className="font-semibold text-[var(--color-warning-text)]">
+                        {t("owner.expiringSoon")} ·{" "}
+                        {t("owner.expiresInLedgers", {
+                          ledgers:
+                            expiry.ledgersRemaining.toLocaleString(getLocale()),
+                          days: Math.max(
+                            0,
+                            Math.round((expiry.ledgersRemaining * 6) / 86400),
+                          ),
+                        })}
+                      </span>
+                    ) : (
+                      <span className="text-[var(--color-text-secondary)]">
+                        {t("owner.expiryLabel")}:{" "}
+                        {t("owner.daysShort", {
+                          days: Math.max(
+                            0,
+                            Math.round((expiry.ledgersRemaining * 6) / 86400),
+                          ),
+                        })}
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
 
-              {entry.active && isOwner && (
-                <button
-                  onClick={() => handleDeactivate(entry)}
-                  disabled={isPending}
-                  className="shrink-0 border border-[var(--color-border-default)] hover:border-[var(--color-error-text)] hover:text-[var(--color-error-text)] disabled:opacity-50 text-[var(--color-text-secondary)] font-bold text-xs px-3 py-2 rounded-lg transition-colors"
-                >
-                  {isPending && pendingAction === "deactivate"
-                    ? DEACTIVATE_LABELS[pendingPhase]
-                    : t("owner.deactivate")}
-                </button>
-              )}
-              {!entry.active &&
-                isOwner &&
-                info?.stake === BigInt(0) && (
+              <div className="shrink-0 flex items-center gap-2">
+                {canRenew && (
+                  <button
+                    onClick={() => void handleRenew(entry)}
+                    disabled={isPending}
+                    className="border border-[var(--color-border-default)] hover:border-[var(--color-accent-text)] hover:text-[var(--color-accent-text)] disabled:opacity-50 text-[var(--color-text-secondary)] font-bold text-xs px-3 py-2 rounded-lg transition-colors"
+                  >
+                    {isPending && pendingAction === "renew"
+                      ? t("owner.renewing")
+                      : t("owner.renew")}
+                  </button>
+                )}
+                {entry.active && isOwner && (
+                  <button
+                    onClick={() => handleDeactivate(entry)}
+                    disabled={isPending}
+                    className="border border-[var(--color-border-default)] hover:border-[var(--color-error-text)] hover:text-[var(--color-error-text)] disabled:opacity-50 text-[var(--color-text-secondary)] font-bold text-xs px-3 py-2 rounded-lg transition-colors"
+                  >
+                    {isPending && pendingAction === "deactivate"
+                      ? DEACTIVATE_LABELS[pendingPhase]
+                      : t("owner.deactivate")}
+                  </button>
+                )}
+                {!entry.active && isOwner && info?.stake === BigInt(0) && (
                   <button
                     onClick={() => void handleDeregister(entry)}
                     disabled={isPending}
-                    className="shrink-0 border border-[var(--color-error-border)] text-[var(--color-error-text)] hover:bg-[var(--color-error-bg)] disabled:opacity-50 font-bold text-xs px-3 py-2 rounded-lg transition-colors"
+                    className="border border-[var(--color-error-border)] text-[var(--color-error-text)] hover:bg-[var(--color-error-bg)] disabled:opacity-50 font-bold text-xs px-3 py-2 rounded-lg transition-colors"
                   >
                     {isPending && pendingAction === "deregister"
                       ? t("owner.deregistering")
                       : t("owner.deregister")}
                   </button>
                 )}
+              </div>
             </div>
 
             <div className="mt-3 border-t border-[var(--color-bg-overlay)] pt-3">

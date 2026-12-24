@@ -295,7 +295,7 @@ export async function getActiveContractsByCategory(
 ): Promise<RegistryEntry[]> {
   return readEntryPages(
     {
-      method: 'get_active_contracts_by_category',
+      method: "get_active_contracts_by_category",
       leadingArgs: [categoryToScVal(category)],
       decode: toRegistryEntry,
     },
@@ -343,7 +343,7 @@ export async function withCategories<T extends RegistryEntry>(
   registryContractId: string = REGISTRY_CONTRACT_ID,
   rpcUrl: string = SOROBAN_RPC_URL,
   readAccount: string = DEFAULT_READ_ACCOUNT,
-  networkPassphrase: string = NETWORK_PASSPHRASE
+  networkPassphrase: string = NETWORK_PASSPHRASE,
 ): Promise<T[]> {
   if (entries.length === 0) return entries;
   try {
@@ -750,6 +750,43 @@ export async function getAttestations(
 
 export class RegistryVersionError extends Error {
   name = "RegistryVersionError";
+}
+
+/**
+ * How long a registration lasts, in ledgers (~1 year at 6s/ledger).
+ * Matches the on-chain `EXPIRY_LEDGERS` constant.
+ */
+export const REGISTRY_EXPIRY_LEDGERS = 5_256_000;
+
+/** Consider a registration "about to expire" within this many ledgers (~30 days). */
+export const REGISTRY_RENEW_SOON_LEDGERS = 432_000;
+
+export type ExpiryStatus = "ok" | "expiring-soon" | "expired";
+
+export interface ExpiryInfo {
+  expiresAtLedger: number;
+  ledgersRemaining: number;
+  status: ExpiryStatus;
+}
+
+/** Derive registration expiry from a known expiry ledger. */
+export function getExpiryInfo(
+  expiresAtLedger: number,
+  currentLedger: number,
+): ExpiryInfo {
+  const ledgersRemaining = expiresAtLedger - currentLedger;
+  const status: ExpiryStatus =
+    ledgersRemaining <= 0
+      ? "expired"
+      : ledgersRemaining <= REGISTRY_RENEW_SOON_LEDGERS
+        ? "expiring-soon"
+        : "ok";
+  return { expiresAtLedger, ledgersRemaining, status };
+}
+
+/** Fallback expiry when no renew event has been observed. */
+export function initialExpiryLedger(registeredAt: number): number {
+  return registeredAt + REGISTRY_EXPIRY_LEDGERS;
 }
 
 export type RegistryVersionStatus =
