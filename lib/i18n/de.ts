@@ -840,6 +840,14 @@ const de: MessageCatalogue = {
   "registryEntryCard.retryHistory": "Verlauf erneut versuchen",
   "registryEntryCard.noSlashes": "Keine Slashes aufgezeichnet.",
   "registryEntryCard.ledger": "Ledger {ledger}",
+  // ── registrySupersededNotice ──
+  "registrySupersededNotice.checking": "Suche nach einem Nachfolger…",
+  "registrySupersededNotice.current": "Kein Nachfolger eingetragen.",
+  "registrySupersededNotice.superseded": "Ersetzt",
+  "registrySupersededNotice.replacedBy": "ersetzt durch",
+  "registrySupersededNotice.unavailable": "Diese Registry erfasst noch keine Nachfolger.",
+  "registrySupersededNotice.couldNotRead": "Es konnte nicht geprüft werden, ob dieser Eintrag ersetzt wurde.",
+  "registrySupersededNotice.retry": "Erneut versuchen",
   // ── searchBar ──
   "searchBar.searchKindAccount": "Konto",
   "searchBar.searchKindContract": "Vertrag",

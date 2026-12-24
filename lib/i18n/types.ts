@@ -722,6 +722,14 @@ export interface MessageCatalogue {
   "registryEntryCard.retryHistory": string;
   "registryEntryCard.noSlashes": string;
   "registryEntryCard.ledger": string;
+  // ── registrySupersededNotice ──
+  "registrySupersededNotice.checking": string;
+  "registrySupersededNotice.current": string;
+  "registrySupersededNotice.superseded": string;
+  "registrySupersededNotice.replacedBy": string;
+  "registrySupersededNotice.unavailable": string;
+  "registrySupersededNotice.couldNotRead": string;
+  "registrySupersededNotice.retry": string;
   // ── searchBar ──
   "searchBar.searchKindAccount": string;
   "searchBar.searchKindContract": string;

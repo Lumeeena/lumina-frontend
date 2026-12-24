@@ -840,6 +840,14 @@ const es: MessageCatalogue = {
   "registryEntryCard.retryHistory": "Reintentar historial",
   "registryEntryCard.noSlashes": "No se han registrado penalizaciones.",
   "registryEntryCard.ledger": "ledger {ledger}",
+  // ── registrySupersededNotice ──
+  "registrySupersededNotice.checking": "Buscando un reemplazo…",
+  "registrySupersededNotice.current": "No hay reemplazo registrado.",
+  "registrySupersededNotice.superseded": "Reemplazado",
+  "registrySupersededNotice.replacedBy": "reemplazado por",
+  "registrySupersededNotice.unavailable": "Este registro aún no guarda reemplazos.",
+  "registrySupersededNotice.couldNotRead": "No se pudo comprobar si esta entrada fue reemplazada.",
+  "registrySupersededNotice.retry": "Reintentar",
   // ── searchBar ──
   "searchBar.searchKindAccount": "Cuenta",
   "searchBar.searchKindContract": "Contrato",

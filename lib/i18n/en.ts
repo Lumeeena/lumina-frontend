@@ -827,6 +827,14 @@ const en: MessageCatalogue = {
   "registryEntryCard.retryHistory": "Retry history",
   "registryEntryCard.noSlashes": "No slashes recorded.",
   "registryEntryCard.ledger": "ledger {ledger}",
+  // ── registrySupersededNotice ──
+  "registrySupersededNotice.checking": "Checking for a replacement…",
+  "registrySupersededNotice.current": "No replacement recorded.",
+  "registrySupersededNotice.superseded": "Superseded",
+  "registrySupersededNotice.replacedBy": "replaced by",
+  "registrySupersededNotice.unavailable": "This registry does not record replacements yet.",
+  "registrySupersededNotice.couldNotRead": "Couldn't check whether this entry has been replaced.",
+  "registrySupersededNotice.retry": "Retry",
   // ── searchBar ──
   "searchBar.searchKindAccount": "Account",
   "searchBar.searchKindContract": "Contract",
